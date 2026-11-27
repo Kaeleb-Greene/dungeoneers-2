@@ -2,16 +2,100 @@
 
 [ext_resource type="Script" uid="uid://mn7xr4fygdlv" path="res://Scripts/Dungeon/character_controller.gd" id="1_d86u4"]
 [ext_resource type="Texture2D" uid="uid://dhjc8uvrru6ie" path="res://icon.svg" id="2_4frha"]
+[ext_resource type="Shader" uid="uid://cnf45ndekc14c" path="res://Assets/Shaders/hit_flash.gdshader" id="2_5wdr1"]
 [ext_resource type="PackedScene" uid="uid://dpwe75oo0aklk" path="res://Scenes/healthbar.tscn" id="3_4frha"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="3_6x04s"]
+
+[sub_resource type="Animation" id="Animation_5wdr1"]
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/hit_flash_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:material:shader_parameter/hit_flash_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_m2fy5"]
+resource_name = "hit"
+length = 0.2
+step = 0.05
+
+[sub_resource type="Animation" id="Animation_l5neg"]
+resource_name = "hitflash"
+length = 0.2
+step = 0.025
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/hit_flash_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0.3764706, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:material:shader_parameter/hit_flash_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.175, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l5neg"]
+_data = {
+&"RESET": SubResource("Animation_5wdr1"),
+&"hit": SubResource("Animation_m2fy5"),
+&"hitflash": SubResource("Animation_l5neg")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jgrui"]
+resource_local_to_scene = true
+shader = ExtResource("2_5wdr1")
+shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
+shader_parameter/hit_flash_amount = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4frha"]
 size = Vector2(64, 64)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_5wdr1"]
+polygon = PackedVector2Array(59.1, -64, -59, -64, -63.8, -59, -64, 61, -60.3, 64, 59.6, 64, 63.9, 59, 64, -61.1)
+
 [node name="party" type="CharacterBody2D" unique_id=812894927]
 script = ExtResource("1_d86u4")
 
+[node name="HitFlashAnim" type="AnimationPlayer" parent="." unique_id=200207278]
+root_node = NodePath("../Sprite2D")
+libraries/ = SubResource("AnimationLibrary_l5neg")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600599721]
+material = SubResource("ShaderMaterial_jgrui")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_4frha")
 
@@ -30,7 +114,12 @@ offset_right = 60.0
 offset_bottom = -40.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1027729559]
+visible = false
 shape = SubResource("RectangleShape2D_4frha")
 
 [node name="DamageNumbersOrigin" type="Node2D" parent="." unique_id=48449403]
 position = Vector2(0, -32)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=599037712]
+scale = Vector2(0.5, 0.5)
+occluder = SubResource("OccluderPolygon2D_5wdr1")

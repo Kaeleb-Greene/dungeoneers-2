@@ -8,10 +8,8 @@ var transitions = preload("res://Scripts/Control/transition.gd").new()
 var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 
 # get the HUD and card slots
-@onready var CARD_1: Button = $HUD/CardSlot1
-@onready var CARD_2: Button = $HUD/CardSlot2
-@onready var CARD_3: Button = $HUD/CardSlot3
-@onready var CONTROL: Panel = $HUD
+@onready var CONTROL: Node = $HUD
+@onready var HITSTOP: Timer = $HitStopTimer
 
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip
@@ -38,6 +36,7 @@ enum CombatState {
 }
 
 var selected_card_key: String = ""
+var selected_card_node: Node
 var valid_targets: Array[Node] = []
 
 #Stores original character colors to be restored
@@ -66,15 +65,8 @@ func _ready() -> void:
 	
 	enemy_turn_timer.timeout.connect(_on_enemy_turn_timer_timeout)
 	
-	#Connect button presses
-	CARD_1.pressed.connect(on_button_press.bind(0))
-	CARD_2.pressed.connect(on_button_press.bind(1))
-	CARD_3.pressed.connect(on_button_press.bind(2))
-	
 	#party spawning
 	spawn_party()
-	
-	print(GameState.current_party)
 	
 	#level creation
 	init_new_room()
@@ -121,7 +113,7 @@ func spawn_party() -> void:
 		
 		GameState.current_party.append(character)
 
-func spawn_summon(summon_type: String, group: String) -> void:
+func spawn_summon(summon_type: String, group: String) -> Node:
 	#instance the summoned character scene
 	var character = null
 	
@@ -137,7 +129,6 @@ func spawn_summon(summon_type: String, group: String) -> void:
 		
 	elif (group == "Enemy"):
 		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, summon_type, false, summon_type)
-		print(summon_type)
 		
 		#connect death signal from character_controller
 		character.died.connect(_on_character_died)		
@@ -146,17 +137,20 @@ func spawn_summon(summon_type: String, group: String) -> void:
 		#Add the character to the active queues
 		enemy_queue.append(character)
 		
-	turn_queue.append(character)
+	if (summon_type != "mirage"):
+		turn_queue.append(character)
 	
 	#connect clicked signal from character_controller
 	character.connect("character_clicked", Callable(self, "_on_character_clicked"))
 	character.mouse_entered.connect(_on_inspectable_mouse_entered.bind(character))
 	character.mouse_exited.connect(_on_inspectable_mouse_exited.bind(character))
-
-func spawn_enemies() -> void:
-	for i in range(3):
+	
+	return character
+	
+func spawn_enemies(_type: String = "", num: int = 3) -> void:
+	for i in range(num):
 		#instance the character scene
-		var enemy = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, "", false, "")
+		var enemy = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, _type, false, "")
 		
 		#connect clicked signal from character_controller
 		enemy.connect("character_clicked", Callable(self, "_on_character_clicked"))
@@ -233,7 +227,7 @@ func start_current_turn():
 	
 	#process start of turn modifiers
 	CONTROL.process_owner_start_of_turn(active_character, party_queue, enemy_queue)
-	CONTROL.process_start_of_turn(active_character)
+	CONTROL.process_start_of_turn(active_character, party_queue+enemy_queue)
 	
 	#check if modifier killed the active character
 	if !is_instance_valid(active_character):
@@ -250,12 +244,7 @@ func start_current_turn():
 	
 	#PLAYER TURN
 	if active_character.is_in_group("Party"):
-		var _cards: Dictionary = {
-			"current_card_1": active_character.cards.card_1,
-			"current_card_2": active_character.cards.card_2,
-			"current_card_3": active_character.cards.card_3
-		}
-		CONTROL.update_card_slots(_cards)
+		CONTROL.set_hand(active_character.cards)
 		combat_state = CombatState.PLAYER_INPUT
 	
 	#ENEMY TURN
@@ -278,7 +267,7 @@ func get_valid_active_character() -> Node:
 	#there are valid ones left in turn_queue
 	return get_next_character()
 
-func on_button_press(index: int) -> void:
+func on_card_clicked(card: Node) -> void:
 	
 	#Ingore input outside of player turn
 	if (combat_state != CombatState.PLAYER_INPUT):
@@ -293,16 +282,18 @@ func on_button_press(index: int) -> void:
 	if (!active_character.is_in_group("Party")):
 		return
 	
-	#Get the card assigned to the clicked slot
-	var card_slot: String = "current_card_%d" % (index + 1)
-	card_key = str(CONTROL.card_order.get(card_slot, ""))
-	
-	#Check is the slot contains a valid card
-	if card_key.is_empty():
-		push_error("No cards assigned to this slot.")
+	if !is_instance_valid(card):
 		return
 	
-	selected_card_key = card_key
+	var clicked_card_key: String = str(card.card_key)
+	
+	if clicked_card_key.is_empty():
+		push_error("Clicked card has no card key!")
+		return
+	
+	selected_card_key = clicked_card_key
+	selected_card_node = card
+	card_key = selected_card_key
 	
 	#Find all valid targets
 	valid_targets = get_valid_targets()
@@ -311,6 +302,7 @@ func on_button_press(index: int) -> void:
 	if (valid_targets.is_empty()):
 		push_error("No valid targets.")
 		selected_card_key = ""
+		selected_card_node = null
 		return
 	
 	#Determine targeting type
@@ -329,6 +321,7 @@ func on_button_press(index: int) -> void:
 		_:
 			push_error("Unknown card targeting type: "+card_target)
 			selected_card_key = ""
+			selected_card_node = null
 			valid_targets.clear()
 
 func _on_character_clicked(character: Node) -> void:
@@ -380,8 +373,9 @@ func execute_selected_card(targets: Array[Node]) -> void:
 	var successful_card = CONTROL.use_card(active_character, card_key, targets, enemy_queue, party_queue)
 	if (successful_card):
 		#Advance the turn
+		var card_owner := active_character
+		card_owner.process_modifier_duration()
 		advance_turn()
-		active_character.process_modifier_duration()
 	else:
 		#clear selection information
 		selected_card_key = ""
@@ -427,11 +421,17 @@ func _on_enemy_turn_timer_timeout():
 	#Check that we have selected a card
 	if (!card_key.is_empty()):
 		print(active_character.type, " played ", card_key)
-		CONTROL.use_card(enemy, card_key, target, enemy_queue, party_queue)
+		var used_card = CONTROL.use_card(enemy, card_key, target, enemy_queue, party_queue)
+		
+		if used_card == true:
+			advance_turn()
+			return
+		else:
+			push_error("Card has not correctly applied itself!")
+			advance_turn()
+			return
 	else:
 		push_error("Enemy has no card assigned")
-	
-	advance_turn()
 
 func advance_turn():
 	#Cancel any currently active enemy action
@@ -492,7 +492,7 @@ func get_valid_targets() -> Array[Node]:
 		push_error("Active character does not belong to Party or Enemy.")
 		return targets
 	
-	for character in turn_queue:
+	for character in party_queue + enemy_queue:
 		
 		if (!is_instance_valid(character)):
 			continue
@@ -568,7 +568,7 @@ func begin_target_selection() -> void:
 	
 	target_original_modulates.clear()
 	
-	for character in turn_queue:
+	for character in party_queue + enemy_queue:
 		if (!is_valid_target(character)):
 			continue
 			
@@ -597,6 +597,26 @@ func clear_target_highlights() -> void:
 			
 	target_original_modulates.clear()
 
+func hitstop(duration: float = 0.05) -> void:
+	if !is_inside_tree():
+		push_warning("Hitstop called on a node outside the SceneTree!")
+		return
+		
+	if (!is_instance_valid(HITSTOP)):
+		push_warning("Hitstop Timer is invalid!")
+		return
+	
+	
+	var remaining_time = HITSTOP.time_left
+	
+	var final_duration = maxf(duration, remaining_time)
+	
+	get_tree().paused = true
+	HITSTOP.start(final_duration)
+
+func _on_hit_stop_timer_timeout() -> void:
+	get_tree().paused = false
+
 func _on_character_died(character: Node) -> void:
 	var old_index: int = turn_queue.find(character)
 	var was_enemy: bool = character.is_in_group("Enemy")
@@ -606,6 +626,11 @@ func _on_character_died(character: Node) -> void:
 	turn_queue.erase(character)
 	enemy_queue.erase(character)
 	party_queue.erase(character)
+	GameState.current_party.erase(character)
+	
+	for mirage in enemy_queue.duplicate():
+		if is_instance_valid(mirage) && mirage.mirage_owner == character:
+			mirage.queue_free()
 	
 	# Only finish the room when the last enemy dies.
 	if was_enemy and enemy_queue.is_empty():
@@ -631,7 +656,7 @@ func _on_character_died(character: Node) -> void:
 	if (was_active):
 		var new_index: int = posmod(old_index, turn_queue.size())
 		active_character = turn_queue[new_index]
-		start_current_turn()
+		call_deferred("start_current_turn")
 			
 func clear_room():
 	#Exit combat
@@ -696,7 +721,7 @@ func level_finish() -> void:
 	
 	active_character = turn_queue[0]
 	start_current_turn()
-	
+
 func _process(_delta: float):
 	if (Input.is_action_just_pressed("Debug_Quit")):
 		get_tree().quit()

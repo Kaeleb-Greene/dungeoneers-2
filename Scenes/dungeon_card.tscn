@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ctc6cuolfrrcr"]
+
+[ext_resource type="Script" uid="uid://bvu0nh3jg8g28" path="res://Scripts/Dungeon/Card/card.gd" id="1_3o224"]
+[ext_resource type="Texture2D" uid="uid://ybsxu2f2bxaq" path="res://Assets/Sprites/Dungeon/Cards/cards_series_9.png" id="2_3o224"]
+[ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="3_00an4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixqhf"]
+size = Vector2(160, 208)
+
+[node name="Card" type="Node2D" unique_id=616703172]
+script = ExtResource("1_3o224")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1500321220]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_3o224")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2002765334]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=761013543]
+position = Vector2(1.9073486e-06, 0)
+shape = SubResource("RectangleShape2D_ixqhf")
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=1507559566]
+offset_left = -74.0
+offset_top = -97.0
+offset_right = 75.0
+offset_bottom = 97.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_00an4")
+theme_override_font_sizes/normal_font_size = 16
+text = "No card assigned"
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

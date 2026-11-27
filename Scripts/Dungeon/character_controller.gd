@@ -2,19 +2,21 @@ extends CharacterBody2D
 
 @onready var healthbar = $Healthbar
 @onready var damage_numbers = $DamageNumbersOrigin
+@onready var card_controller = get_node("../HUD")
+@onready var COMBAT = get_parent()
 
 const IDLE_POSITION_PARTY = [Vector2(-448, -64), 
 						Vector2(-320, 0), 
 						Vector2(-448, 64),
-						Vector2(-320, -64),
-						Vector2(-240, 0), 
-						Vector2(-320, 64)]
+						Vector2(-320, -80),
+						Vector2(-208, 0), 
+						Vector2(-320, 80)]
 const IDLE_POSITION_ENEMY = [Vector2(448, -64), 
 						Vector2(320, 0), 
 						Vector2(448, 64),
-						Vector2(576, -64), 
-						Vector2(496, 0), 
-						Vector2(576, 64)]
+						Vector2(320, -80), 
+						Vector2(208, 0), 
+						Vector2(320, 80)]
 
 # basic Stats [health, attack, defense]
 var stats: Array[float] = [0.0, 0.0, 0.0]
@@ -25,30 +27,74 @@ var skip_turn = false #for freeze and petrified modifiers
 
 var type: String = ""
 var slot: int = 0
+var total_slots: int = 6
 
 var attribute: String = ""
-var cards: Dictionary = {
-	"card_1": null,
-	"card_2": null,
-	"card_3": null
-}
+var cards: Dictionary = {}
+
+var unlocked_cards: Array = []
+var card_limit: int = 5
 
 var is_boss: bool = false
 var is_dead: bool = false
 var is_summon: bool = false
+var is_mirage: bool = false
+var mirage_owner: Node = null
 
 signal died(character: Node)
 signal character_clicked(character: Node)
 
-func _ready() -> void:
+func _ready() -> void:	
 	#Allow this character to be clicked on
 	input_pickable = true
 	input_event.connect(_on_input_event)
+	
+	print(type, " | ", unlocked_cards)
+	
+	if (is_mirage):
+		stats = [1, 0, 0]
+		modulate.a = 0.75
 	
 	healthbar.init_health(stats[0])
 	update_position()
 	#debug_messages()
 	$Label.text = type
+
+func get_unlocked_cards(entity_type: String, unlocked_cards: Array) -> Array:
+	return unlocked_cards
+
+func has_unlocked_card(card_key: String) -> bool:
+	return card_key in unlocked_cards
+
+func unlock_card(card_key: String) -> bool:
+	if !card_controller.card_def.has(card_key):
+		push_error("Cannot Unlock Unknown Card: "+card_key)
+		return false
+		
+	if has_unlocked_card(card_key):
+		return false
+		
+	unlocked_cards.append(card_key)
+	print(type, " unlocked ", card_key)
+	
+	return true
+
+func equip_card(slot_index: int, card_key: String) -> bool:
+	if !has_unlocked_card(card_key):
+		return false
+
+	cards["card_"+str(slot_index)] = card_key
+	return true
+	
+func can_use_card(card_key: String) -> bool:
+	if !has_unlocked_card(card_key):
+		return false
+		
+	for card in cards.values():
+		if card == card_key:
+			return true
+		
+	return false
 
 func _on_input_event(_viewport: Viewport, event: InputEvent, _shape_index: int):
 	if event is InputEventMouseButton:
@@ -133,7 +179,8 @@ func process_modifier_duration() -> void:
 			else:
 				modifiers[i]["duration"] = duration
 
-func apply_damage_numbers(damage: float, critical_value: bool = false) -> void:
+func take_damage(damage: float, critical_value: bool = false) -> void:
+	$HitFlashAnim.play("hitflash")
 	DamageNumbers.display_value(damage, damage_numbers.global_position, critical_value)
 
 func get_inspection_data() -> Dictionary:
@@ -210,3 +257,22 @@ func check_death() -> void:
 		is_dead = true
 		died.emit(self)
 		queue_free()
+
+func add_card_to_character(new_card: String):
+	var current_hand_size: int = 0
+	for i in cards:
+		current_hand_size += 1
+	
+	if (current_hand_size+1 > card_limit):
+		push_warning("Cannot hold any more cards (MAX: 5)")
+		return
+	
+	unlock_card(new_card)
+	if equip_card(current_hand_size+1, new_card):
+		card_controller.add_card_to_hand(new_card)
+
+func _input(event) -> void:
+	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_RIGHT && event.pressed:
+		if (self != COMBAT.active_character):
+			return
+		add_card_to_character("knights_defense")
