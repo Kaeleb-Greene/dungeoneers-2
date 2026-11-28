@@ -4,8 +4,20 @@
 [ext_resource type="Script" uid="uid://0cv1xskgfvou" path="res://Scripts/shopUpgrades.gd" id="1_k6jq0"]
 [ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="4_8kdgp"]
 [ext_resource type="Texture2D" uid="uid://sdwygerucufs" path="res://Assets/KeyArt/ShopMenu.png" id="7_s8dlv"]
+[ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="7_tyrku"]
 [ext_resource type="PackedScene" uid="uid://d044th6buajhx" path="res://Scenes/shopkeeper.tscn" id="7_ymrm4"]
 [ext_resource type="Texture2D" uid="uid://c3uf7rkoqaje1" path="res://Assets/KeyArt/ShopMenuUI.png" id="8_s8dlv"]
+
+[sub_resource type="Gradient" id="Gradient_dcl0p"]
+offsets = PackedFloat32Array(0, 0.7180451)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5xp22"]
+gradient = SubResource("Gradient_dcl0p")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="Node2D" type="Node2D" unique_id=1430072747]
 
@@ -298,6 +310,18 @@ theme_override_font_sizes/font_size = 52
 text = "PAUSE"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="LightController" type="Node2D" parent="." unique_id=410281972]
+
+[node name="PointLight2D" type="PointLight2D" parent="LightController" unique_id=1513283689]
+position = Vector2(0, -257)
+color = Color(1, 0.49803922, 0.30588236, 1)
+shadow_enabled = true
+shadow_filter = 1
+shadow_filter_smooth = 2.5
+shadow_item_cull_mask = 3
+texture = SubResource("GradientTexture2D_5xp22")
+script = ExtResource("7_tyrku")
 
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade3" to="characterStats" method="_on_ability_upgrade_1_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade1" to="characterStats" method="_on_ability_upgrade_1_pressed"]

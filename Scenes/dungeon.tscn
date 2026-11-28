@@ -19,12 +19,12 @@ func level_start() -> void:
 	pass
 "
 
-[sub_resource type="Gradient" id="Gradient_dcl0p"]
+[sub_resource type="Gradient" id="Gradient_5v1xs"]
 offsets = PackedFloat32Array(0, 0.7180451)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ixqhf"]
-gradient = SubResource("Gradient_dcl0p")
+gradient = SubResource("Gradient_5v1xs")
 width = 512
 height = 512
 fill = 1
