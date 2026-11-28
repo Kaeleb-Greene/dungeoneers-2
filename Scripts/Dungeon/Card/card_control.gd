@@ -1,17 +1,26 @@
-extends Panel
+extends Node2D
 
 #Load the modifier script
 var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
 @onready var COMBAT = get_parent()
+@onready var CAMERA = get_node("../Camera2D")
+@onready var hand: Node = $Hand
+
+const card_scene = preload("res://Scenes/dungeon_card.tscn")
+const COLLISION_MASK_CARD = 1
+
+var hand_cards: Array[Node] = []
 
 #[card type, value of card, description, intended target, class/type, locked status]
 var card_def: Dictionary = {
 	
 	### UNIVERSAL ###
 	
-	"basic_attack": ["attack", 1.25, "Attacks the enemy for 3 damage", "enemy", "none", false],
-	"heavy_attack": ["attack", 2, "Attacks the enemy for 6 damage", "enemy", "none", false],
-	"basic_heal": ["heal", 4, "Heals the target 4 health", "self", "none", false],
+	"null": ["special", 1.0, "Empty Turn", "self", "none", true],
+	
+	"basic_attack": ["attack", 1, "Attacks the enemy for 1x damage", "enemy", "none", true],
+	"heavy_attack": ["attack", 2, "Attacks the enemy for 6 damage", "enemy", "none", true],
+	"basic_heal": ["heal", 4, "Heals the target 4 health", "self", "none", true],
 	
 	#region PLAYER
 	
@@ -19,23 +28,23 @@ var card_def: Dictionary = {
 	
 	### KNIGHT ###
 		"mighty_blow": ["attack", 1, "Strike a heavy blow to an enemy dealing 1.5x dmg, if target is below half hp deal 2x dmg.", "enemy", "knight", true],
-		"swordsmanship": ["buff", 1, "Parry the next attack towards you and deal 1x dmg to the Attacker, if the attackers dmg stat is higher than it fails.", "self", "knight", true],
-		"knights_defense": ["buff", 1, "Shield a party member absorbing the damage for them for 1 turn.", "other_ally", "knight", true],
+		"swordsmanship": ["buff", 1, "Parry the next attack towards you and deal 1x dmg to the Attacker, if the attackers dmg stat is higher than it fails.", "self", "knight", false],
+		"knights_defense": ["buff", 1, "Shield a party member absorbing the damage for them for 1 turn.", "other_ally", "knight", false],
 	
 	### DWARF ###
 		"explosive": ["curse", 2.0, "Build a bomb that does 2x dmg to the enemy on its next turn", "enemy", "dwarf", true],
-		"dwarven_weaponry": ["buff", 1.5, "Increase a party members attack by 1.5x for 1 turn.", "ally", "dwarf", true],
-		"dwarven_plating": ["buff", .75, "Increase a party members defense by .75x for 1 turn", "ally", "dwarf", true],
+		"dwarven_weaponry": ["buff", 1.5, "Increase a party members attack by 1.5x for 1 turn.", "ally", "dwarf", false],
+		"dwarven_plating": ["buff", .75, "Increase a party members defense by .75x for 1 turn", "ally", "dwarf", false],
 		
 	### BARBARIAN ###
 		"taunt": ["curse", .75, "Gain the attention of the enemies giving them a 75% chance to target you.", "all_enemies", "barbarian", true],
-		"enrage": ["attack", 1.5, "Attack with 1.5x damage and a 30% chance to attack a second time.", "enemy", "barbarian", true],
-		"drunken_rage": ["curse", 2, "Go berserk dealing 2x dmg for the next 2 attacks, but become petrified afterwards", "self", "barbarian", true],
+		"enrage": ["attack", 1.5, "Attack with 1.5x damage and a 30% chance to attack a second time.", "enemy", "barbarian", false],
+		"drunken_rage": ["curse", 2, "Go berserk dealing 2x dmg for the next 2 attacks, but become petrified afterwards", "self", "barbarian", false],
 		
 	### NECROMANCER ###
 		"arise": ["special", .5, "Summon a skeleton .5x dmg on your turn that attacks randomly (cannot exceed 6 total party members)", "self", "necromancer", true],
-		"soul_reaping": ["attack", .5, "Deal .5x dmg to an enemy stealing health for yourself", "enemy", "necromancer", true],
-		"spirit_sacrifice": ["attack", 1, "Destroy all active skeletons attacking for 1x damage + 1.5x dmg per skeleton", "enemy", "necromancer", true],
+		"soul_reaping": ["attack", .5, "Deal .5x dmg to an enemy stealing health for yourself", "enemy", "necromancer", false],
+		"spirit_sacrifice": ["attack", 1, "Destroy all active skeletons attacking for 1x damage + 1.5x dmg per skeleton", "enemy", "necromancer", false],
 	
 	#endregion
 	
@@ -43,23 +52,23 @@ var card_def: Dictionary = {
 
 	### WIZARD ###
 	"vegas_fireball": ["attack", 3, "Cast a fireball that does either 1 damage or 3x dmg", "enemy", "wizard", true],
-	"fireball_maxima": ["attack", 2.5, "Cast a fireball that does .5x dmg to all enemies or has a 20% chance to do 2.5x base damage to all enemies", "all_enemies", "wizard", true],
-	"magical_field": ["buff", 1, "Shield yourself or an ally in a magical bubble for 1 turn that reflects all incoming attack", "ally", "wizard", true],
+	"fireball_maxima": ["attack", 2.5, "Cast a fireball that does .5x dmg to all enemies or has a 20% chance to do 2.5x base damage to all enemies", "all_enemies", "wizard", false],
+	"magical_field": ["buff", 1, "Shield yourself or an ally in a magical bubble for 1 turn that reflects all incoming attack", "ally", "wizard", false],
 	
 	### ARCHER ###
 	"arrow_barrage": ["attack", .25, "Rain down arrows on the enemy with a 30% chance to deal 2x dmg on each enemy. Else: 1.25x damage", "all_enemies", "archer", true],
-	"longshot": ["attack", 2, "Draw your bow back for a heavy shot dealing 2x dmg", "enemy", "archer", true],
-	"freeze_arrow": ["attack", 1, "Does 1x dmg, 25% chance to freeze the enemy for their next turn", "enemy", "archer", true],
+	"longshot": ["attack", 2, "Draw your bow back for a heavy shot dealing 2x dmg", "enemy", "archer", false],
+	"freeze_arrow": ["attack", 1, "Does 1x dmg, 25% chance to freeze the enemy for their next turn", "enemy", "archer", false],
 	
 	### HUNTSMAN ###
 	"mans_best_friend": ["special", 1, "Summon a companion dog with .5x huntsmans max hp that deals 1x dmg every turn to a random enemy", "self", "huntsman", true],
-	"buckshot": ["attack", 2, "Fire a heavy blow from your rifle dealing 2x base damage", "enemy", "huntsman", true],
-	"hunters_mark": ["curse", 1.5, "Marked enemy will take 1.5x more dmg from the dog until the enemy is defeated.", "enemy", "huntsman", true],
+	"buckshot": ["attack", 2, "Fire a heavy blow from your rifle dealing 2x base damage", "enemy", "huntsman", false],
+	"hunters_mark": ["curse", 1.5, "Marked enemy will take 1.5x more dmg from the dog until the enemy is defeated.", "enemy", "huntsman", false],
 	
 	### ROGUE ###
 	"shadow_step": ["attack", .75, "Deal .75x base damage to all enemies", "all_enemies", "rogue", true],
-	"pick_pocket": ["attack", 1, "Deal 1x base damage and distract an enemy skipping their next turn", "enemy", "rogue", true],
-	"backstab": ["buff", 2.5, "Vanish for a turn, then next turn hit one enemy for 2.5x dmg. If hit before your next turn and enemy damage is amplified by 1.5x", "self", "rogue", true],
+	"pick_pocket": ["attack", 1, "Deal 1x base damage and distract an enemy skipping their next turn", "enemy", "rogue", false],
+	"backstab": ["buff", 2.5, "Vanish for a turn, then next turn hit one enemy for 2.5x dmg. If hit before your next turn and enemy damage is amplified by 1.5x", "self", "rogue", false],
 	
 	#endregion
 	
@@ -67,23 +76,23 @@ var card_def: Dictionary = {
 
 	### CLERIC ###
 	"blessing": ["heal", 1.5, "Heal a party member for 50% of their max hp", "ally", "cleric", true],
-	"heavenly_blow": ["attack", 1, "Strike the enemy dealing Nx damage (n equals the number of party members above half health not including summons)", "enemy", "cleric", true],
-	"heavenly_blessing": ["heal", 1.25, "Heal your whole party for 25% of each max health", "all_allies", "cleric", true],
+	"heavenly_blow": ["attack", 1, "Strike the enemy dealing Nx damage (n equals the number of party members above half health not including summons)", "enemy", "cleric", false],
+	"heavenly_blessing": ["heal", 1.25, "Heal your whole party for 25% of each max health", "all_allies", "cleric", false],
 	
 	### ALCHEMIST ###
 	"hearty_potion": ["heal", 1.50, "Heal target for 50% of their max hp", "ally", "alchemist", true],
-	"robust_potion": ["buff", 1.25, "Increase a party members next attack by 25%", "ally", "alchemist", true],
-	"poison_potion": ["attack", 1.5, "throw a potion at an enemy dealing 1.5x and giving the target poison for 3 turns", "enemy", "alchemist", true],
+	"robust_potion": ["buff", 1.25, "Increase a party members next attack by 25%", "ally", "alchemist", false],
+	"poison_potion": ["attack", 1.5, "throw a potion at an enemy dealing 1.5x and giving the target poison for 3 turns", "enemy", "alchemist", false],
 	
 	### DRUID ###
 	"thorny_vines": ["attack", .75, "Ensnare an enemy in vines dealing .75x dmg and skipping their next turn", "enemy", "druid", true],
-	"petals_of_vitality": ["heal", 1.5, "Heal a party member for 50% of their max health", "ally", "druid", true],
-	"gaia_blessing": ["buff", 1.3, "Increase your entire parties dmg by 30% for 1 turns", "all_allies", "druid", true],
+	"petals_of_vitality": ["heal", 1.5, "Heal a party member for 50% of their max health", "ally", "druid", false],
+	"gaia_blessing": ["buff", 1.3, "Increase your entire parties dmg by 30% for 1 turns", "all_allies", "druid", false],
 	
 	### LANDON ###
 	"study_time": ["special", 2.0, "Use a random attack ability with double damage.", "enemy", "landon", true],
-	"self_improvement": ["buff", 1.5, "Increase your attack and defense by 30% for 2 turns.", "self", "landon", true],
-	"student_enrollment": ["buff", 1.3, "Enroll a party member as your student increasing all their stats by 30% for 2 turns.", "other_ally", "landon", true],
+	"self_improvement": ["buff", 1.5, "Increase your attack and defense by 30% for 2 turns.", "self", "landon", false],
+	"student_enrollment": ["buff", 1.3, "Enroll a party member as your student increasing all their stats by 30% for 2 turns.", "other_ally", "landon", false],
 	
 	#endregion
 	
@@ -141,7 +150,7 @@ var card_def: Dictionary = {
 	
 	### PHARAOH ###
 	"call_of_the_tomb": ["special", 1.0, "Summons a mummy as a minion.", "self", "none", true],
-	"sacrificial_tomb": ["attack", 0.0, "Kill all minions apply damage to all enemies (1x damage per minion) and wither for 1 turn.", "all_enemies", "none", true],
+	"sacrificial_tomb": ["attack", 1.0, "Kill all minions apply damage to all enemies (.5x damage per minion) and wither for 1 turn.", "all_enemies", "none", true],
 	
 	### SCARAB BEETLE ###
 	"burrow": ["buff", 0.8, "Raise defense by 80% for 2 turns.", "self", "none", true],
@@ -166,13 +175,13 @@ var card_def: Dictionary = {
 	"blood_stone": ["attack", 1.0, "Attack for 1x damage, heal for .5x of damage.", "enemy", "none", true],
 	
 	### EVIL LIBRARIAN ###
-	"dark_blessing": ["heal", 1.25, "Read ancient literature that restores health to allies for 25% of max health.", "all_allies", "none", true],
-	"dark_restoration": ["special", .5, "Read ancient literature that kills itself to fully heal the enemy with the lowest hp and give is 50% damage and defense increase until the end of combat.", "other_ally", "none", true],
+	"dark_blessing": ["heal", 1.5, "Read ancient literature that restores health to allies for 50% of max health, and apply weakness for 2 turns.", "all_allies", "none", true],
+	"dark_restoration": ["special", .5, "Read ancient literature that kills itself to fully heal the enemy with the lowest hp and give it 50% damage and defense increase until the end of combat.", "other_ally", "none", true],
 	
 	### CULTIST ###
 	"deluded_worship": ["buff", .25, "Raise all ally attack by 75% and apply vulnerable for 2 turns.", "all_allies", "none", true],
-	"bloody_sacrifice": ["attack", 1.0, "Kill this enemy and apply all remaining health as damage to a random party member.", "enemy", "none", true],
-	
+	"bloody_sacrifice": ["attack", 0.75, "Kill this enemy and apply all remaining health as damage to a random party member.", "enemy", "none", true],
+	 
 	### DARK WIZARD ###
 	"expanding_sources": ["special", 1.0, "Summons 1-2 cursed book minions.", "self", "none", true],
 	"cursed_knowledge": ["attack", 0.5, "Destroys all cursed book minions and applies a minor curse to the entire player party.", "all_enemies", "none", true],
@@ -185,20 +194,20 @@ var card_def: Dictionary = {
 	### FLYING DEMON ###
 	"hot_rain": ["attack", 1.5, "Shoot fire from above, attack for 1.5x damage to all party members and apply burn.", "all_enemies", "none", true],
 	"wimp": ["special", 1, "Summon a fire imp as a minion.", "self", "none", true],
-	"ashes": ["special", 1.5, "Consumes all minions attack with 1.5x damage + 0.5 per minion consumed.", "enemy", "none", true],
+	"ashes": ["attack", 1.5, "Consumes all minions attack with .5x damage + 0.5 per minion consumed and apply burn.", "enemy", "none", true],
 	
 	### LAVA FROG ###
-	"lava_soup": ["heal", .5, "Drink lava from where you dwell, heal self for half max health.", "self", "none", true],
+	"lava_soup": ["heal", 1.5, "Drink lava from where you dwell, heal self for half max health.", "self", "none", true],
 	"lava_splash": ["attack", 1.25, "Attack the entire party for 1.25x damage and apply burn.", "all_enemies", "none", true],
 	
 	### FIRE SERPENT ###
 	"red_flame": ["attack", 1.25, "Shoot hot red flames at enemy party dealing 1.25x damage to every enemy and applying burn.", "all_enemies", "none", true],
 	"white_flame": ["attack", 2, "Shoot white flames at one enemy dealing 2x damage and applying burn.", "enemy", "none", true],
-	"green_flame": ["heal", .25, "Shoot green flames at allies and heal them for a 25% of their total health.", "all_allies", "none", true],
+	"green_flame": ["heal", 1.25, "Shoot green flames at allies and heal them for a 25% of their total health.", "all_allies", "none", true],
 	
 	### Hellhound ###
 	"hellfire": ["attack", 2, "Attack for 2x damage and apply burn for 2 turns.", "enemy", "none", true],
-	"death_omen": ["curse", 1, "Apply vunerable to all party members for 2 turns.", "all_enemies", "none", true],
+	"death_omen": ["curse", 1.5, "Apply 1.5x vunerable to all party members for 2 turns.", "all_enemies", "none", true],
 	"hells_guardian": ["buff", .5, "Increase defense by .5 for 2 turns.", "self", "none", true],
 	
 	#endregion
@@ -213,7 +222,7 @@ var card_def: Dictionary = {
 	### MAMMOTH ###
 	"triumphate_cry": ["curse", 1, "Apply weakness and vulnerable to all party members for 2 turns.", "all_enemies", "none", true],
 	"frozen_stomp": ["attack", 1.75, "Attack for 1.75x damage and apply frozen for 1 turn.", "enemy", "none", true],
-	"mobile fortress": ["buff", .5, "Increase attack and defense by 1.5x, 2x if last enemy alive.", "self", "none", true],
+	"mobile_fortress": ["buff", 1, "Increase attack and defense by 1.5x, 2x if last enemy alive for 2 turns.", "self", "none", true],
 	
 	### SABERTOOTH TIGER ###
 	"mirage": ["special", 1, "Fills every available enemy slot with mirages. If the original is attacked all mirages are destroyed.", "self", "none", true],
@@ -222,24 +231,24 @@ var card_def: Dictionary = {
 	
 	### YETI ###
 	"blizzard": ["attack", 1.75, "Attack all party members for 1.75x damage and apply frozen.", "all_enemies", "none", true],
-	"mountain_guardian": ["buff", 1, "Raise defense by .5 for 1 turn, apply weakness to all party members.", "all_enemies", "none", true],
+	"mountain_guardian": ["buff", 1, "Raise defense by .5 for 1 turn, apply weakness to all party members.", "self", "none", true],
 	
 	#endregion
 	
 	#region DRAGON DEN
 	
 	### DRAKE ###
-	"element_burst": ["attack", 1.75, "Attack for 1.75x damage, deal random curse to player(frozen, burn, slowness, vulnerable, petrified).", "enemy", "none", true],
+	"element_burst": ["attack", 0.5, "Attack for 1.75x damage, deal random curse to player(frozen, burn, slowness, vulnerable, petrified).", "enemy", "none", true],
 	"lesser_draconic_aura": ["curse", 1, "Apply weakness and vulnerable to all party members for 1 turn.", "all_enemies", "none", true],
 	
 	### KOBALD ###
-	"group_sacrifice": ["special", 1, "if no drakes are present in the room can take away half the health of every kobold to summon a drake. Else: kills all kobolds and doubles the drakes attack and health and adds a 0.25x defense modifier.", "ally", "none", true],
-	"draconic_trap": ["special", 1, "Apply a draconic trap curse to a player for 1 turn(If the cursed player attacks a draconic being they attacked themselves instead).", "ally", "none", true],
+	"draconic_sacrifice": ["special", 1, "if no drakes are present in the room can take away half the health of every kobold to summon a drake. Else: kills all kobolds and doubles the drakes attack and health and adds a 0.25x defense modifier.", "ally", "none", true],
+	"draconic_trap": ["special", 1, "Apply a draconic trap curse to a player for 1 turn(If the cursed player attacks a draconic being they attacked themselves instead).", "enemy", "none", true],
 	
 	### DRAGON ###
 	"draconic_aura": ["curse", 1, "Reduce defense modifier of all party members to 0, apply weakness and vulnerable for 1 turn.", "all_enemies", "none", true],
 	"dragon_breathe": ["attack", 2.5, "Attack for 2.5x damage and apply burn for 3 turns.", "enemy", "none", true],
-	"dragon_heart": ["heal", .15, "Heal for 15% of max health, increase attack and defense damage by .5 for 1 turn.", "self", "none", true]
+	"dragon_heart": ["heal", 1.2, "Heal for 20% of max health, increase attack and defense damage by .5 for 1 turn.", "self", "none", true]
 	
 	#endregion
 	
@@ -247,33 +256,146 @@ var card_def: Dictionary = {
 	
 	}
 
-var card_order: Dictionary = {
-	"current_card_1": "arise",
-	"current_card_2": "soul_reaping",
-	"current_card_3": "spirit_sacrifice"
-}
-
-@onready var card_slots: Array = [
-	$CardSlot1,
-	$CardSlot2,
-	$CardSlot3
-]
+var selected_card: Node
+var screen_size
+var is_hovering_on_card
 
 func _ready() -> void:
-	update_card_slots(card_order)
-	
-func update_card_slots(_cards: Dictionary):
-	for i in range(card_slots.size()):
-		var order_key: String = "current_card_" + str(i+1)
-		var card_key: String = _cards.get(order_key, "")
-		
-		card_order[order_key] = card_key
-		
-		if card_def.has(card_key):
-			card_slots[i].text = str(card_key)
-		else:
-			card_slots[i].text = "No card assigned"
+	var screen = CAMERA.get_viewport_rect().size
+	screen_size = screen / CAMERA.zoom
 
+func on_hovered_over_card(card: Node) -> void:
+	if !is_hovering_on_card:
+		is_hovering_on_card = true
+		highlight_card(card, true)
+
+func on_hovered_off_card(card: Node) -> void:
+	highlight_card(card, false)
+	
+	var new_card_hovered = raycast_check_for_event()
+	if new_card_hovered:
+		highlight_card(new_card_hovered, true)
+	else:
+		is_hovering_on_card = false
+	
+func highlight_card(card: Node, hovered: bool) -> void:
+	if hovered:
+		card.scale = Vector2(1.05, 1.05)
+		card.z_index = 2
+	else:
+		card.scale = Vector2(1, 1)
+		card.z_index = 2
+
+func on_card_pressed(card: Node) -> void:
+	selected_card = card
+	COMBAT.on_card_clicked(card)
+
+func raycast_check_for_event() -> Node:
+	var space_state = get_world_2d().direct_space_state
+	var parameters = PhysicsPointQueryParameters2D.new()
+	parameters.position = get_global_mouse_position()
+	parameters.collide_with_areas = true
+	parameters.collision_mask = COLLISION_MASK_CARD
+	var result = space_state.intersect_point(parameters)
+	if result.size() > 0:
+		return get_card_with_highest_z_index(result)
+	return null
+
+func get_card_with_highest_z_index(cards: Array) -> Node:
+	var highest_z_card = cards[0].collider.get_parent()
+	var highest_z_index = highest_z_card.z_index
+	
+	for i in range(1, cards.size()):
+		var current_card = cards[i].collider.get_parent()
+		if current_card.z_index > highest_z_index:
+			highest_z_card = current_card
+			highest_z_index = current_card.z_index
+	return highest_z_card
+	
+func add_card_to_hand(card_key: String) -> Node:
+	if !card_def.has(card_key):
+		push_error(card_key, " is not found in Card Database!")
+		return null
+	
+	var card: Node2D = card_scene.instantiate()
+	card.card_key = card_key
+	
+	hand.add_child(card)
+	hand_cards.append(card)
+	card.set_title_text(str(card_key))
+	
+	connect_card_signals(card)
+	update_hand_layout()
+	
+	return card
+
+func remove_card(card: Node2D) -> void:
+	if !is_instance_valid(card):
+		return
+		
+	hand_cards.erase(card)
+	card.queue_free()
+	update_hand_layout()
+
+func remove_card_by_key(card_key: String) -> bool:
+	for card in hand_cards:
+		if card.card_key == card_key:
+			remove_card(card)
+			return true
+	
+	return false
+
+func connect_card_signals(card) -> void:
+	card.connect("hovered", on_hovered_over_card)
+	card.connect("hovered_off", on_hovered_off_card)
+	card.connect("clicked", on_card_pressed)
+
+func set_hand(cards: Dictionary) -> void:
+	#Remove the previous hand
+	for card in hand_cards:
+		if is_instance_valid(card):
+			card.queue_free()
+	
+	hand_cards.clear()
+	
+	#Add each non-empty card from the character's card dictionary
+	for value in cards.values():
+		if value == null:
+			continue
+		
+		var key := str(value)
+		if key.is_empty():
+			continue
+			
+		add_card_to_hand(key)
+
+func update_hand_layout() -> void:
+	var card_count := hand_cards.size()
+	if card_count == 0:
+		return
+	
+	var viewport_size = hand.get_viewport_rect().size
+	var world_size = viewport_size / CAMERA.zoom
+	var center = CAMERA.get_screen_center_position()
+	
+	
+	var start = center + Vector2(-world_size.x*.25, world_size.y*0.22)
+	var end = center + Vector2(world_size.x*.25, world_size.y*0.22)
+	var control = center + Vector2(0, world_size.y*0.08)
+	
+	for i in range(card_count):
+		var card := hand_cards[i]
+		var t := float(i + 1) / float(card_count + 1)
+		var one_minus_t := 1.0 - t
+		
+		card.position = (
+			one_minus_t * one_minus_t * start + 2.0
+			* one_minus_t * t * control + t * t * end
+		)+Vector2(0, 100)
+		
+		card.rotation = deg_to_rad(lerp(-18.0, 18.0, t))
+		card.z_index = i
+		
 #Returns the entire definition for a card
 func get_card_data(card_key) -> Array:
 	if (!card_def.has(card_key)):
@@ -307,8 +429,8 @@ func get_card_desc(card_key) -> String:
 	return String(data[2])
 
 #processes modifiers at the start of the turn
-func process_start_of_turn(character: Node) -> void:
-	modifier_system.process_start_of_turn_trigger(character, &"start_of_turn")
+func process_start_of_turn(character: Node, all_characters: Array[Node]) -> void:
+	modifier_system.process_start_of_turn_trigger(character, &"start_of_turn", all_characters)
 
 func process_owner_start_of_turn(character: Node, party_queue: Array[Node], enemy_queue: Array[Node]) -> void:
 	modifier_system.process_owner_start_of_turn_trigger(character, party_queue, enemy_queue)
@@ -323,6 +445,11 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 	
 	for i in range(_target.size()):
 		var target = _target[i]
+		
+		if (!owner.can_use_card(card_key)):
+			push_error("Character has not unlocked: "+card_key)
+			return false
+			
 		if !card_def.has(card_key):
 			push_error("Card not found: "+card_key)
 			return false
@@ -340,7 +467,6 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 			"attack":
 				var base_damage: float = owner.stats[1] * effect_value
 				var damage_applied: bool = false
-				
 				#region PLAYER
 				
 				#Unique Card Calculations
@@ -406,7 +532,12 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						base_damage = owner.stats[1] * effect_value
 						
 						if random <= 30:
-							var damage_dealt: float = modifier_system.deal_damage(owner, target, base_damage)
+							var damage_dealt: float = modifier_system.deal_damage(owner, target, base_damage, all_enemies+all_party)
+							if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
+								if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
+									CAMERA.shake(10.0, 25.0)
+
+								COMBAT.hitstop(0.07)
 							target.apply_damage_numbers(damage_dealt, false)
 						damage_applied = true
 					
@@ -416,14 +547,18 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						
 						for j in range(all_party.size()):
 							var skelly = all_party[j]
+							
+							if (!is_instance_valid(skelly)):
+								continue
+							
 							if skelly.type == "skeleton_summon":
 								print("SKELLY")
 								kill_list.append(skelly)
 								skeleton_kills += 1.5
 								
 						for kill in kill_list:
-							modifier_system.deal_damage(owner, kill, base_damage*10000)
-						
+							modifier_system.deal_damage(owner, kill, 10000, all_enemies+all_party)
+							
 						base_damage = owner.stats[1] * (effect_value+skeleton_kills)
 						damage_applied = true
 					
@@ -443,14 +578,19 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						
 						for j in range(all_enemies.size()):
 							var mum = all_enemies[j]
+							
+							if (!is_instance_valid(mum)):
+								continue
+							
 							if mum.type == "mummy":
 								print("MUMMY")
 								kill_list.append(mum)
-								mummy_kills += 1.5
+								mummy_kills += .5
 								
 						for kill in kill_list:
-							modifier_system.deal_damage(owner, kill, base_damage*10000)
-						
+							print(kill)
+							modifier_system.deal_damage(owner, kill, 10000, all_enemies+all_party)
+
 						base_damage = owner.stats[1] * (effect_value+mummy_kills)
 						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1], 1, 1, owner)
 						damage_applied = true
@@ -461,13 +601,17 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						
 						for j in range(all_enemies.size()):
 							var book = all_enemies[j]
+							
+							if (!is_instance_valid(book)):
+								continue
+							
 							if book.type == "cursed_book":
 								print("CURSED BOOK")
 								kill_list.append(book)
 								book_kills += 0.75
 								
 						for kill in kill_list:
-							modifier_system.deal_damage(owner, kill, base_damage*10000)
+							modifier_system.deal_damage(owner, kill, 10000, all_enemies+all_party)
 						
 						base_damage = owner.stats[1] * (effect_value+book_kills)
 						var curse: String = [&"weakness", &"petrify_next", &"poison_next", &"vulnerable", &"knowledge_restriction", &"slowness"].pick_random()
@@ -491,20 +635,97 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.add_modifier(&"underworld_curse", &"incoming_healing", effect_value, -1, -1, owner)
 					
 					"bloody_sacrifice":
-						base_damage = owner.stats[0]
-						modifier_system.deal_damage(owner, owner, 100000)
+						base_damage = owner.stats[0]*effect_value
+						target.add_modifier(&"bloodied", &"start_of_turn", effect_value, -1, -1, owner)
+						modifier_system.deal_damage(owner, owner, 100000, all_enemies+all_party)
 						damage_applied = true
 					
 					"dark_fire_ball":
 						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 1, 1, owner)
+					
+					"hot_rain":
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 1, 1, owner)
+					
+					"ashes":
+						var imp_kills: float = 0.0
+						var kill_list: Array = []
+						
+						for j in range(all_enemies.size()):
+							var imp = all_enemies[j]
+							print(imp.type)
+							
+							if (!is_instance_valid(imp)):
+								continue
+							
+							if imp.type == "fire_imp":
+								print("FIRE IMP")
+								kill_list.append(imp)
+								imp_kills += .5
+								
+						for kill in kill_list:
+							print(kill)
+							modifier_system.deal_damage(owner, kill, 10000, all_enemies+all_party)
+
+						base_damage = owner.stats[1] * (effect_value+imp_kills)
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1], 1, 1, owner)
+						damage_applied = true
+					
+					"lava_splash":
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 1, 1, owner)
+					
+					"red_flame":
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 1, 1, owner)
+						
+					"white_flame":
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 2, 2, owner)
+						
+					"hellfire":
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 2, 2, owner)
+					
+					"frozen_fist":
+						if random <= 80:
+							target.add_modifier(&"freeze_next", &"start_of_turn", effect_value, 1, 1, owner)
+					
+					"frozen_stomp":
+						if random <= 80:
+							target.add_modifier(&"freeze_next", &"start_of_turn", effect_value, 1, 1, owner)
+					
+					"cold_blooded":
+						if random <= 80:
+							target.add_modifier(&"pertify_next", &"start_of_turn", effect_value, 1, 1, owner)
+					
+					"frozen_fangs":
+						if random <= 80:
+							target.add_modifier(&"freeze_next", &"start_of_turn", effect_value, 1, 1, owner)
+					
+					"blizzard":
+						if random <= 80:
+							target.add_modifier(&"freeze_next", &"start_of_turn", effect_value, 1, 1, owner)
+					
+					"element_burst":
+						base_damage = owner.stats[1] * (effect_value+1.25)
+						var curse: String = [&"weakness", &"petrify_next", &"poison_next", &"vulnerable", &"slowness"].pick_random()
+						
+						if (curse == &"weakness" || curse == &"slowness"):
+							target.add_modifier(curse, &"start_of_turn", effect_value, 1, 1, owner)
+						else:
+							target.add_modifier(curse, &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
+						damage_applied = true
+					
+					"dragon_breathe":
+						target.add_modifier(&"poison_next", &"start_of_turn", effect_value*2, 3, 3, owner)
 					
 				#endregion
 				
 				if (damage_applied == false):
 					base_damage = owner.stats[1] * effect_value
 				
-				var damage_dealt: float = modifier_system.deal_damage(owner, target, base_damage)
-				target.apply_damage_numbers(damage_dealt, false)
+				var damage_dealt: float = modifier_system.deal_damage(owner, target, base_damage, all_enemies+all_party)
+				if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
+					if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
+						CAMERA.shake(10.0, 25.0)
+
+					COMBAT.hitstop(0.07)
 				applied = true
 				
 				# Soul reaping heals based on actual damage dealt
@@ -521,6 +742,14 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 				target.heal(healing)
 				target.healthbar.set_health(target.stats[0])
 				applied = true
+				
+				match card_key:
+					"dragon_heart":
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", 1.5, 1, 1, owner)
+						target.add_modifier(&"defense_bonus", &"incoming_damage", 0.5, 1, 1, owner)
+					
+					"dark_blessing":
+						target.add_modifier(&"weakness", &"outgoing_damage", effect_value-1, 2, 2, owner)
 					
 	#################################### BUFF ######################################
 
@@ -626,7 +855,25 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.add_modifier(&"vulnerable", &"incoming_damage", effect_value, 2, 2, owner)
 						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 2, 2, owner)
 						applied = true
-						
+					
+					"hells_guardian":
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, -1, 2, owner)
+					
+					"even_temper":
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 2, 2, owner)
+					
+					"mobile_fortress":
+						var last_enemy_mult: float = 1.5
+						if all_enemies.size() == 1:
+							last_enemy_mult = 2.0
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value*last_enemy_mult, 2, 2, owner)
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value*snapped(last_enemy_mult/3, 0.1), 2, 2, owner)
+					
+					"mountain_guardian":
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 2, 2, owner)
+						for character in all_party:
+							character.add_modifier(&"weakness", &"outgoing_damage", effect_value, 2, 2, owner)
+					
 					#endregion
 	################################### CURSE ######################################
 			
@@ -664,9 +911,31 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						
 						if (curse == &"weakness"):
 							target.add_modifier(curse, &"start_of_turn", effect_value-0.4, 1, 1, owner)
+						elif (curse == &"vulnerable"):
+							target.add_modifier(curse, &"start_of_turn", effect_value, 1, 1, owner)
 						else:
 							target.add_modifier(curse, &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
-						
+					
+					"death_omen":
+						target.add_modifier(&"vulnerable", &"incoming_damage", effect_value, 2, 2, owner)
+					
+					"dominating_presence":
+						target.add_modifier(&"petrify_next", &"start_of_turn", effect_value, 1, 1, owner)
+					
+					"triumphate_cry":
+						target.add_modifier(&"weakness", &"outgoing_damage", effect_value*0.3, 2, 2, owner)
+						target.add_modifier(&"vulnerable", &"incoming_damage", effect_value*1.5, 2, 2, owner)
+					
+					"lesser_draconic_aura":
+						target.add_modifier(&"weakness", &"outgoing_damage", effect_value*0.3, 1, -1, owner)
+						target.add_modifier(&"vulnerable", &"incoming_damage", effect_value*1.5, 1, -1, owner)
+					
+					"draconic_aura":
+						for mod in target.modifiers:
+							target.remove_modifier(mod.get("id"))
+						target.add_modifier(&"weakness", &"outgoing_damage", effect_value*0.3, 2, 2, owner)
+						target.add_modifier(&"vulnerable", &"incoming_damage", effect_value*1.5, 2, 2, owner)
+					
 					#endregion
 					
 	################################### SPECIAL ####################################
@@ -685,7 +954,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						owner.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, 1, owner)
 						
 						var card_choice = available_cards.pick_random()
-						print("Landon Used: ", card_choice)
+						print(owner.type, " Used: ", card_choice)
 						use_card(owner, card_choice, _target, all_enemies, all_party)
 						
 						applied = true
@@ -710,7 +979,12 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						
 						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value+1.0, -1, -1, owner)
 						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, -1, -1, owner)
-						modifier_system.deal_damage(owner, owner, 10000)
+						modifier_system.deal_damage(owner, owner, 10000, all_enemies+all_party)
+						if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
+							if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
+								CAMERA.shake(10.0, 25.0)
+
+							COMBAT.hitstop(0.07)
 						
 						applied = true
 					
@@ -720,5 +994,61 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 							COMBAT.spawn_summon("cursed_book", "Enemy")
 						else:
 							COMBAT.spawn_summon("cursed_book", "Enemy")
+						applied = true
+					
+					"wimp":
+						COMBAT.spawn_summon("fire_imp", "Enemy")
+						applied = true
+					
+					"mirage":
+						target.add_modifier(&"mirage_guard", &"incoming_damage", effect_value, -1, -1, owner)
+						
+						var current_used_slots: Array = []
+						for used_slot in all_enemies:
+							if !is_instance_valid(used_slot):
+								continue
+							
+							if used_slot.is_queued_for_deletion():
+								continue
+							
+							current_used_slots.append(int(used_slot.slot))
+						current_used_slots.sort()
+						
+						for empty_slot in range(1, target.total_slots+1):
+							if empty_slot in current_used_slots:
+								continue
+							
+							var mirage = COMBAT.spawn_summon("mirage", "Enemy")
+							
+							if (is_instance_valid(mirage)):
+								mirage.is_mirage = true
+								mirage.mirage_owner = owner
+							else:
+								push_error("Mirage is not valid instance!")
+						applied = true
+						
+					"group_sacrifice":
+						var summon: bool = true
+						
+						for enemy in all_enemies:
+							if (enemy.type == "drake"):
+								summon = false
+						
+						if (summon == true):
+							for enemy in all_enemies:
+								modifier_system.deal_damage(owner, enemy, enemy.max_health/2, all_enemies+all_party)
+							COMBAT.spawn_enemies("drake", 1)
+						else:
+							for enemy in all_enemies:
+								if (enemy.type != "drake"):
+									modifier_system.deal_damage(owner, enemy, 10000000, all_enemies+all_party)
+								if (enemy.type == "drake"):
+									enemy.add_modifier(&"damage_multiplier", &"outgoing_damage", 2, -1, -1, owner)
+									enemy.add_modifier(&"defense_bonus", &"incoming_damage", .5, -1, -1, owner)
+						
+						applied = true
+					
+					"draconic_trap":
+						target.add_modifier(&"draconic_trap", &"outgoing_damage", target.stats[1], 2, 2, owner)
 						applied = true
 	return applied

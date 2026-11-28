@@ -8,7 +8,7 @@ var transitions = TRANSITIONS.new()
 @onready var ability_menu2 = $abilityUpgrade2
 @onready var ability_menu3 = $abilityUpgrade3
 @onready var levelCounter = $levelCounter
-var character_abilities = preload("res://Scripts/Dungeon/card_control.gd").new()
+var character_abilities = preload("res://Scripts/Dungeon/Card/card_control.gd").new()
  
 var hero1Character = GameState.selected_party[0]
 var hero2Character = GameState.selected_party[1]

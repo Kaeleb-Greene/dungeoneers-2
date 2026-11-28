@@ -42,8 +42,8 @@ func process_owner_start_of_turn_trigger(owner: Node, party_list: Array[Node], e
 					#Save the values before consuming
 					var trap_damage: float = float(modifier.get("value", 0.0))
 					
-					var damage: float = deal_damage(owner, character, trap_damage)
-					character.apply_damage_numbers(damage)
+					var damage: float = deal_damage(owner, character, trap_damage, party_list+enemy_list)
+					character.take_damage(damage)
 					
 					#Consume the trap
 					character.consume_modifier(i)
@@ -51,7 +51,7 @@ func process_owner_start_of_turn_trigger(owner: Node, party_list: Array[Node], e
 			if character.is_dead:
 				break
 
-func process_start_of_turn_trigger(character: Node, trigger: StringName) -> void:
+func process_start_of_turn_trigger(character: Node, trigger: StringName, all_characters: Array[Node]) -> void:
 	if !is_instance_valid(character):
 		return
 		
@@ -89,16 +89,42 @@ func process_start_of_turn_trigger(character: Node, trigger: StringName) -> void
 				#Save the values before consuming
 				var poison_damage: float = float(modifier.get("value", 0.0))
 				
-				var damage: float = deal_damage(null, character, poison_damage)
-				character.apply_damage_numbers(damage)
-				
 				#Consume the trap
 				character.consume_modifier(i)
+				
+				var damage: float = deal_damage(null, character, poison_damage, all_characters)
 			
 		if character.is_dead:
 			break
 
-func deal_damage(attacker: Node, target: Node, base_damage: float) -> float:
+func get_mirage_target(original_target: Node, all_characters: Array[Node]) -> Node:
+	if (!is_instance_valid(original_target)):
+		return original_target
+		
+	var has_mirage_guard: bool = false
+	
+	for mod in original_target.modifiers:
+		if mod.get("id") == &"mirage_guard":
+			has_mirage_guard = true
+			break
+	
+	if !has_mirage_guard:
+		return original_target
+		
+	for possible_mirage in all_characters:
+		if (!is_instance_valid(possible_mirage)):
+			continue
+			
+		if possible_mirage.is_queued_for_deletion() || possible_mirage.is_dead || !possible_mirage.is_mirage:
+			continue
+		
+		if possible_mirage.mirage_owner != original_target:
+			continue
+			
+		return possible_mirage
+	return original_target
+			
+func deal_damage(attacker: Node, target: Node, base_damage: float, all_characters: Array[Node]) -> float:
 	if !is_instance_valid(target):
 		return 0.0
 		
@@ -106,7 +132,9 @@ func deal_damage(attacker: Node, target: Node, base_damage: float) -> float:
 		return 0.0
 	 
 	if is_instance_valid(attacker) && attacker.is_queued_for_deletion():
-		return 0.0
+		for i in target.modifiers:
+			if (!&"bloodied" in i.get("id")):
+				return 0.0
 		
 	var damage: float = base_damage
 	var defense: float = clampf(target.stats[2], 0.0, 1.0) #range of 0.0 to 1.0
@@ -140,7 +168,32 @@ func deal_damage(attacker: Node, target: Node, base_damage: float) -> float:
 				&"weakness":
 					weakness = modifier.get("value", 1.0)
 					attacker.consume_modifier(i)
-
+				
+				&"draconic_trap":
+					attacker.consume_modifier(i)
+					if (target.type == "drake"):
+						var reflected_damage: float = (
+							attacker.stats[1] * (modifier.get("value", 1.0))
+						)
+						
+						attacker.stats[0] = snapped(maxf(0.0, attacker.stats[0] - reflected_damage), 0.1)
+						attacker.healthbar.set_health(snapped(attacker.stats[0], 0.1))
+						attacker.check_death()
+						
+						return 0.0
+						
+		# ================================================================= #
+		# 						MIRAGE REDIRECTION
+		# ================================================================= #
+		
+		if is_instance_valid(attacker) && attacker.is_in_group("Party"):
+			target = get_mirage_target(target, all_characters)
+		if !is_instance_valid(target):
+			return 0.0
+			
+		if target.is_queued_for_deletion() || target.is_dead:
+			return 0.0
+		
 		# ================================================================= #
 		# 					TARGET REACTIVE MODIFIERS
 		# ================================================================= #
@@ -155,6 +208,7 @@ func deal_damage(attacker: Node, target: Node, base_damage: float) -> float:
 				#Defense Type
 				&"block_next":
 					target.consume_modifier(i)
+					return 0.0
 				
 				#Damage Reversal
 				&"parry_next":
@@ -171,7 +225,10 @@ func deal_damage(attacker: Node, target: Node, base_damage: float) -> float:
 						attacker.check_death()
 						
 						return 0.0
-
+					else:
+						print_rich("[color=red]Parry Failed: Attack too low!")
+						
+					
 		# ================================================================= #
 		# 					  TARGET DEFENSE MODIFIERS
 		# ================================================================= #
@@ -194,6 +251,7 @@ func deal_damage(attacker: Node, target: Node, base_damage: float) -> float:
 				&"huntersmark":
 					if attacker.type == "dog_summon":
 						vulnerable = snapped(float(modifier.get("value", 1.0)), 0.1)
+						
 		# ================================================================= #
 		# 					 FINAL DAMAGE CALCULATION
 		# ================================================================= #
@@ -209,9 +267,11 @@ func deal_damage(attacker: Node, target: Node, base_damage: float) -> float:
 	#Calculate actual health lost
 	var actual_damage: float = snapped(minf(damage, maxf(0.0, target.stats[0])), 0.1)
 	
-	var damage_calc = snapped(maxf(0.0, target.stats[0]-damage), 0.1)
+	var damage_calc = snapped(maxf(0.0, target.stats[0]-actual_damage), 0.1)
 	target.stats[0] = damage_calc
+	target.take_damage(actual_damage)
 	target.healthbar.set_health(damage_calc)
 	target.check_death()
 	
 	return actual_damage
+	

@@ -54,7 +54,7 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 	# determine what monsters are currently available for spawning based on the room type
 	# check whether it is a 5th level (every 5 levels is a boss battle)
 	if (!_summon_type):
-		if (!_is_boss):
+		if (!_is_boss) && (_class_type == ""):
 			match (room_type):
 				"crypt":
 					init_entity_instance(id, ["skeleton", "zombie", "skeleton", "zombie", "raider"], 4)
@@ -70,6 +70,8 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 					init_entity_instance(id, ["frost_troll", "mammoth", "sabertooth_tiger"], 2)
 				"dragons_den":
 					init_entity_instance(id, ["drake", "kobald"], 1)
+		elif (!_is_boss) && (_class_type != ""):
+			init_entity_instance(id, [_class_type], 0)
 		else:
 			print_rich("[color=red]Boss being spawned")
 			match (room_type):
@@ -95,15 +97,15 @@ func get_entity_stats(_type) -> Array:
 	match (_type):
 		#region PARTY
 		"knight":
-			return [16, 3, 0.2, ["mighty_blow", "swordsmanship", "knights_defense"]]
+			return [16, 3, 0.3, ["mighty_blow", "swordsmanship", "knights_defense"]]
 		"dwarf":
-			return [14, 3, 0.1, ["explosive", "dwarven_weaponry", "dwarven_plating"]]
+			return [14, 3, 0.2, ["explosive", "dwarven_weaponry", "dwarven_plating"]]
 		"barbarian":
 			return [18, 3, 0.1, ["taunt", "enrage", "drunken_rage"]]
 		"necromancer":
-			return [16, 2, 0.1, ["arise", "soul_reaping", "spirit_sacrifice"]]
+			return [16, 7, 0.1, ["arise", "soul_reaping", "spirit_sacrifice"]]
 		"wizard":
-			return [80, 50, 0, ["vegas_fireball", "fireball_maxima", "magical_field"]]
+			return [8, 5, 0, ["vegas_fireball", "fireball_maxima", "magical_field"]]
 		"archer":
 			return [10, 5, 0, ["arrow_barrage", "longshot", "freeze_arrow"]]
 		"huntsman":
@@ -135,7 +137,7 @@ func get_entity_stats(_type) -> Array:
 		"raider":
 			return [10, randi_range(3, 4), 0, ["rally", "raider_axe_throw", "shoot_bolt"]]	
 		"mega_knight": 
-			return [50, 3, 0, ["intermediate_strike", "chivalry", "mega_heal"]]
+			return [80, 3, 0, ["intermediate_strike", "chivalry", "mega_heal"]]
 		
 		#SWAMP
 		"goblin":
@@ -145,7 +147,7 @@ func get_entity_stats(_type) -> Array:
 		"troll":
 			return [18, randi_range(3, 4), 0, ["carnage", "piercing_gaze", "intermediate_strike"]]
 		"bog_beast": 
-			return [50, 4, 0.1, ["entangle", "blunt_rage", "heavy_strike"]]
+			return [120, 4, 0.1, ["entangle", "blunt_rage", "heavy_strike"]]
 		
 		#CURSED TOMB
 		"pharaoh":
@@ -157,7 +159,7 @@ func get_entity_stats(_type) -> Array:
 		"cobra":
 			return [18, randi_range(3,4), 0, ["strangle", "fang_strike", "intermediate_strike"]]
 		"anubis_acolyte": 
-			return [30, 3, 0, ["plague", "bloody_slash", "underworld_consumption"]]
+			return [100, 3, 0, ["plague", "bloody_slash", "underworld_consumption"]]
 		
 		#ENCHANTED LIBRARY
 		"cursed_book":
@@ -169,7 +171,7 @@ func get_entity_stats(_type) -> Array:
 		"golem":
 			return [40, 2, 0, ["rock_shield", "diamond_crust", "blood_stone"]]
 		"dark_wizard":
-			return [30, 5, 0, ["expanding_sources", "cursed_knowledge", "dark_fire_ball"]]
+			return [75, 5, 0, ["expanding_sources", "cursed_knowledge", "dark_fire_ball"]]
 			
 		#HELLSCAPE
 		"flying_demon":
@@ -181,25 +183,27 @@ func get_entity_stats(_type) -> Array:
 		"fire_serpent":
 			return [18, randi_range(3,4), 0, ["red_flame", "white_flame", "green_flame"]]
 		"hellhound":
-			return [40, 2, 0, ["hellfire", "death_omen", "hells_guardian"]]
+			return [100, 2, 0, ["hellfire", "death_omen", "hells_guardian"]]
 		
 		#FROZEN CAVERN
 		"frost_troll":
 			return [9, 2, 0, ["even_temper", "dominating_presence", "frozen_fist"]]
 		"mammoth":
-			return [14, randi_range(3, 4), 0, ["triumphate_cry", "frozen_stomp", "fortress"]]
+			return [14, randi_range(3, 4), 0, ["triumphate_cry", "frozen_stomp", "mobile_fortress"]]
 		"sabertooth_tiger":
 			return [18, randi_range(3,4), 0, ["mirage", "cold_blooded", "frozen_fangs"]]
+		"mirage":
+			return [1, 0, 0, ["null", "null", "null"]]
 		"yeti":
-			return [40, 2, 0, ["blizzard", "mountain_guardian", "inhuman_strike"]]
+			return [120, 2, 0, ["blizzard", "mountain_guardian", "inhuman_strike"]]
 		
 		#DRAGONS DEN
 		"kobald":
-			return [18, randi_range(3,4), 0, ["group_sacrifice", "draconic_trap", "intermediate_strike"]]
+			return [10, randi_range(3,4), 0, ["group_sacrifice", "draconic_trap", "intermediate_strike"]]
 		"drake":
-			return [40, 2, 0, ["element_burst", "lesser_draconic_aura", "inhuman_strike"]]
+			return [30, 2, 0, ["element_burst", "lesser_draconic_aura", "inhuman_strike"]]
 		"dragon":
-			return [30, 5, 0, ["draconic_aura", "dragon_breathe", "dragon_heart"]]
+			return [150, 5, .2, ["draconic_aura", "dragon_breathe", "dragon_heart"]]
 		
 		#endregion
 		
@@ -219,10 +223,20 @@ func init_entity_instance(id, _type, _chance) -> void:
 	id.stats[1] = stats[1]
 	id.stats[2] = stats[2]
 	id.max_health = stats[0]
-	id.cards["card_1"] = stats[3][0]
-	id.cards["card_2"] = stats[3][1]
-	id.cards["card_3"] = stats[3][2]
 	id.type = type;
+	
+	id.unlocked_cards = stats[3]
+	id.unlocked_cards.append("basic_attack") 
+	id.cards.clear()
+	
+	var starting_cards: Array = []
+	
+	if id.is_in_group("Party"):
+		starting_cards = ["basic_attack", stats[3][0]]
+	else:
+		starting_cards = stats[3]
+	for i in range(starting_cards.size()):
+		id.cards["card_"+str(i+1)] = starting_cards[i]
 	
 	# place the enemy in the correct slot
 	var slot: int = 0

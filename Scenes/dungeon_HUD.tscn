@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://babgk1uv7l72w"]
+
+[ext_resource type="Script" uid="uid://fcqr2bw0g1h2" path="res://Scripts/Dungeon/Card/card_control.gd" id="1_3046j"]
+
+[node name="HUD" type="Node2D" unique_id=1534200678]
+script = ExtResource("1_3046j")
+
+[node name="Hand" type="Node2D" parent="." unique_id=154763]
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=1044719491]
+offset_right = 40.0
+offset_bottom = 40.0
