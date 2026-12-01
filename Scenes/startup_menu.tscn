@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://drtdhwcvuq7bx"]
 
 [ext_resource type="Script" uid="uid://crd6tna4a3xtj" path="res://Scripts/startup_menu.gd" id="1_hcp74"]
+[ext_resource type="Texture2D" uid="uid://bvy1pa8xxiprf" path="res://Assets/KeyArt/MainMenuBackground.png" id="2_gpcx3"]
 [ext_resource type="Texture2D" uid="uid://bdd50weocwk7q" path="res://Assets/KeyArt/TitleCard.png" id="2_hcp74"]
+[ext_resource type="Script" uid="uid://dweq0gtakfk7x" path="res://Scenes/background_flare.gd" id="3_767sg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mrfl2"]
 
 [node name="StartupMenu" type="Control" unique_id=453158421]
 layout_mode = 3
@@ -25,6 +29,13 @@ offset_right = 160.5
 offset_bottom = 231.0
 grow_horizontal = 2
 theme_override_constants/separation = 12
+
+[node name="Background_Flare" type="Sprite2D" parent="VBoxContainer" unique_id=1927401608]
+material = SubResource("ShaderMaterial_mrfl2")
+position = Vector2(173.74994, -105.99997)
+scale = Vector2(3.781, 3.781)
+texture = ExtResource("2_gpcx3")
+script = ExtResource("3_767sg")
 
 [node name="Title" type="Sprite2D" parent="VBoxContainer" unique_id=287904650]
 position = Vector2(159.25, -209.5)
