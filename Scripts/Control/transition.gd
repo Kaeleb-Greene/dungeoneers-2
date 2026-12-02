@@ -6,6 +6,9 @@ const CHARACTER_SELECTION := "res://Scenes/party_maker_menu.tscn"
 const DUNGEON := "res://Scenes/dungeon.tscn"
 const SHOP := "res://Scenes/shop.tscn"
 
+var screen_alpha = 1
+var alpha_change = false
+
 func go_to_main_menu(tree: SceneTree) -> void:
 	tree.change_scene_to_file(MAIN_MENU)
 	

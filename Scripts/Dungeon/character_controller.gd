@@ -49,8 +49,6 @@ func _ready() -> void:
 	input_pickable = true
 	input_event.connect(_on_input_event)
 	
-	print(type, " | ", unlocked_cards)
-	
 	if (is_mirage):
 		stats = [1, 0, 0]
 		modulate.a = 0.75
