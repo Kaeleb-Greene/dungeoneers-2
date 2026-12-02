@@ -2,6 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://csufvre0pmp1g" path="res://Assets/KeyArt/PartyMakerMenu.png" id="1_13gvv"]
 [ext_resource type="Script" uid="uid://dscawx7jku5e8" path="res://Scripts/character_selection.gd" id="1_wyj0u"]
+[ext_resource type="Script" uid="uid://muel0lkcyqn5" path="res://Scenes/characterSelector.gd" id="3_1filq"]
+[ext_resource type="Texture2D" uid="uid://dsdoy652s6652" path="res://Assets/Sprites/Characters/Archer_Character_Sheet.png" id="4_1filq"]
+[ext_resource type="Texture2D" uid="uid://dr8n7eal4y5mc" path="res://Assets/Sprites/Characters/Barbarian_Character_Sheet.png" id="5_f0ljd"]
+[ext_resource type="Texture2D" uid="uid://by1v43wrhfd7v" path="res://Assets/Sprites/Characters/Druid_Character_Sheet.png" id="6_y2m31"]
+[ext_resource type="Texture2D" uid="uid://d3llkyiaggfob" path="res://Assets/Sprites/Characters/Dwarf_Character_Sheet.png" id="7_cppft"]
+[ext_resource type="Texture2D" uid="uid://dipplfd101e53" path="res://Assets/Sprites/Characters/Necromancer_Character_Sheet.png" id="8_li5hr"]
+[ext_resource type="Texture2D" uid="uid://j2js7qarqlqh" path="res://Assets/Sprites/Characters/Rogue_Character_Sheet.png" id="9_hp2vl"]
+[ext_resource type="Texture2D" uid="uid://dcybi5nctvftv" path="res://Assets/Sprites/Characters/Wizard_Character_Sheet.png" id="10_6qfc2"]
 
 [sub_resource type="Theme" id="Theme_sv1hd"]
 
@@ -28,11 +36,6 @@ texture = ExtResource("1_13gvv")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=183609359]
 zoom = Vector2(5.6, 5.6)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=777973483]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
 [node name="Label" type="Label" parent="." unique_id=812892096]
 layout_mode = 0
 offset_left = -45.0
@@ -43,82 +46,201 @@ theme_override_font_sizes/font_size = 13
 text = "Create Your Party"
 horizontal_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=485716430]
+[node name="Panel" type="Panel" parent="." unique_id=1543271516]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = -57.0
-offset_top = -44.0
-offset_right = 106.0
-offset_bottom = 63.0
+offset_left = -123.0
+offset_top = -77.0
+offset_right = 127.0
+offset_bottom = 73.0
+script = ExtResource("3_1filq")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=1842514696]
-layout_mode = 2
+[node name="character1Button" type="Button" parent="Panel" unique_id=1090834169]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 50.0
+offset_bottom = 54.0
+expand_icon = true
+
+[node name="character2Button" type="Button" parent="Panel" unique_id=1386341482]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 59.0
+offset_right = 50.0
+offset_bottom = 93.0
+expand_icon = true
+
+[node name="character3Button" type="Button" parent="Panel" unique_id=812891642]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 50.0
+offset_bottom = 134.0
+expand_icon = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1842514696]
+custom_minimum_size = Vector2(162, 100)
+layout_mode = 0
+offset_left = 66.0
+offset_top = 33.0
+offset_right = 228.0
+offset_bottom = 139.0
 theme = SubResource("Theme_sv1hd")
-scroll_horizontal_custom_step = 4096.0
-scroll_vertical_custom_step = 4096.0
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/ScrollContainer" unique_id=2146935551]
+[node name="GridContainer" type="GridContainer" parent="Panel/ScrollContainer" unique_id=2041083788]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 15.9
+theme_override_constants/h_separation = 50
+theme_override_constants/v_separation = 50
+columns = 3
 
-[node name="character1" type="Panel" parent="MarginContainer/ScrollContainer/VBoxContainer2" unique_id=149613214]
+[node name="archer" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=149613214]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer2/character1" unique_id=42813380]
+[node name="archerButton" type="Button" parent="Panel/ScrollContainer/GridContainer/archer" unique_id=42813380]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 5.0
-offset_right = 45.0
-offset_bottom = 45.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+text = "
+"
+icon = ExtResource("4_1filq")
+expand_icon = true
 
-[node name="character2" type="Panel" parent="MarginContainer/ScrollContainer/VBoxContainer2" unique_id=743656515]
+[node name="barbarian" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=357865857]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer2/character2" unique_id=22017045]
+[node name="barbarianButton" type="Button" parent="Panel/ScrollContainer/GridContainer/barbarian" unique_id=151940144]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 1.0
-offset_right = 90.0
-offset_bottom = 41.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+icon = ExtResource("5_f0ljd")
+expand_icon = true
 
-[node name="character3" type="Panel" parent="MarginContainer/ScrollContainer/VBoxContainer2" unique_id=988627179]
+[node name="druid" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=998925173]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer2/character3" unique_id=1804161813]
+[node name="druidButton" type="Button" parent="Panel/ScrollContainer/GridContainer/druid" unique_id=1079421774]
 layout_mode = 0
-offset_left = 95.0
-offset_top = -3.0
-offset_right = 135.0
-offset_bottom = 37.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+icon = ExtResource("6_y2m31")
+expand_icon = true
 
-[node name="character4" type="Panel" parent="MarginContainer/ScrollContainer/VBoxContainer2" unique_id=1936992638]
+[node name="dwarf" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1585861556]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer2/character4" unique_id=303177635]
+[node name="dwarfButton" type="Button" parent="Panel/ScrollContainer/GridContainer/dwarf" unique_id=881429683]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 45.0
-offset_right = 45.0
-offset_bottom = 85.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+icon = ExtResource("7_cppft")
+expand_icon = true
 
-[node name="character5" type="Panel" parent="MarginContainer/ScrollContainer/VBoxContainer2" unique_id=1338443446]
+[node name="necromancer" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=842791158]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer2/character5" unique_id=838251992]
+[node name="necromancerButton" type="Button" parent="Panel/ScrollContainer/GridContainer/necromancer" unique_id=1180493300]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 41.0
-offset_right = 90.0
-offset_bottom = 81.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+icon = ExtResource("8_li5hr")
+expand_icon = true
 
-[node name="character6" type="Panel" parent="MarginContainer/ScrollContainer/VBoxContainer2" unique_id=1936964782]
+[node name="rogue" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1312161119]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer2/character6" unique_id=1490723658]
+[node name="rogueButton" type="Button" parent="Panel/ScrollContainer/GridContainer/rogue" unique_id=1393725176]
 layout_mode = 0
-offset_left = 95.0
-offset_top = 37.0
-offset_right = 135.0
-offset_bottom = 77.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+icon = ExtResource("9_hp2vl")
+expand_icon = true
+
+[node name="wizard" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1900826818]
+layout_mode = 2
+
+[node name="wizardButton" type="Button" parent="Panel/ScrollContainer/GridContainer/wizard" unique_id=1437544656]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+icon = ExtResource("10_6qfc2")
+expand_icon = true
+
+[node name="button" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=2028871175]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Panel/ScrollContainer/GridContainer/button" unique_id=1266912599]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+expand_icon = true
+
+[node name="button2" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1660187277]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Panel/ScrollContainer/GridContainer/button2" unique_id=186055737]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+expand_icon = true
+
+[node name="button3" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=956773861]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Panel/ScrollContainer/GridContainer/button3" unique_id=1999980146]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+expand_icon = true
+
+[node name="button4" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1581088423]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Panel/ScrollContainer/GridContainer/button4" unique_id=1214267214]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+expand_icon = true
+
+[connection signal="pressed" from="Panel/character1Button" to="Panel" method="_on_character_1_button_pressed"]
+[connection signal="pressed" from="Panel/character2Button" to="Panel" method="_on_character_2_button_pressed"]
+[connection signal="pressed" from="Panel/character3Button" to="Panel" method="_on_character_3_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/archer/archerButton" to="Panel" method="_on_archer_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/archer/archerButton" to="Panel/ScrollContainer" method="_on_archer_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="Panel" method="_on_barbarian_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="Panel/ScrollContainer" method="_on_barbarian_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/druid/druidButton" to="Panel" method="_on_druid_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/druid/druidButton" to="Panel/ScrollContainer" method="_on_druid_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="Panel" method="_on_dwarf_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="Panel/ScrollContainer" method="_on_dwarf_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="Panel" method="_on_necromancer_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="Panel/ScrollContainer" method="_on_necromancer_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/rogue/rogueButton" to="Panel" method="_on_rogue_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/rogue/rogueButton" to="Panel/ScrollContainer" method="_on_rogue_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/wizard/wizardButton" to="Panel" method="_on_wizard_button_pressed"]
+[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/wizard/wizardButton" to="Panel/ScrollContainer" method="_on_wizard_button_pressed"]
