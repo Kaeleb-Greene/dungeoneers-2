@@ -13,8 +13,6 @@ func set_title_text(new_text: String) -> void:
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_index: int) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
-		print("EMITTING FROM: ", get_path())
-		print("CLICK CONNECTIONS: ", clicked.get_connections())
 		clicked.emit(self)
 
 func _on_area_2d_mouse_entered() -> void:

@@ -552,7 +552,6 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 								continue
 							
 							if skelly.type == "skeleton_summon":
-								print("SKELLY")
 								kill_list.append(skelly)
 								skeleton_kills += 1.5
 								
@@ -583,12 +582,10 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 								continue
 							
 							if mum.type == "mummy":
-								print("MUMMY")
 								kill_list.append(mum)
 								mummy_kills += .5
 								
 						for kill in kill_list:
-							print(kill)
 							modifier_system.deal_damage(owner, kill, 10000, all_enemies+all_party)
 
 						base_damage = owner.stats[1] * (effect_value+mummy_kills)
@@ -606,7 +603,6 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 								continue
 							
 							if book.type == "cursed_book":
-								print("CURSED BOOK")
 								kill_list.append(book)
 								book_kills += 0.75
 								
@@ -652,18 +648,15 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						
 						for j in range(all_enemies.size()):
 							var imp = all_enemies[j]
-							print(imp.type)
 							
 							if (!is_instance_valid(imp)):
 								continue
 							
 							if imp.type == "fire_imp":
-								print("FIRE IMP")
 								kill_list.append(imp)
 								imp_kills += .5
 								
 						for kill in kill_list:
-							print(kill)
 							modifier_system.deal_damage(owner, kill, 10000, all_enemies+all_party)
 
 						base_damage = owner.stats[1] * (effect_value+imp_kills)
@@ -960,16 +953,19 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = true
 						
 					"arise":
-						COMBAT.spawn_summon("skeleton_summon", "Party")
-						applied = true
+						if (!all_party.size()+1 > 6):
+							COMBAT.spawn_summon("skeleton_summon", "Party")
+							applied = true
 						
 					"mans_best_friend":
-						COMBAT.spawn_summon("dog_summon", "Party")
-						applied = true
+						if (!all_party.size()+1 > 6):
+							COMBAT.spawn_summon("dog_summon", "Party")
+							applied = true
 					
 					"call_of_the_tomb":
-						COMBAT.spawn_summon("mummy", "Enemy")
-						applied = true
+						if (!all_party.size()+1 > 6):
+							COMBAT.spawn_summon("mummy", "Enemy")
+							applied = true
 					
 					"dark_restoration":
 						
@@ -990,15 +986,19 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 					
 					"expanding_sources":
 						if random <= 30:
-							COMBAT.spawn_summon("cursed_book", "Enemy")
-							COMBAT.spawn_summon("cursed_book", "Enemy")
+							if (!all_party.size()+2 > 6):
+								COMBAT.spawn_summon("cursed_book", "Enemy")
+								COMBAT.spawn_summon("cursed_book", "Enemy")
+								applied = true
 						else:
-							COMBAT.spawn_summon("cursed_book", "Enemy")
-						applied = true
+							if (!all_party.size()+1 > 6):
+								COMBAT.spawn_summon("cursed_book", "Enemy")
+								applied = true
 					
 					"wimp":
-						COMBAT.spawn_summon("fire_imp", "Enemy")
-						applied = true
+						if (!all_party.size()+1 > 6):
+							COMBAT.spawn_summon("fire_imp", "Enemy")
+							applied = true
 					
 					"mirage":
 						target.add_modifier(&"mirage_guard", &"incoming_damage", effect_value, -1, -1, owner)

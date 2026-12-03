@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://bdtarnynm7v7g"]
 
 [ext_resource type="Script" uid="uid://mn7xr4fygdlv" path="res://Scripts/Dungeon/character_controller.gd" id="1_d86u4"]
-[ext_resource type="Texture2D" uid="uid://dhjc8uvrru6ie" path="res://icon.svg" id="2_4frha"]
 [ext_resource type="Shader" uid="uid://cnf45ndekc14c" path="res://Assets/Shaders/hit_flash.gdshader" id="2_5wdr1"]
+[ext_resource type="Script" uid="uid://cumhn33b8cm3t" path="res://Scenes/status_effect_visual.gd" id="2_m2fy5"]
 [ext_resource type="PackedScene" uid="uid://dpwe75oo0aklk" path="res://Scenes/healthbar.tscn" id="3_4frha"]
+[ext_resource type="Texture2D" uid="uid://dsdoy652s6652" path="res://Assets/Sprites/Characters/Archer_Character_Sheet.png" id="3_5wdr1"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="3_6x04s"]
 
 [sub_resource type="Animation" id="Animation_5wdr1"]
@@ -82,13 +83,22 @@ shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
 shader_parameter/hit_flash_amount = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4frha"]
-size = Vector2(64, 64)
+size = Vector2(64, 101)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_5wdr1"]
-polygon = PackedVector2Array(59.1, -64, -59, -64, -63.8, -59, -64, 61, -60.3, 64, 59.6, 64, 63.9, 59, 64, -61.1)
+polygon = PackedVector2Array(16, -78, -22, -78, -62, -4, -28, 120, 34, 122, 40, 80, 72, 34, 40, -20)
 
 [node name="party" type="CharacterBody2D" unique_id=812894927]
 script = ExtResource("1_d86u4")
+
+[node name="StatusEffectVisual" type="Node2D" parent="." unique_id=857871318]
+script = ExtResource("2_m2fy5")
+
+[node name="ColorRect" type="ColorRect" parent="StatusEffectVisual" unique_id=1812118395]
+offset_left = -62.0
+offset_top = -69.0
+offset_right = -46.0
+offset_bottom = -54.0
 
 [node name="HitFlashAnim" type="AnimationPlayer" parent="." unique_id=200207278]
 root_node = NodePath("../Sprite2D")
@@ -96,10 +106,14 @@ libraries/ = SubResource("AnimationLibrary_l5neg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600599721]
 material = SubResource("ShaderMaterial_jgrui")
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_4frha")
+position = Vector2(1, -1.0000038)
+scale = Vector2(3.925, 4)
+texture = ExtResource("3_5wdr1")
+hframes = 8
+vframes = 8
 
 [node name="Label" type="Label" parent="." unique_id=95070399]
+visible = false
 offset_left = -64.0
 offset_top = -72.0
 offset_right = -24.0
@@ -114,7 +128,7 @@ offset_right = 60.0
 offset_bottom = -40.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1027729559]
-visible = false
+position = Vector2(0, 11.5)
 shape = SubResource("RectangleShape2D_4frha")
 
 [node name="DamageNumbersOrigin" type="Node2D" parent="." unique_id=48449403]

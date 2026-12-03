@@ -270,7 +270,8 @@ func get_valid_active_character() -> Node:
 func on_card_clicked(card: Node) -> void:
 	
 	#Ingore input outside of player turn
-	if (combat_state != CombatState.PLAYER_INPUT):
+	if combat_state != CombatState.PLAYER_INPUT \
+	and combat_state != CombatState.SELECTING_TARGET:
 		return
 	
 	#skip this character turn if not valid or queued for deletion
@@ -289,6 +290,10 @@ func on_card_clicked(card: Node) -> void:
 	
 	if clicked_card_key.is_empty():
 		push_error("Clicked card has no card key!")
+		return
+	
+	if combat_state == CombatState.SELECTING_TARGET and clicked_card_key == selected_card_key:
+		cancel_card_selection()
 		return
 	
 	selected_card_key = clicked_card_key
@@ -323,6 +328,16 @@ func on_card_clicked(card: Node) -> void:
 			selected_card_key = ""
 			selected_card_node = null
 			valid_targets.clear()
+
+func cancel_card_selection() -> void:
+	clear_target_highlights()
+	
+	selected_card_key = ""
+	selected_card_node = null
+	card_key = ""
+	valid_targets.clear()
+	
+	combat_state = CombatState.PLAYER_INPUT
 
 func _on_character_clicked(character: Node) -> void:
 	
@@ -563,6 +578,7 @@ func is_valid_target(character: Node) -> bool:
 	return true
 
 func begin_target_selection() -> void:
+	clear_target_highlights()
 	
 	combat_state = CombatState.SELECTING_TARGET
 	
