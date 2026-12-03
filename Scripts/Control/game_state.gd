@@ -3,11 +3,9 @@ extends Node
 var current_level: int = 5
 var current_room_type: String = "crypt"
 var available_room_types: Array[String] = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern", "dragons_den"]
-<<<<<<< Updated upstream
+
 var selected_party: Array[String] = ["", "", ""]
-=======
-var selected_party: Array[String] = ["cleric", "necromancer", "archer"]
->>>>>>> Stashed changes
+
 
 var current_party: Array[Node] = []
 
