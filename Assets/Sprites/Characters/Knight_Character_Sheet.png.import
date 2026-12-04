@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl2qoqx75kd0c"
-path="res://.godot/imported/knight_Character_Sheet.png-82b496bd24d59e12ef633622f37bd796.ctex"
+path="res://.godot/imported/Knight_Character_Sheet.png-33ae05028fb930794a4b29833e4c26d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Characters/knight_Character_Sheet.png"
-dest_files=["res://.godot/imported/knight_Character_Sheet.png-82b496bd24d59e12ef633622f37bd796.ctex"]
+source_file="res://Assets/Sprites/Characters/Knight_Character_Sheet.png"
+dest_files=["res://.godot/imported/Knight_Character_Sheet.png-33ae05028fb930794a4b29833e4c26d7.ctex"]
 
 [params]
 

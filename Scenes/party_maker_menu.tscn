@@ -2,14 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://csufvre0pmp1g" path="res://Assets/KeyArt/PartyMakerMenu.png" id="1_13gvv"]
 [ext_resource type="Script" uid="uid://dscawx7jku5e8" path="res://Scripts/character_selection.gd" id="1_wyj0u"]
-[ext_resource type="Script" uid="uid://muel0lkcyqn5" path="res://Scripts/characterSelector.gd" id="3_1filq"]
-[ext_resource type="Texture2D" uid="uid://dsdoy652s6652" path="res://Assets/Sprites/Characters/archer_Character_Sheet.png" id="4_1filq"]
-[ext_resource type="Texture2D" uid="uid://dr8n7eal4y5mc" path="res://Assets/Sprites/Characters/barbarian_Character_Sheet.png" id="5_f0ljd"]
-[ext_resource type="Texture2D" uid="uid://by1v43wrhfd7v" path="res://Assets/Sprites/Characters/druid_Character_Sheet.png" id="6_y2m31"]
-[ext_resource type="Texture2D" uid="uid://d3llkyiaggfob" path="res://Assets/Sprites/Characters/dwarf_Character_Sheet.png" id="7_cppft"]
-[ext_resource type="Texture2D" uid="uid://dipplfd101e53" path="res://Assets/Sprites/Characters/necromancer_Character_Sheet.png" id="8_li5hr"]
-[ext_resource type="Texture2D" uid="uid://j2js7qarqlqh" path="res://Assets/Sprites/Characters/rogue_Character_Sheet.png" id="9_hp2vl"]
-[ext_resource type="Texture2D" uid="uid://dcybi5nctvftv" path="res://Assets/Sprites/Characters/wizard_Character_Sheet.png" id="10_6qfc2"]
+[ext_resource type="Script" path="res://Scenes/characterSelector.gd" id="3_1filq"]
+[ext_resource type="Texture2D" uid="uid://dsdoy652s6652" path="res://Assets/Sprites/Characters/Archer_Character_Sheet.png" id="4_1filq"]
+[ext_resource type="Texture2D" uid="uid://dr8n7eal4y5mc" path="res://Assets/Sprites/Characters/Barbarian_Character_Sheet.png" id="5_f0ljd"]
+[ext_resource type="Texture2D" uid="uid://by1v43wrhfd7v" path="res://Assets/Sprites/Characters/Druid_Character_Sheet.png" id="6_y2m31"]
+[ext_resource type="Texture2D" uid="uid://d3llkyiaggfob" path="res://Assets/Sprites/Characters/Dwarf_Character_Sheet.png" id="7_cppft"]
+[ext_resource type="Texture2D" uid="uid://dipplfd101e53" path="res://Assets/Sprites/Characters/Necromancer_Character_Sheet.png" id="8_li5hr"]
+[ext_resource type="Texture2D" uid="uid://j2js7qarqlqh" path="res://Assets/Sprites/Characters/Rogue_Character_Sheet.png" id="9_hp2vl"]
+[ext_resource type="Texture2D" uid="uid://dcybi5nctvftv" path="res://Assets/Sprites/Characters/Wizard_Character_Sheet.png" id="10_6qfc2"]
 
 [sub_resource type="Theme" id="Theme_sv1hd"]
 
@@ -36,17 +36,28 @@ texture = ExtResource("1_13gvv")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=183609359]
 zoom = Vector2(5.6, 5.6)
 
-[node name="Label" type="Label" parent="." unique_id=812892096]
+[node name="readyButtonLabel" type="Label" parent="." unique_id=493599771]
 layout_mode = 0
-offset_left = -45.0
-offset_top = -63.0
-offset_right = 92.0
-offset_bottom = -40.0
-theme_override_font_sizes/font_size = 13
-text = "Create Your Party"
-horizontal_alignment = 1
+offset_left = -35.0
+offset_top = -62.0
+offset_right = 93.0
+offset_bottom = -39.0
+theme_override_font_sizes/font_size = 12
+text = "Proceed to Dungeon"
 
-[node name="Panel" type="Panel" parent="." unique_id=1543271516]
+[node name="readyButton" type="Button" parent="readyButtonLabel" unique_id=179195868]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0.25565878, 0.25565878, 0.25565878, 1)
+top_level = true
+layout_mode = 0
+offset_left = -42.0
+offset_top = -64.0
+offset_right = 90.0
+offset_bottom = -45.0
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 7
+
+[node name="charSelectPanel" type="Panel" parent="." unique_id=1543271516]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = -123.0
@@ -55,7 +66,7 @@ offset_right = 127.0
 offset_bottom = 73.0
 script = ExtResource("3_1filq")
 
-[node name="character1Button" type="Button" parent="Panel" unique_id=1090834169]
+[node name="character1Button" type="Button" parent="charSelectPanel" unique_id=1090834169]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 20.0
@@ -63,7 +74,7 @@ offset_right = 50.0
 offset_bottom = 54.0
 expand_icon = true
 
-[node name="character2Button" type="Button" parent="Panel" unique_id=1386341482]
+[node name="character2Button" type="Button" parent="charSelectPanel" unique_id=1386341482]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 59.0
@@ -71,7 +82,7 @@ offset_right = 50.0
 offset_bottom = 93.0
 expand_icon = true
 
-[node name="character3Button" type="Button" parent="Panel" unique_id=812891642]
+[node name="character3Button" type="Button" parent="charSelectPanel" unique_id=812891642]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 100.0
@@ -79,7 +90,7 @@ offset_right = 50.0
 offset_bottom = 134.0
 expand_icon = true
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1842514696]
+[node name="ScrollContainer" type="ScrollContainer" parent="charSelectPanel" unique_id=1842514696]
 custom_minimum_size = Vector2(162, 100)
 layout_mode = 0
 offset_left = 66.0
@@ -90,17 +101,17 @@ theme = SubResource("Theme_sv1hd")
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="GridContainer" type="GridContainer" parent="Panel/ScrollContainer" unique_id=2041083788]
+[node name="GridContainer" type="GridContainer" parent="charSelectPanel/ScrollContainer" unique_id=2041083788]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/h_separation = 50
 theme_override_constants/v_separation = 50
 columns = 3
 
-[node name="archer" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=149613214]
+[node name="archer" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=149613214]
 layout_mode = 2
 
-[node name="archerButton" type="Button" parent="Panel/ScrollContainer/GridContainer/archer" unique_id=42813380]
+[node name="archerButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/archer" unique_id=42813380]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -111,10 +122,10 @@ text = "
 icon = ExtResource("4_1filq")
 expand_icon = true
 
-[node name="barbarian" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=357865857]
+[node name="barbarian" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=357865857]
 layout_mode = 2
 
-[node name="barbarianButton" type="Button" parent="Panel/ScrollContainer/GridContainer/barbarian" unique_id=151940144]
+[node name="barbarianButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/barbarian" unique_id=151940144]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -123,10 +134,10 @@ offset_bottom = 44.0
 icon = ExtResource("5_f0ljd")
 expand_icon = true
 
-[node name="druid" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=998925173]
+[node name="druid" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=998925173]
 layout_mode = 2
 
-[node name="druidButton" type="Button" parent="Panel/ScrollContainer/GridContainer/druid" unique_id=1079421774]
+[node name="druidButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/druid" unique_id=1079421774]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -135,10 +146,10 @@ offset_bottom = 44.0
 icon = ExtResource("6_y2m31")
 expand_icon = true
 
-[node name="dwarf" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1585861556]
+[node name="dwarf" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1585861556]
 layout_mode = 2
 
-[node name="dwarfButton" type="Button" parent="Panel/ScrollContainer/GridContainer/dwarf" unique_id=881429683]
+[node name="dwarfButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/dwarf" unique_id=881429683]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -147,10 +158,10 @@ offset_bottom = 44.0
 icon = ExtResource("7_cppft")
 expand_icon = true
 
-[node name="necromancer" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=842791158]
+[node name="necromancer" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=842791158]
 layout_mode = 2
 
-[node name="necromancerButton" type="Button" parent="Panel/ScrollContainer/GridContainer/necromancer" unique_id=1180493300]
+[node name="necromancerButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/necromancer" unique_id=1180493300]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -159,10 +170,10 @@ offset_bottom = 44.0
 icon = ExtResource("8_li5hr")
 expand_icon = true
 
-[node name="rogue" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1312161119]
+[node name="rogue" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1312161119]
 layout_mode = 2
 
-[node name="rogueButton" type="Button" parent="Panel/ScrollContainer/GridContainer/rogue" unique_id=1393725176]
+[node name="rogueButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/rogue" unique_id=1393725176]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -171,10 +182,10 @@ offset_bottom = 44.0
 icon = ExtResource("9_hp2vl")
 expand_icon = true
 
-[node name="wizard" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1900826818]
+[node name="wizard" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1900826818]
 layout_mode = 2
 
-[node name="wizardButton" type="Button" parent="Panel/ScrollContainer/GridContainer/wizard" unique_id=1437544656]
+[node name="wizardButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/wizard" unique_id=1437544656]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -183,10 +194,10 @@ offset_bottom = 44.0
 icon = ExtResource("10_6qfc2")
 expand_icon = true
 
-[node name="button" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=2028871175]
+[node name="button" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=2028871175]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Panel/ScrollContainer/GridContainer/button" unique_id=1266912599]
+[node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button" unique_id=1266912599]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -194,10 +205,10 @@ offset_right = 44.0
 offset_bottom = 44.0
 expand_icon = true
 
-[node name="button2" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1660187277]
+[node name="button2" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1660187277]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Panel/ScrollContainer/GridContainer/button2" unique_id=186055737]
+[node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button2" unique_id=186055737]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -205,10 +216,10 @@ offset_right = 44.0
 offset_bottom = 44.0
 expand_icon = true
 
-[node name="button3" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=956773861]
+[node name="button3" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=956773861]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Panel/ScrollContainer/GridContainer/button3" unique_id=1999980146]
+[node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button3" unique_id=1999980146]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -216,10 +227,10 @@ offset_right = 44.0
 offset_bottom = 44.0
 expand_icon = true
 
-[node name="button4" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1581088423]
+[node name="button4" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1581088423]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Panel/ScrollContainer/GridContainer/button4" unique_id=1214267214]
+[node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button4" unique_id=1214267214]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -227,20 +238,21 @@ offset_right = 44.0
 offset_bottom = 44.0
 expand_icon = true
 
-[connection signal="pressed" from="Panel/character1Button" to="Panel" method="_on_character_1_button_pressed"]
-[connection signal="pressed" from="Panel/character2Button" to="Panel" method="_on_character_2_button_pressed"]
-[connection signal="pressed" from="Panel/character3Button" to="Panel" method="_on_character_3_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/archer/archerButton" to="Panel" method="_on_archer_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/archer/archerButton" to="Panel/ScrollContainer" method="_on_archer_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="Panel" method="_on_barbarian_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="Panel/ScrollContainer" method="_on_barbarian_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/druid/druidButton" to="Panel" method="_on_druid_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/druid/druidButton" to="Panel/ScrollContainer" method="_on_druid_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="Panel" method="_on_dwarf_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="Panel/ScrollContainer" method="_on_dwarf_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="Panel" method="_on_necromancer_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="Panel/ScrollContainer" method="_on_necromancer_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/rogue/rogueButton" to="Panel" method="_on_rogue_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/rogue/rogueButton" to="Panel/ScrollContainer" method="_on_rogue_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/wizard/wizardButton" to="Panel" method="_on_wizard_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/wizard/wizardButton" to="Panel/ScrollContainer" method="_on_wizard_button_pressed"]
+[connection signal="pressed" from="readyButtonLabel/readyButton" to="." method="_on_ready_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/character1Button" to="charSelectPanel" method="_on_character_1_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/character2Button" to="charSelectPanel" method="_on_character_2_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/character3Button" to="charSelectPanel" method="_on_character_3_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/archer/archerButton" to="charSelectPanel" method="_on_archer_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/archer/archerButton" to="charSelectPanel/ScrollContainer" method="_on_archer_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="charSelectPanel" method="_on_barbarian_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="charSelectPanel/ScrollContainer" method="_on_barbarian_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/druid/druidButton" to="charSelectPanel" method="_on_druid_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/druid/druidButton" to="charSelectPanel/ScrollContainer" method="_on_druid_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="charSelectPanel" method="_on_dwarf_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="charSelectPanel/ScrollContainer" method="_on_dwarf_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="charSelectPanel" method="_on_necromancer_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="charSelectPanel/ScrollContainer" method="_on_necromancer_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueButton" to="charSelectPanel" method="_on_rogue_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueButton" to="charSelectPanel/ScrollContainer" method="_on_rogue_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardButton" to="charSelectPanel" method="_on_wizard_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardButton" to="charSelectPanel/ScrollContainer" method="_on_wizard_button_pressed"]
