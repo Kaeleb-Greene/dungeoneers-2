@@ -18,6 +18,8 @@ const IDLE_POSITION_ENEMY = [Vector2(480, -96),
 						Vector2(320, -96), 
 						Vector2(208, 0), 
 						Vector2(320, 96)]
+const SPRITE_PATH = "res://Assets/Sprites/Characters/"
+const DEFAULT_SPRITE = "skeleton_Larger.png"
 
 # basic Stats [health, attack, defense]
 var stats: Array[float] = [0.0, 0.0, 0.0]
@@ -26,10 +28,10 @@ var max_health: float = 0.0
 var modifiers: Array[Dictionary] = []
 var skip_turn = false #for freeze and petrified modifiers
 
-var type: String = ""
 var slot: int = 0
 var total_slots: int = 6
 
+var type: String = ""
 var attribute: String = ""
 var cards: Dictionary = {}
 
@@ -46,6 +48,8 @@ signal died(character: Node)
 signal character_clicked(character: Node)
 
 func _ready() -> void:
+	load_character_sprite()
+	
 	inspect_area.input_pickable = true
 	inspect_area.input_event.connect(_on_inspect_area_input_event)
 	
@@ -58,6 +62,16 @@ func _ready() -> void:
 	#debug_messages()
 	$Label.text = type
 
+func load_character_sprite() -> void:
+	var sprite_path: String = SPRITE_PATH + type.to_lower() + "_Character_Sheet.png"
+	
+	if ResourceLoader.exists(sprite_path):
+		$Sprite2D.texture = load(sprite_path) as Texture2D
+	else:
+		var fallback_path: String = SPRITE_PATH + DEFAULT_SPRITE
+		$Sprite2D.texture = load(fallback_path) as Texture2D
+		print("Missing sprite for ", type, ". Using default sprite.")
+	
 func get_unlocked_cards(entity_type: String, unlocked_cards: Array) -> Array:
 	return unlocked_cards
 
