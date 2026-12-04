@@ -44,6 +44,17 @@ offset_right = 613.0
 offset_bottom = -143.0
 script = ExtResource("1_fgaav")
 
+[node name="blurPanel" type="Panel" parent="characterStats" unique_id=1326978184]
+visible = false
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+top_level = true
+layout_mode = 0
+offset_left = 378.0
+offset_top = -74.0
+offset_right = 634.0
+offset_bottom = 354.0
+
 [node name="upgrades" type="Panel" parent="characterStats" unique_id=1164472576]
 process_mode = 3
 self_modulate = Color(1, 1, 1, 0)
@@ -51,7 +62,7 @@ layout_mode = 0
 offset_left = -38.0
 offset_top = 16.0
 offset_right = -33.0
-offset_bottom = 300.0
+offset_bottom = 405.0
 script = ExtResource("1_k6jq0")
 
 [node name="abilityUpgrade3" type="Button" parent="characterStats/upgrades" unique_id=418779002]
@@ -96,6 +107,25 @@ offset_top = -70.0
 offset_right = -4.0
 offset_bottom = -23.0
 text = "Level"
+
+[node name="proceedLabel" type="Label" parent="characterStats/upgrades" unique_id=771864421]
+layout_mode = 0
+offset_left = -699.0
+offset_top = 491.0
+offset_right = -21.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 58
+text = "Proceed to the Dungeon"
+
+[node name="proceedButton" type="Button" parent="characterStats/upgrades/proceedLabel" unique_id=1749331129]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -13.0
+offset_top = -63.0
+offset_right = 691.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 63
 
 [node name="upgradeHero" type="Button" parent="characterStats" unique_id=407854011]
 layout_mode = 0
@@ -148,16 +178,14 @@ offset_bottom = 207.0
 expand_icon = true
 
 [node name="hero2" type="Button" parent="heroes" unique_id=1474747319]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 47.0
 offset_top = 232.0
-offset_right = 221.0
+offset_right = 219.0
 offset_bottom = 426.0
 expand_icon = true
 
 [node name="hero3" type="Button" parent="heroes" unique_id=1151627383]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 48.0
 offset_top = 462.0
@@ -331,6 +359,7 @@ script = ExtResource("7_tyrku")
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade1" to="characterStats" method="_on_ability_upgrade_1_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/reroll" to="characterStats" method="_on_reroll_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/reroll" to="characterStats/upgrades" method="_on_reroll_pressed"]
+[connection signal="pressed" from="characterStats/upgrades/proceedLabel/proceedButton" to="characterStats" method="_on_proceed_button_pressed"]
 [connection signal="mouse_entered" from="characterStats/upgradeHero" to="characterStats" method="_on_upgrade_hero_mouse_entered"]
 [connection signal="mouse_exited" from="characterStats/upgradeHero" to="characterStats" method="_on_upgrade_hero_mouse_exited"]
 [connection signal="pressed" from="characterStats/upgradeHero" to="characterStats" method="_on_upgrade_hero_pressed"]

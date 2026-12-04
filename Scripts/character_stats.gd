@@ -4,16 +4,26 @@ var charStats = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 @onready var health_stat = $healthStat
 @onready var attackStat = $attackStat
 @onready var abilityText = $upgrades/abilityUpgrade1
-
+@onready var proceed = $upgrades/proceedLabel
+@onready var blur = $blurPanel
 var upgradeToken = 1
 var currHero = 0
-var hero1Health :float = 
+var hero1Health :float = 3
 var hero1Attack :float = 20
 var hero2Health :float = 30
 var hero2Attack :float = 40
 var hero3Health :float = 80
 var hero3Attack :float =20
 var heroSelected :float = 0
+
+func _process(delta: float) -> void:
+	if(upgradeToken == 0):
+		blur.visible = true
+		proceed.modulate = Color("00d616ff")
+		$upgrades/proceedLabel/proceedButton.visible = true
+	else: 
+		blur.visible = false
+		proceed.modulate = Color("414141")
 
 func _on_hero_1_pressed() -> void:
 	$healthStat.text = str(hero1Health)
@@ -154,3 +164,7 @@ func _on_ability_upgrade_1_pressed() -> void:
 			abilityText.text =  str(abilitySave) + " "
 		
 			
+
+
+func _on_proceed_button_pressed() -> void:
+		get_tree().change_scene_to_file("res://Scenes/dungeon.tscn")

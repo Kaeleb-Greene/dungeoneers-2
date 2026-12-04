@@ -1,15 +1,11 @@
 extends Panel
+var charName1 = GameState.selected_party[0].capitalize()
+var charName2 = GameState.selected_party[1].capitalize()
+var charName3 = GameState.selected_party[2].capitalize()
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$hero1.icon = load("res://Assets/Sprites/Characters/Wizard_Character_Sheet.png")
-	$hero2.icon = load("res://Assets/Sprites/Characters/{GameState.selected_party[0]}_Character_Sheet.png")
-	$hero3.icon = load("res://Assets/Sprites/Characters/{GameState.selected_party[0]}_Character_Sheet.png")
+	print(charName1)
+	$hero1.icon = load("res://Assets/Sprites/Characters/" + charName1 + "_Character_Sheet.png")
+	$hero2.icon = load("res://Assets/Sprites/Characters/" + charName2 + "_Character_Sheet.png")
+	$hero3.icon = load("res://Assets/Sprites/Characters/" + charName3 + "_Character_Sheet.png")
 	print(GameState.selected_party[0])
-
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

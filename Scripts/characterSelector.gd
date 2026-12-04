@@ -212,3 +212,58 @@ func _on_character_2_button_pressed() -> void:
 func _on_character_3_button_pressed() -> void:
 	char3.icon = load("")
 	GameState.selected_party[2] = ""
+
+
+func _on_landon_button_pressed() -> void:
+	charFilled = false
+	if(GameState.selected_party[0] == "" && charFilled == false):
+		GameState.selected_party[0] = "landon"
+		charFilled = true
+		char1.icon = load("res://Assets/Sprites/Characters/Landon_Character_Sheet.png")
+		print(GameState.selected_party[0])
+	if(GameState.selected_party[1] == "" && charFilled == false):
+		GameState.selected_party[1] = "landon"
+		charFilled = true
+		char2.icon = load("res://Assets/Sprites/Characters/Landon_Character_Sheet.png")
+	if(GameState.selected_party[2] == "" && charFilled == false):
+		GameState.selected_party[2] = "landon"
+		charFilled = true
+		char3.icon = load("res://Assets/Sprites/Characters/Landon_Character_Sheet.png")
+		print(GameState.selected_party[2])
+
+
+func _on_knight_button_pressed() -> void:
+	charFilled = false
+	if(GameState.selected_party[0] == "" && charFilled == false):
+		GameState.selected_party[0] = "knight"
+		charFilled = true
+		char1.icon = load("res://Assets/Sprites/Characters/Knight_Character_Sheet.png")
+		print(GameState.selected_party[0])
+	if(GameState.selected_party[1] == "" && charFilled == false):
+		GameState.selected_party[1] = "knight"
+		charFilled = true
+		char2.icon = load("res://Assets/Sprites/Characters/Knight_Character_Sheet.png")
+	if(GameState.selected_party[2] == "" && charFilled == false):
+		GameState.selected_party[2] = "knight"
+		charFilled = true
+		char3.icon = load("res://Assets/Sprites/Characters/Knight_Character_Sheet.png")
+		print(GameState.selected_party[2])
+
+
+
+func _on_huntsman_button_pressed() -> void:
+	charFilled = false
+	if(GameState.selected_party[0] == "" && charFilled == false):
+		GameState.selected_party[0] = "huntsman"
+		charFilled = true
+		char1.icon = load("res://Assets/Sprites/Characters/Huntsman_Character_Sheet.png")
+		print(GameState.selected_party[0])
+	if(GameState.selected_party[1] == "" && charFilled == false):
+		GameState.selected_party[1] = "huntsman"
+		charFilled = true
+		char2.icon = load("res://Assets/Sprites/Characters/Huntsman_Character_Sheet.png")
+	if(GameState.selected_party[2] == "" && charFilled == false):
+		GameState.selected_party[2] = "huntsman"
+		charFilled = true
+		char3.icon = load("res://Assets/Sprites/Characters/Huntsman_Character_Sheet.png")
+		print(GameState.selected_party[2])

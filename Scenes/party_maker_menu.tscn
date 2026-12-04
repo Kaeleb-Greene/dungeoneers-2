@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://dipplfd101e53" path="res://Assets/Sprites/Characters/Necromancer_Character_Sheet.png" id="8_li5hr"]
 [ext_resource type="Texture2D" uid="uid://j2js7qarqlqh" path="res://Assets/Sprites/Characters/Rogue_Character_Sheet.png" id="9_hp2vl"]
 [ext_resource type="Texture2D" uid="uid://dcybi5nctvftv" path="res://Assets/Sprites/Characters/Wizard_Character_Sheet.png" id="10_6qfc2"]
+[ext_resource type="Texture2D" uid="uid://37dvsbi4r5tb" path="res://Assets/Sprites/Characters/Landon_Character_Sheet.png" id="11_cppft"]
+[ext_resource type="Texture2D" uid="uid://dl2qoqx75kd0c" path="res://Assets/Sprites/Characters/Knight_Character_Sheet.png" id="12_li5hr"]
+[ext_resource type="Texture2D" uid="uid://dj4mxdh7nnivj" path="res://Assets/Sprites/Characters/Huntsman_Character_Sheet.png" id="13_hp2vl"]
 
 [sub_resource type="Theme" id="Theme_sv1hd"]
 
@@ -194,43 +197,68 @@ offset_bottom = 44.0
 icon = ExtResource("10_6qfc2")
 expand_icon = true
 
-[node name="button" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=2028871175]
+[node name="landon" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=2028871175]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button" unique_id=1266912599]
+[node name="landonButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/landon" unique_id=1266912599]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 44.0
 offset_bottom = 44.0
+icon = ExtResource("11_cppft")
 expand_icon = true
 
-[node name="button2" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1660187277]
+[node name="knight" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1660187277]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button2" unique_id=186055737]
+[node name="knightButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/knight" unique_id=186055737]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 44.0
 offset_bottom = 44.0
+icon = ExtResource("12_li5hr")
 expand_icon = true
 
-[node name="button3" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=956773861]
+[node name="huntsman" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=956773861]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button3" unique_id=1999980146]
+[node name="huntsmanButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/huntsman" unique_id=1999980146]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 44.0
 offset_bottom = 44.0
+icon = ExtResource("13_hp2vl")
 expand_icon = true
 
 [node name="button4" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1581088423]
 layout_mode = 2
 
 [node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button4" unique_id=1214267214]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+expand_icon = true
+
+[node name="button5" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=464009700]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button5" unique_id=1761861670]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 44.0
+expand_icon = true
+
+[node name="button6" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1354287998]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button6" unique_id=512257436]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
@@ -256,3 +284,6 @@ expand_icon = true
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueButton" to="charSelectPanel/ScrollContainer" method="_on_rogue_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardButton" to="charSelectPanel" method="_on_wizard_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardButton" to="charSelectPanel/ScrollContainer" method="_on_wizard_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/landon/landonButton" to="charSelectPanel" method="_on_landon_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/knight/knightButton" to="charSelectPanel" method="_on_knight_button_pressed"]
+[connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/huntsman/huntsmanButton" to="charSelectPanel" method="_on_huntsman_button_pressed"]
