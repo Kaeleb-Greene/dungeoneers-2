@@ -7,6 +7,11 @@ extends Panel
 @onready var char3 = $character3Button
 var charFilled = false
 
+func _process(delta: float) -> void:
+	if(GameState.selected_party[0] != "" && GameState.selected_party[1] != "" && GameState.selected_party[2] != ""):
+		$ScrollContainer.modulate = Color("414141")
+	else:
+		$ScrollContainer.modulate = Color("FFFF")
 
 func _on_archer_button_pressed() -> void:
 	charFilled = false

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://csufvre0pmp1g" path="res://Assets/KeyArt/PartyMakerMenu.png" id="1_13gvv"]
 [ext_resource type="Script" uid="uid://dscawx7jku5e8" path="res://Scripts/character_selection.gd" id="1_wyj0u"]
-[ext_resource type="Script" path="res://Scenes/characterSelector.gd" id="3_1filq"]
+[ext_resource type="Script" uid="uid://muel0lkcyqn5" path="res://Scripts/characterSelector.gd" id="3_1filq"]
 [ext_resource type="Texture2D" uid="uid://dsdoy652s6652" path="res://Assets/Sprites/Characters/Archer_Character_Sheet.png" id="4_1filq"]
 [ext_resource type="Texture2D" uid="uid://dr8n7eal4y5mc" path="res://Assets/Sprites/Characters/Barbarian_Character_Sheet.png" id="5_f0ljd"]
 [ext_resource type="Texture2D" uid="uid://by1v43wrhfd7v" path="res://Assets/Sprites/Characters/Druid_Character_Sheet.png" id="6_y2m31"]
