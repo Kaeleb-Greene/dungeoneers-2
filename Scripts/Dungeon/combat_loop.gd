@@ -99,9 +99,13 @@ func spawn_party() -> void:
 		var character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), true, selected_party[i], false, "")
 		
 		#connect clicked signal from character_controller
-		character.connect("character_clicked", Callable(self, "_on_character_clicked"))
-		character.mouse_entered.connect(_on_inspectable_mouse_entered.bind(character))
-		character.mouse_exited.connect(_on_inspectable_mouse_exited.bind(character))
+		var inspect_area = character.get_node("Area2D")
+		
+		inspect_area.input_pickable = true
+		inspect_area.mouse_entered.connect(_on_inspectable_mouse_entered.bind(character))
+		inspect_area.mouse_exited.connect(_on_inspectable_mouse_exited.bind(character))
+		
+		character.character_clicked.connect(_on_character_clicked)
 		
 		#connect death signal from character_controller
 		character.died.connect(_on_character_died)		
@@ -141,9 +145,13 @@ func spawn_summon(summon_type: String, group: String) -> Node:
 		turn_queue.append(character)
 	
 	#connect clicked signal from character_controller
-	character.connect("character_clicked", Callable(self, "_on_character_clicked"))
-	character.mouse_entered.connect(_on_inspectable_mouse_entered.bind(character))
-	character.mouse_exited.connect(_on_inspectable_mouse_exited.bind(character))
+	var inspect_area = character.get_node("Area2D")
+	
+	inspect_area.input_pickable = true
+	inspect_area.mouse_entered.connect(_on_inspectable_mouse_entered.bind(character))
+	inspect_area.mouse_exited.connect(_on_inspectable_mouse_exited.bind(character))
+	
+	character.character_clicked.connect(_on_character_clicked)
 	
 	return character
 	
@@ -153,9 +161,13 @@ func spawn_enemies(_type: String = "", num: int = 3) -> void:
 		var enemy = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, _type, false, "")
 		
 		#connect clicked signal from character_controller
-		enemy.connect("character_clicked", Callable(self, "_on_character_clicked"))
-		enemy.mouse_entered.connect(_on_inspectable_mouse_entered.bind(enemy))
-		enemy.mouse_exited.connect(_on_inspectable_mouse_exited.bind(enemy))
+		var inspect_area = enemy.get_node("Area2D")
+		
+		inspect_area.input_pickable = true
+		inspect_area.mouse_entered.connect(_on_inspectable_mouse_entered.bind(enemy))
+		inspect_area.mouse_exited.connect(_on_inspectable_mouse_exited.bind(enemy))
+		
+		enemy.character_clicked.connect(_on_character_clicked)
 		
 		#connect death signal from character_controller
 		enemy.died.connect(_on_character_died)
@@ -170,10 +182,14 @@ func spawn_boss() -> void:
 	var enemy = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, "", true, "")
 
 	#connect clicked signal from character_controller
-	enemy.connect("character_clicked", Callable(self, "_on_character_clicked"))
-	enemy.mouse_entered.connect(_on_inspectable_mouse_entered.bind(enemy))
-	enemy.mouse_exited.connect(_on_inspectable_mouse_exited.bind(enemy))
-
+	var inspect_area = enemy.get_node("Area2D")
+		
+	inspect_area.input_pickable = true
+	inspect_area.mouse_entered.connect(_on_inspectable_mouse_entered.bind(enemy))
+	inspect_area.mouse_exited.connect(_on_inspectable_mouse_exited.bind(enemy))
+	
+	enemy.character_clicked.connect(_on_character_clicked)
+	
 	#connect death signal from character_controller
 	enemy.died.connect(_on_character_died)
 	add_child(enemy)
@@ -634,6 +650,10 @@ func _on_hit_stop_timer_timeout() -> void:
 	get_tree().paused = false
 
 func _on_character_died(character: Node) -> void:
+	if currently_hovered == character:
+		currently_hovered = null
+		info_tooltip.hide_info()
+	
 	var old_index: int = turn_queue.find(character)
 	var was_enemy: bool = character.is_in_group("Enemy")
 	var was_active := character == active_character
@@ -741,3 +761,12 @@ func level_finish() -> void:
 func _process(_delta: float):
 	if (Input.is_action_just_pressed("Debug_Quit")):
 		get_tree().quit()
+	
+	if currently_hovered == null:
+		return
+	
+	if !is_instance_valid(currently_hovered):
+		currently_hovered = null
+		info_tooltip.hide_info()
+		return
+	

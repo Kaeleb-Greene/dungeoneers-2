@@ -9,6 +9,10 @@ signal clicked(card: Node)
 var card_key: String = ""
 
 func set_title_text(new_text: String) -> void:
+	if !is_instance_valid(title):
+		return
+	if (title.is_queued_for_deletion()):
+		return
 	title.text = new_text
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_index: int) -> void:

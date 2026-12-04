@@ -4,19 +4,20 @@ extends CharacterBody2D
 @onready var damage_numbers = $DamageNumbersOrigin
 @onready var card_controller = get_node("../HUD")
 @onready var COMBAT = get_parent()
+@onready var inspect_area = $Area2D
 
-const IDLE_POSITION_PARTY = [Vector2(-448, -64), 
-						Vector2(-320, 0), 
-						Vector2(-448, 64),
-						Vector2(-320, -80),
-						Vector2(-208, 0), 
-						Vector2(-320, 80)]
-const IDLE_POSITION_ENEMY = [Vector2(448, -64), 
-						Vector2(320, 0), 
-						Vector2(448, 64),
-						Vector2(320, -80), 
+const IDLE_POSITION_PARTY = [Vector2(-480, -96), 
+						Vector2(-352, 0), 
+						Vector2(-480, 96),
+						Vector2(-288, -96),
+						Vector2(-176, 0), 
+						Vector2(-288, 96)]
+const IDLE_POSITION_ENEMY = [Vector2(480, -96), 
+						Vector2(352, 0), 
+						Vector2(480, 96),
+						Vector2(320, -96), 
 						Vector2(208, 0), 
-						Vector2(320, 80)]
+						Vector2(320, 96)]
 
 # basic Stats [health, attack, defense]
 var stats: Array[float] = [0.0, 0.0, 0.0]
@@ -44,10 +45,9 @@ var mirage_owner: Node = null
 signal died(character: Node)
 signal character_clicked(character: Node)
 
-func _ready() -> void:	
-	#Allow this character to be clicked on
-	input_pickable = true
-	input_event.connect(_on_input_event)
+func _ready() -> void:
+	inspect_area.input_pickable = true
+	inspect_area.input_event.connect(_on_inspect_area_input_event)
 	
 	if (is_mirage):
 		stats = [1, 0, 0]
@@ -94,10 +94,15 @@ func can_use_card(card_key: String) -> bool:
 		
 	return false
 
-func _on_input_event(_viewport: Viewport, event: InputEvent, _shape_index: int):
+func _on_inspect_area_input_event(_viewport: Viewport, event: InputEvent, _shape_index: int):
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			character_clicked.emit(self)
+			
+	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_RIGHT && event.pressed:
+			if (self != COMBAT.active_character):
+				return
+			add_card_to_character("knights_defense")
 
 func update_position() -> void:
 	if (self.is_in_group("Party")):
@@ -188,13 +193,7 @@ func get_inspection_data() -> Dictionary:
 	
 	lines.append("Attack: %s" % stats[1])
 	lines.append("Defense: %s" % stats[2])
-	
-	if (is_in_group("Party")):
-		lines.append("Group: Party")
-	else:
-		lines.append("Group: Enemy")
-	
-	lines.append("")
+
 	lines.append("Active Modifiers:")
 	
 	if (modifiers.is_empty()):
@@ -220,7 +219,8 @@ func get_inspection_data() -> Dictionary:
 			lines.append(modifier_text)
 	
 	return {
-		"title": name,
+		"type": "character",
+		"title": type,
 		"lines": lines
 	}
 
@@ -268,9 +268,3 @@ func add_card_to_character(new_card: String):
 	unlock_card(new_card)
 	if equip_card(current_hand_size+1, new_card):
 		card_controller.add_card_to_hand(new_card)
-
-func _input(event) -> void:
-	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_RIGHT && event.pressed:
-		if (self != COMBAT.active_character):
-			return
-		add_card_to_character("knights_defense")

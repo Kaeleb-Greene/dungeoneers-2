@@ -40,7 +40,7 @@ func reset_enemy_slots():
 func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _summon_type: String):
 	if (_party_spawn):
 		id.add_to_group("Party")
-		init_entity_instance(id, [_class_type], 0)
+		init_entity_instance(id, {_class_type: -1})
 		return id
 	else:
 		id.add_to_group("Enemy")
@@ -49,49 +49,54 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 	
 	if (_summon_type != ""):
 		print(_summon_type)
-		init_entity_instance(id, [_summon_type], 0)
+		init_entity_instance(id, {_summon_type: -1})
 	
 	# determine what monsters are currently available for spawning based on the room type
 	# check whether it is a 5th level (every 5 levels is a boss battle)
+
+	# each character is given a rarity (-1 to 5) -1 means it will always spawn 
+	# Other numbers are a sum total adding up to 100 when multiplied by 10
+	### EXAMPLE ### {"frost_troll": 4.5, "mammoth": 3.5, "sabertooth_tiger": 2}
+	### EXAMPLE ### {"frost_troll" = 45%, "mammoth" = 35%, "sabertooth_tiger" = 20%}
 	if (!_summon_type):
 		if (!_is_boss) && (_class_type == ""):
 			match (room_type):
 				"crypt":
-					init_entity_instance(id, ["skeleton", "zombie", "skeleton", "zombie", "raider"], 4)
+					init_entity_instance(id, {"skeleton": 3, "zombie": 5, "raider": 2})
 				"swamp":
-					init_entity_instance(id, ["goblin", "orc", "troll"], 2)
+					init_entity_instance(id, {"goblin": 4, "orc": 3, "troll": 3})
 				"cursed_tomb":
-					init_entity_instance(id, ["pharaoh", "scarab_beetle", "cobra"], 2)
+					init_entity_instance(id, {"pharaoh": 2.5, "scarab_beetle": 3.5, "cobra": 4})
 				"enchanted_library":
-					init_entity_instance(id, ["golem", "evil_librarian", "cultist"], 2)
+					init_entity_instance(id, {"golem": 4, "evil_librarian": 4, "cultist": 2})
 				"hellscape":
-					init_entity_instance(id, ["flying_demon", "lava_frog", "fire_serpent"], 2)
+					init_entity_instance(id, {"flying_demon": 3.5, "lava_frog": 4.5, "fire_serpent": 2})
 				"frozen_cavern":
-					init_entity_instance(id, ["frost_troll", "mammoth", "sabertooth_tiger"], 2)
+					init_entity_instance(id, {"frost_troll": 4.5, "mammoth": 3.5, "sabertooth_tiger": 2})
 				"dragons_den":
-					init_entity_instance(id, ["drake", "kobald"], 1)
+					init_entity_instance(id, {"drake": 2.5, "kobald": 7.5})
 		elif (!_is_boss) && (_class_type != ""):
-			init_entity_instance(id, [_class_type], 0)
+			init_entity_instance(id, {_class_type: -1})
 		else:
 			print_rich("[color=red]Boss being spawned")
 			match (room_type):
 				"crypt":
-					init_entity_instance(id, ["mega_knight"], 0)
+					init_entity_instance(id, {"mega_knight": -1})
 				"swamp":
-					init_entity_instance(id, ["bog_beast"], 0)
+					init_entity_instance(id, {"bog_beast": -1})
 				"cursed_tomb":
-					init_entity_instance(id, ["anubis_acolyte"], 0)
+					init_entity_instance(id, {"anubis_acolyte": -1})
 				"enchanted_library":
-					init_entity_instance(id, ["dark_wizard"], 0)
+					init_entity_instance(id, {"dark_wizard": -1})
 				"hellscape":
-					init_entity_instance(id, ["hellhound"], 0)
+					init_entity_instance(id, {"hellhound": -1})
 				"frozen_cavern":
-					init_entity_instance(id, ["yeti"], 0)
+					init_entity_instance(id, {"yeti": -1})
 				"dragons_den":
-					init_entity_instance(id, ["dragon"], 0)
+					init_entity_instance(id, {"dragon": -1})
 	return id
 
-func get_entity_stats(_type) -> Array:
+func get_entity_stats(_type: String) -> Array:
 	# assigns different stats based on monster type
 	# each list holds [health, attack, defense]
 	match (_type):
@@ -209,13 +214,39 @@ func get_entity_stats(_type) -> Array:
 		
 	return []
 
-func init_entity_instance(id, _type, _chance) -> void:
-	var chance: int = 0
-	if (_chance != 0):
-		chance = randi_range(0, _chance)
-	else:
-		chance = 0
-	var type: String = _type[chance]
+func get_spawn_chances(monster_types: Dictionary) -> String:
+	var total_weight: float = 0.0
+	
+	#Calculate Total Rarity Weight
+	for monster in monster_types:
+		var weight: float = monster_types[monster]
+		
+		if weight == -1:
+			return monster
+		
+		if weight < 0:
+			push_error("Invalid rarity weight for: " + monster)
+			return ""
+		
+		total_weight += weight
+	if total_weight < 0:
+		push_error("Total monster rarity weight is 0!")
+		return ""
+	
+	var random: float = randf_range(0.0, total_weight)
+	var cum_weight: float = 0.0
+	
+	for monster in monster_types:
+		cum_weight += monster_types[monster]
+		
+		if random <= cum_weight:
+			return monster
+	
+	push_error("Could not get a final monster selection!")
+	return ""
+
+func init_entity_instance(id: Node, _type: Dictionary) -> void:
+	var type: String = get_spawn_chances(_type)
 	
 	# assign stats based on monster type to the new isntance of enemy
 	var stats: Array = get_entity_stats(type)
@@ -232,7 +263,7 @@ func init_entity_instance(id, _type, _chance) -> void:
 	var starting_cards: Array = []
 	
 	if id.is_in_group("Party"):
-		starting_cards = ["basic_attack", stats[3][0]]
+		starting_cards = ["basic_attack", stats[3][0], stats[3][1]]
 	else:
 		starting_cards = stats[3]
 	for i in range(starting_cards.size()):

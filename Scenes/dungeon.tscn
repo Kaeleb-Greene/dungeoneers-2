@@ -33,6 +33,11 @@ fill_from = Vector2(0.5, 0.5)
 [node name="Dungeon" type="Node2D" unique_id=1683826129]
 script = ExtResource("1_oavya")
 
+[node name="InfoToolTip" parent="." unique_id=180719780 instance=ExtResource("6_5v1xs")]
+
+[node name="Overlay" parent="InfoToolTip" index="0" unique_id=1219075286]
+mouse_filter = 2
+
 [node name="HUD" parent="." unique_id=1534200678 instance=ExtResource("2_5v1xs")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=696356979]
@@ -60,7 +65,8 @@ script = SubResource("GDScript_t83ds")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=759659790]
 z_index = -99
-scale = Vector2(2, 2)
+position = Vector2(2, 0)
+scale = Vector2(4, 4)
 texture = ExtResource("4_l3tba")
 
 [node name="HitStopTimer" type="Timer" parent="." unique_id=422188775]
@@ -68,15 +74,13 @@ process_mode = 3
 wait_time = 0.05
 one_shot = true
 
-[node name="InfoToolTip" parent="." unique_id=180719780 instance=ExtResource("6_5v1xs")]
-
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=764183169]
 color = Color(0.63866097, 0.6386611, 0.63866085, 1)
 
 [node name="LightController" type="Node2D" parent="." unique_id=1687381059]
 
 [node name="PointLight2D" type="PointLight2D" parent="LightController" unique_id=132211921]
-position = Vector2(-289, -175)
+position = Vector2(-295, -302)
 color = Color(1, 0.49803922, 0.30588236, 1)
 shadow_enabled = true
 shadow_filter = 1
@@ -86,7 +90,7 @@ texture = SubResource("GradientTexture2D_ixqhf")
 script = ExtResource("8_203el")
 
 [node name="PointLight2D2" type="PointLight2D" parent="LightController" unique_id=1861969418]
-position = Vector2(302, -162)
+position = Vector2(304, -299)
 color = Color(1, 0.49803922, 0.30588236, 1)
 energy = 1.25
 shadow_enabled = true
@@ -97,4 +101,5 @@ script = ExtResource("8_203el")
 
 [connection signal="timeout" from="HitStopTimer" to="." method="_on_hit_stop_timer_timeout"]
 
+[editable path="InfoToolTip"]
 [editable path="HUD"]

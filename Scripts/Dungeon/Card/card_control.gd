@@ -5,6 +5,7 @@ var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
 @onready var COMBAT = get_parent()
 @onready var CAMERA = get_node("../Camera2D")
 @onready var hand: Node = $Hand
+@onready var tooltip = get_node("../InfoToolTip")
 
 const card_scene = preload("res://Scenes/dungeon_card.tscn")
 const COLLISION_MASK_CARD = 1
@@ -266,6 +267,7 @@ func _ready() -> void:
 
 func on_hovered_over_card(card: Node) -> void:
 	if !is_hovering_on_card:
+		tooltip.show_info(get_inspection_data(card.card_key))
 		is_hovering_on_card = true
 		highlight_card(card, true)
 
@@ -274,8 +276,11 @@ func on_hovered_off_card(card: Node) -> void:
 	
 	var new_card_hovered = raycast_check_for_event()
 	if new_card_hovered:
+		tooltip.description_visual.text = ""
+		tooltip.show_info(get_inspection_data(new_card_hovered.card_key))
 		highlight_card(new_card_hovered, true)
 	else:
+		tooltip.hide_info()
 		is_hovering_on_card = false
 	
 func highlight_card(card: Node, hovered: bool) -> void:
@@ -434,6 +439,18 @@ func process_start_of_turn(character: Node, all_characters: Array[Node]) -> void
 
 func process_owner_start_of_turn(character: Node, party_queue: Array[Node], enemy_queue: Array[Node]) -> void:
 	modifier_system.process_owner_start_of_turn_trigger(character, party_queue, enemy_queue)
+
+func get_inspection_data(card_key: String) -> Dictionary:
+	var lines: Array[String] = []
+
+	lines.append("Description")
+	lines.append("\n"+get_card_desc(card_key))
+	
+	return {
+		"type": "card",
+		"title": card_key,
+		"lines": lines
+	}
 
 func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[Node], all_party: Array[Node]) -> bool:
 	

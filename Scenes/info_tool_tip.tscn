@@ -1,26 +1,57 @@
 [gd_scene format=3 uid="uid://b1yf4fhtpr42o"]
 
 [ext_resource type="Script" uid="uid://dvyulpaeq4skt" path="res://Scripts/Dungeon/info_tooltip.gd" id="1_1baia"]
+[ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="2_sdkcd"]
 
 [node name="InfoToolTip" type="CanvasLayer" unique_id=180719780]
 script = ExtResource("1_1baia")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1689403639]
+[node name="Overlay" type="Control" parent="." unique_id=1219075286]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Stats" type="VBoxContainer" parent="Overlay" unique_id=1430672695]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=193460125]
+[node name="StatVisuals" type="RichTextLabel" parent="Overlay/Stats" unique_id=1056689933]
+custom_minimum_size = Vector2(220, 160)
 layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_sdkcd")
+fit_content = true
+scroll_active = false
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1691865406]
-layout_mode = 2
+[node name="Title" type="Label" parent="Overlay" unique_id=886487328]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("2_sdkcd")
 
-[node name="Description" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=947587209]
-custom_minimum_size = Vector2(400, 200)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 10
-bbcode_enabled = true
+[node name="StatusEffects" type="HBoxContainer" parent="Overlay" unique_id=779296081]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=886487328]
+[node name="StatusEffectVisuals" type="RichTextLabel" parent="Overlay/StatusEffects" unique_id=1942426042]
+custom_minimum_size = Vector2(300, 160)
 layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_sdkcd")
+fit_content = true
+scroll_active = false
+
+[node name="Description" type="HBoxContainer" parent="Overlay" unique_id=690200990]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DescriptionVisual" type="RichTextLabel" parent="Overlay/Description" unique_id=861533955]
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_sdkcd")
+fit_content = true
+scroll_active = false
