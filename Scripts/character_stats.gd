@@ -1,5 +1,5 @@
 extends Panel
-
+var charStats = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 @onready var upgrade_Hero = $upgradeHero
 @onready var health_stat = $healthStat
 @onready var attackStat = $attackStat
@@ -7,7 +7,7 @@ extends Panel
 
 var upgradeToken = 1
 var currHero = 0
-var hero1Health :float = 50
+var hero1Health :float = 
 var hero1Attack :float = 20
 var hero2Health :float = 30
 var hero2Attack :float = 40
@@ -23,7 +23,11 @@ func _on_hero_1_pressed() -> void:
 	health_stat.show()
 	attackStat.show()
 
-	
+#func getStats() -> void:
+	#for(i = 0; i > 2; i++):
+		#GameState.selected_party[i]
+		#get_entity_stats[GameState.selected_party[i]] 
+
 
 func _on_hero_2_pressed() -> void:
 	$healthStat.text = str(hero2Health)
