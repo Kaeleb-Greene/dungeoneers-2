@@ -94,14 +94,14 @@ scale = Vector2(2, 2)
 text = "Resume
 "
 
-[node name="Exit" type="Button" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel" unique_id=1107219670]
+[node name="toggleTime" type="Button" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel" unique_id=1107219670]
 layout_mode = 0
 offset_left = 18.0
 offset_top = 529.0
 offset_right = 158.0
 offset_bottom = 591.0
 scale = Vector2(2, 2)
-text = "Exit
+text = "Toggle Time
 "
 
 [node name="musicSlider" type="HSlider" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel" unique_id=2113589230]
@@ -189,8 +189,7 @@ offset_top = 529.0
 offset_right = 158.0
 offset_bottom = 591.0
 scale = Vector2(2, 2)
-text = "Exit
-"
+text = "Exit"
 
 [node name="ResumeButton" type="Button" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel" unique_id=113052639]
 layout_mode = 0
@@ -223,6 +222,7 @@ text = "Quit"
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="." method="_on_options_menu_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_options_menu_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/ResumeButton2" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_resume_button_2_pressed"]
+[connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/toggleTime" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_toggle_time_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel/Options" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_options_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel/Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel/Exit" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_exit_pressed"]
