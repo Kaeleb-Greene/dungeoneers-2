@@ -64,9 +64,10 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Options"
 
-[node name="pauseUI" type="CanvasLayer" parent="MenuUI/MenuButtonUI/OptionsMenu" unique_id=818096593]
+[node name="pauseUI" type="CanvasLayer" parent="MenuUI/MenuButtonUI/OptionsMenu" unique_id=818096593 node_paths=PackedStringArray("target_texture_rect")]
 process_mode = 3
 script = ExtResource("5_767sg")
+target_texture_rect = NodePath("../../../../MenuBackground")
 
 [node name="optionsMenu" type="Panel" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" unique_id=2013997196]
 visible = false

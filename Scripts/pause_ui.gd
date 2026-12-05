@@ -1,6 +1,7 @@
 extends CanvasLayer
 
-@onready var target_texture_rect: TextureRect = $"../../../../MenuBackground"
+#@onready var target_texture_rect: TextureRect = $"../../../../MenuBackground"
+@export var target_texture_rect: TextureRect
 @onready var pause_menu = $pauseMenu
 @onready var options_menu = $optionsMenu
 
@@ -15,9 +16,9 @@ func _process(delta: float) -> void:
 func _on_toggle_time_pressed() -> void:
 	background_Day = !background_Day
 	if background_Day:
-		target_texture_rect.texture = backgroundNight
-	else:
 		target_texture_rect.texture = backgroundDay
+	else:
+		target_texture_rect.texture = backgroundNight
 
 func toggle_pause():
 	get_tree().paused = !get_tree().paused
