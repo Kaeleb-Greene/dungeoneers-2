@@ -226,6 +226,7 @@ func _on_character_3_button_pressed() -> void:
 
 
 func _on_landon_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	if(GameState.selected_party[0] == "" && charFilled == false):
 		GameState.selected_party[0] = "landon"
@@ -244,6 +245,7 @@ func _on_landon_button_pressed() -> void:
 
 
 func _on_knight_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	if(GameState.selected_party[0] == "" && charFilled == false):
 		GameState.selected_party[0] = "knight"
@@ -263,6 +265,7 @@ func _on_knight_button_pressed() -> void:
 
 
 func _on_huntsman_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	if(GameState.selected_party[0] == "" && charFilled == false):
 		GameState.selected_party[0] = "huntsman"
