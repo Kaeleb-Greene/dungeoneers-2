@@ -14,5 +14,5 @@ func _ready() -> void:
 func change_music() -> void:
 	if stream == current_track && self.playing:
 		return
-	stream = current_track
-	stream.play()
+	stream = MENU_TRACK
+	play()

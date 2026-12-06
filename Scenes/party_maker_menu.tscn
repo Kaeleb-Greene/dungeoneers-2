@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://csufvre0pmp1g" path="res://Assets/KeyArt/PartyMakerMenu.png" id="1_13gvv"]
 [ext_resource type="Script" uid="uid://dscawx7jku5e8" path="res://Scripts/character_selection.gd" id="1_wyj0u"]
 [ext_resource type="Script" uid="uid://muel0lkcyqn5" path="res://Scripts/characterSelector.gd" id="3_1filq"]
-<<<<<<< Updated upstream
 [ext_resource type="Texture2D" uid="uid://dsdoy652s6652" path="res://Assets/Sprites/Characters/Archer_Character_Sheet.png" id="4_1filq"]
 [ext_resource type="Texture2D" uid="uid://dr8n7eal4y5mc" path="res://Assets/Sprites/Characters/Barbarian_Character_Sheet.png" id="5_f0ljd"]
 [ext_resource type="Texture2D" uid="uid://by1v43wrhfd7v" path="res://Assets/Sprites/Characters/Druid_Character_Sheet.png" id="6_y2m31"]
@@ -14,16 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://37dvsbi4r5tb" path="res://Assets/Sprites/Characters/Landon_Character_Sheet.png" id="11_cppft"]
 [ext_resource type="Texture2D" uid="uid://dl2qoqx75kd0c" path="res://Assets/Sprites/Characters/Knight_Character_Sheet.png" id="12_li5hr"]
 [ext_resource type="Texture2D" uid="uid://dj4mxdh7nnivj" path="res://Assets/Sprites/Characters/Huntsman_Character_Sheet.png" id="13_hp2vl"]
-=======
-[ext_resource type="Texture2D" uid="uid://dsdoy652s6652" path="res://Assets/Sprites/Characters/archer_Character_Sheet.png" id="4_1filq"]
-[ext_resource type="Texture2D" uid="uid://dr8n7eal4y5mc" path="res://Assets/Sprites/Characters/barbarian_Character_Sheet.png" id="5_f0ljd"]
-[ext_resource type="Texture2D" uid="uid://by1v43wrhfd7v" path="res://Assets/Sprites/Characters/druid_Character_Sheet.png" id="6_y2m31"]
-[ext_resource type="Texture2D" uid="uid://d3llkyiaggfob" path="res://Assets/Sprites/Characters/dwarf_Character_Sheet.png" id="7_cppft"]
-[ext_resource type="Texture2D" uid="uid://dipplfd101e53" path="res://Assets/Sprites/Characters/necromancer_Character_Sheet.png" id="8_li5hr"]
-[ext_resource type="Texture2D" uid="uid://j2js7qarqlqh" path="res://Assets/Sprites/Characters/rogue_Character_Sheet.png" id="9_hp2vl"]
-[ext_resource type="Texture2D" uid="uid://dcybi5nctvftv" path="res://Assets/Sprites/Characters/wizard_Character_Sheet.png" id="10_6qfc2"]
-[ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="11_f0ljd"]
->>>>>>> Stashed changes
 
 [sub_resource type="Theme" id="Theme_sv1hd"]
 
@@ -277,7 +266,6 @@ offset_right = 44.0
 offset_bottom = 44.0
 expand_icon = true
 
-<<<<<<< Updated upstream
 [connection signal="pressed" from="readyButtonLabel/readyButton" to="." method="_on_ready_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/character1Button" to="charSelectPanel" method="_on_character_1_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/character2Button" to="charSelectPanel" method="_on_character_2_button_pressed"]
@@ -299,36 +287,3 @@ expand_icon = true
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/landon/landonButton" to="charSelectPanel" method="_on_landon_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/knight/knightButton" to="charSelectPanel" method="_on_knight_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/huntsman/huntsmanButton" to="charSelectPanel" method="_on_huntsman_button_pressed"]
-=======
-[node name="button4" type="Panel" parent="Panel/ScrollContainer/GridContainer" unique_id=1581088423]
-layout_mode = 2
-
-[node name="Button" type="Button" parent="Panel/ScrollContainer/GridContainer/button4" unique_id=1214267214]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
-expand_icon = true
-
-[node name="ClickCard" type="AudioStreamPlayer2D" parent="." unique_id=248671498]
-stream = ExtResource("11_f0ljd")
-
-[connection signal="pressed" from="Panel/character1Button" to="Panel" method="_on_character_1_button_pressed"]
-[connection signal="pressed" from="Panel/character2Button" to="Panel" method="_on_character_2_button_pressed"]
-[connection signal="pressed" from="Panel/character3Button" to="Panel" method="_on_character_3_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/archer/archerButton" to="Panel" method="_on_archer_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/archer/archerButton" to="Panel/ScrollContainer" method="_on_archer_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="Panel" method="_on_barbarian_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="Panel/ScrollContainer" method="_on_barbarian_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/druid/druidButton" to="Panel" method="_on_druid_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/druid/druidButton" to="Panel/ScrollContainer" method="_on_druid_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="Panel" method="_on_dwarf_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="Panel/ScrollContainer" method="_on_dwarf_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="Panel" method="_on_necromancer_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="Panel/ScrollContainer" method="_on_necromancer_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/rogue/rogueButton" to="Panel" method="_on_rogue_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/rogue/rogueButton" to="Panel/ScrollContainer" method="_on_rogue_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/wizard/wizardButton" to="Panel" method="_on_wizard_button_pressed"]
-[connection signal="pressed" from="Panel/ScrollContainer/GridContainer/wizard/wizardButton" to="Panel/ScrollContainer" method="_on_wizard_button_pressed"]
->>>>>>> Stashed changes
