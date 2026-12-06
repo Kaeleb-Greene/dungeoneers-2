@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dltvm0qw4fmsr"
-path="res://.godot/imported/skeleton_Larger.png-79df41c39e75e44aac0e56c37ef89dff.ctex"
+path="res://.godot/imported/Skeleton_Larger.png-33156307b3f316919901cbf02af83a08.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Characters/skeleton_Larger.png"
-dest_files=["res://.godot/imported/skeleton_Larger.png-79df41c39e75e44aac0e56c37ef89dff.ctex"]
+source_file="res://Assets/Sprites/Characters/Skeleton_Larger.png"
+dest_files=["res://.godot/imported/Skeleton_Larger.png-33156307b3f316919901cbf02af83a08.ctex"]
 
 [params]
 
