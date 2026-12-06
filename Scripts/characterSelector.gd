@@ -39,19 +39,6 @@ func _on_archer_button_pressed() -> void:
 		print("3rd if statement")
 		print(GameState.selected_party[2])
 
-
-		
-				
-		
-
-			
-		
-
-		
-			
-				
-
-
 func _on_barbarian_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
@@ -76,7 +63,6 @@ func _on_barbarian_button_pressed() -> void:
 		char3.icon = load("res://Assets/Sprites/Characters/Barbarian_Character_Sheet.png")
 		print("3rd if statement")
 		print(GameState.selected_party[2])
-
 
 func _on_druid_button_pressed() -> void:
 	SFX.play()
@@ -103,7 +89,6 @@ func _on_druid_button_pressed() -> void:
 		print("3rd if statement")
 		print(GameState.selected_party[2])
 
-
 func _on_dwarf_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
@@ -129,7 +114,6 @@ func _on_dwarf_button_pressed() -> void:
 		print("3rd if statement")
 		print(GameState.selected_party[2])
 
-
 func _on_necromancer_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
@@ -154,7 +138,6 @@ func _on_necromancer_button_pressed() -> void:
 		char3.icon = load("res://Assets/Sprites/Characters/Necromancer_Character_Sheet.png")
 		print("3rd if statement")
 		print(GameState.selected_party[2])
-
 
 func _on_rogue_button_pressed() -> void:
 	SFX.play()
@@ -206,24 +189,20 @@ func _on_wizard_button_pressed() -> void:
 		print("3rd if statement")
 		print(GameState.selected_party[2])
 
-
 func _on_character_1_button_pressed() -> void:
 	SFX.play()
 	char1.icon = load("")
 	GameState.selected_party[0] = ""
-
 
 func _on_character_2_button_pressed() -> void:
 	SFX.play()
 	char2.icon = load("")
 	GameState.selected_party[1] = ""
 
-
 func _on_character_3_button_pressed() -> void:
 	SFX.play()
 	char3.icon = load("")
 	GameState.selected_party[2] = ""
-
 
 func _on_landon_button_pressed() -> void:
 	SFX.play()
@@ -243,7 +222,6 @@ func _on_landon_button_pressed() -> void:
 		char3.icon = load("res://Assets/Sprites/Characters/Landon_Character_Sheet.png")
 		print(GameState.selected_party[2])
 
-
 func _on_knight_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
@@ -262,8 +240,6 @@ func _on_knight_button_pressed() -> void:
 		char3.icon = load("res://Assets/Sprites/Characters/Knight_Character_Sheet.png")
 		print(GameState.selected_party[2])
 
-
-
 func _on_huntsman_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
@@ -280,4 +256,40 @@ func _on_huntsman_button_pressed() -> void:
 		GameState.selected_party[2] = "huntsman"
 		charFilled = true
 		char3.icon = load("res://Assets/Sprites/Characters/Huntsman_Character_Sheet.png")
+		print(GameState.selected_party[2])
+
+func _on_alchemist_button_pressed() -> void:
+	SFX.play()
+	charFilled = false
+	if(GameState.selected_party[0] == "" && charFilled == false):
+		GameState.selected_party[0] = "alchemist"
+		charFilled = true
+		char1.icon = load("res://Assets/Sprites/Characters/alchemist_Character_Sheet.png")
+		print(GameState.selected_party[0])
+	if(GameState.selected_party[1] == "" && charFilled == false):
+		GameState.selected_party[1] = "alchemist"
+		charFilled = true
+		char2.icon = load("res://Assets/Sprites/Characters/alchemist_Character_Sheet.png")
+	if(GameState.selected_party[2] == "" && charFilled == false):
+		GameState.selected_party[2] = "alchemist"
+		charFilled = true
+		char3.icon = load("res://Assets/Sprites/Characters/alchemist_Character_Sheet.png")
+		print(GameState.selected_party[2])
+
+func _on_cleric_button_pressed() -> void:
+	SFX.play()
+	charFilled = false
+	if(GameState.selected_party[0] == "" && charFilled == false):
+		GameState.selected_party[0] = "cleric"
+		charFilled = true
+		char1.icon = load("res://Assets/Sprites/Characters/cleric_Character_Sheet.png")
+		print(GameState.selected_party[0])
+	if(GameState.selected_party[1] == "" && charFilled == false):
+		GameState.selected_party[1] = "cleric"
+		charFilled = true
+		char2.icon = load("res://Assets/Sprites/Characters/cleric_Character_Sheet.png")
+	if(GameState.selected_party[2] == "" && charFilled == false):
+		GameState.selected_party[2] = "cleric"
+		charFilled = true
+		char3.icon = load("res://Assets/Sprites/Characters/cleric_Character_Sheet.png")
 		print(GameState.selected_party[2])
