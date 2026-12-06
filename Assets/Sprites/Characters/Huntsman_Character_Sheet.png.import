@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj4mxdh7nnivj"
-path="res://.godot/imported/Huntsman_Character_Sheet.png-f5c61092667822a74f3c4e451bc70581.ctex"
+path="res://.godot/imported/huntsman_Character_Sheet.png-7161602e502e36c4669d238f4c73d3ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Characters/Huntsman_Character_Sheet.png"
-dest_files=["res://.godot/imported/Huntsman_Character_Sheet.png-f5c61092667822a74f3c4e451bc70581.ctex"]
+source_file="res://Assets/Sprites/Characters/huntsman_Character_Sheet.png"
+dest_files=["res://.godot/imported/huntsman_Character_Sheet.png-7161602e502e36c4669d238f4c73d3ea.ctex"]
 
 [params]
 
