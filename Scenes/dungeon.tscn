@@ -5,7 +5,14 @@
 [ext_resource type="Script" uid="uid://b03urwkf6y7ui" path="res://Scripts/Dungeon/camera_handling.gd" id="4_dcl0p"]
 [ext_resource type="Texture2D" uid="uid://bck5fxp0oa21w" path="res://Scenes/crypt_background_test_1.png" id="4_l3tba"]
 [ext_resource type="PackedScene" uid="uid://b1yf4fhtpr42o" path="res://Scenes/info_tool_tip.tscn" id="6_5v1xs"]
+[ext_resource type="AudioStream" uid="uid://cleio2im10uym" path="res://Assets/SFX/WeakStrike.mp3" id="7_4qg0q"]
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="8_203el"]
+[ext_resource type="AudioStream" uid="uid://dnecpnhe7w4hk" path="res://Assets/SFX/IntermediateStrike.mp3" id="8_tr666"]
+[ext_resource type="AudioStream" uid="uid://cnf3hl5a0axn0" path="res://Assets/SFX/HeavyStrike.mp3" id="9_eoyr6"]
+[ext_resource type="AudioStream" uid="uid://dp0r4a46bcmje" path="res://Assets/SFX/Healing.mp3" id="10_x01mf"]
+[ext_resource type="AudioStream" uid="uid://bmg8tngnma7hk" path="res://Assets/SFX/Parry.mp3" id="11_ocu3a"]
+[ext_resource type="AudioStream" uid="uid://cguw85jlo5k" path="res://Assets/SFX/ArrowStrike.mp3" id="12_oqkf0"]
+[ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="13_7qtdt"]
 
 [sub_resource type="GDScript" id="GDScript_t83ds"]
 script/source = "extends Node2D
@@ -98,6 +105,36 @@ shadow_filter = 1
 shadow_filter_smooth = 2.5
 texture = SubResource("GradientTexture2D_ixqhf")
 script = ExtResource("8_203el")
+
+[node name="WeakStrike" type="AudioStreamPlayer2D" parent="." unique_id=80545221]
+process_mode = 3
+stream = ExtResource("7_4qg0q")
+volume_db = -9.75
+
+[node name="IntermediateStrike" type="AudioStreamPlayer2D" parent="." unique_id=890924701]
+process_mode = 3
+stream = ExtResource("8_tr666")
+volume_db = -9.208
+
+[node name="HeavyStrike" type="AudioStreamPlayer2D" parent="." unique_id=1970846788]
+process_mode = 3
+stream = ExtResource("9_eoyr6")
+
+[node name="Healing" type="AudioStreamPlayer2D" parent="." unique_id=311082557]
+process_mode = 3
+stream = ExtResource("10_x01mf")
+
+[node name="Parry" type="AudioStreamPlayer2D" parent="." unique_id=1555942061]
+process_mode = 3
+stream = ExtResource("11_ocu3a")
+
+[node name="ArrowStrike" type="AudioStreamPlayer2D" parent="." unique_id=969857825]
+process_mode = 3
+stream = ExtResource("12_oqkf0")
+
+[node name="PlayCard" type="AudioStreamPlayer2D" parent="." unique_id=455133758]
+process_mode = 3
+stream = ExtResource("13_7qtdt")
 
 [connection signal="timeout" from="HitStopTimer" to="." method="_on_hit_stop_timer_timeout"]
 

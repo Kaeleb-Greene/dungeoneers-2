@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://deyeqe180dbwk" path="res://Assets/KeyArt/MainMenuBackground.png" id="2_gpcx3"]
 [ext_resource type="Texture2D" uid="uid://bdd50weocwk7q" path="res://Assets/KeyArt/TitleCard.png" id="2_hcp74"]
 [ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="5_767sg"]
+[ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="6_mrfl2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mrfl2"]
 shader = ExtResource("2_767sg")
@@ -218,6 +219,10 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Quit"
+
+[node name="ButtonClick" type="AudioStreamPlayer2D" parent="." unique_id=1895314966]
+stream = ExtResource("6_mrfl2")
+volume_db = -8.125
 
 [connection signal="pressed" from="MenuUI/MenuButtonUI/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="." method="_on_options_menu_pressed"]

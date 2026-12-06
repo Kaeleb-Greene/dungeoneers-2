@@ -11,6 +11,9 @@ var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 @onready var CONTROL: Node = $HUD
 @onready var HITSTOP: Timer = $HitStopTimer
 
+#Get the SFX
+@onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard]
+
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip
 
@@ -284,6 +287,7 @@ func get_valid_active_character() -> Node:
 	return get_next_character()
 
 func on_card_clicked(card: Node) -> void:
+	SFX[6].play()
 	
 	#Ingore input outside of player turn
 	if combat_state != CombatState.PLAYER_INPUT \

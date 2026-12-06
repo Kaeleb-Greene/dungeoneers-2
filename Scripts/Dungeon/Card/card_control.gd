@@ -736,6 +736,23 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						CAMERA.shake(10.0, 25.0)
 
 					COMBAT.hitstop(0.07)
+				if (card_key == "arrow_barrage"
+				|| card_key == "freeze_arrow"
+				|| card_key == "longshot"
+				|| card_key == "shoot_arrow"
+				|| card_key == "shoot_bolt"
+				|| card_key == "dagger_throw"):
+					COMBAT.SFX[5].play()
+				else:
+					if damage_dealt < 5:
+						COMBAT.SFX[0].pitch_scale = randf_range(1.4, 0.75)
+						COMBAT.SFX[0].play()
+					elif damage_dealt < 12:
+						COMBAT.SFX[1].pitch_scale = randf_range(1.2, 0.8)
+						COMBAT.SFX[1].play()
+					else:
+						COMBAT.SFX[2].pitch_scale = randf_range(1.2, 0.8)
+						COMBAT.SFX[2].play()
 				applied = true
 				
 				# Soul reaping heals based on actual damage dealt
@@ -751,6 +768,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 				var healing: float = target.max_health * (effect_value - 1.0)
 				target.heal(healing)
 				target.healthbar.set_health(target.stats[0])
+				COMBAT.SFX[3].play()
 				applied = true
 				
 				match card_key:

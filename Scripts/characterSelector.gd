@@ -5,6 +5,7 @@ extends Panel
 @onready var char1 = $character1Button
 @onready var char2 = $character2Button
 @onready var char3 = $character3Button
+@onready var SFX = get_node("../ClickCard")
 var charFilled = false
 
 func _process(delta: float) -> void:
@@ -14,6 +15,7 @@ func _process(delta: float) -> void:
 		$ScrollContainer.modulate = Color("FFFF")
 
 func _on_archer_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
@@ -51,6 +53,7 @@ func _on_archer_button_pressed() -> void:
 
 
 func _on_barbarian_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
@@ -76,6 +79,7 @@ func _on_barbarian_button_pressed() -> void:
 
 
 func _on_druid_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
@@ -101,6 +105,7 @@ func _on_druid_button_pressed() -> void:
 
 
 func _on_dwarf_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
@@ -126,6 +131,7 @@ func _on_dwarf_button_pressed() -> void:
 
 
 func _on_necromancer_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
@@ -151,6 +157,7 @@ func _on_necromancer_button_pressed() -> void:
 
 
 func _on_rogue_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
@@ -175,6 +182,7 @@ func _on_rogue_button_pressed() -> void:
 		print(GameState.selected_party[2])
 
 func _on_wizard_button_pressed() -> void:
+	SFX.play()
 	charFilled = false
 	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
@@ -200,16 +208,19 @@ func _on_wizard_button_pressed() -> void:
 
 
 func _on_character_1_button_pressed() -> void:
+	SFX.play()
 	char1.icon = load("")
 	GameState.selected_party[0] = ""
 
 
 func _on_character_2_button_pressed() -> void:
+	SFX.play()
 	char2.icon = load("")
 	GameState.selected_party[1] = ""
 
 
 func _on_character_3_button_pressed() -> void:
+	SFX.play()
 	char3.icon = load("")
 	GameState.selected_party[2] = ""
 

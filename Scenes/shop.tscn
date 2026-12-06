@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b7fbg1vhs0ccs" path="res://Scripts/character_stats.gd" id="1_fgaav"]
 [ext_resource type="Script" uid="uid://0cv1xskgfvou" path="res://Scripts/shopUpgrades.gd" id="1_k6jq0"]
 [ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="4_8kdgp"]
-[ext_resource type="Script" uid="uid://he4futk56k5h" path="res://Scenes/heroButtonsShop.gd" id="6_s8dlv"]
+[ext_resource type="Script" uid="uid://he4futk56k5h" path="res://Scripts/heroButtonsShop.gd" id="6_s8dlv"]
 [ext_resource type="Texture2D" uid="uid://sdwygerucufs" path="res://Assets/KeyArt/ShopMenu.png" id="7_s8dlv"]
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="7_tyrku"]
 [ext_resource type="PackedScene" uid="uid://d044th6buajhx" path="res://Scenes/shopkeeper.tscn" id="7_ymrm4"]

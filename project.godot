@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 GameState="*uid://dq7i72ymps8i5"
 DamageNumbers="*uid://qxiuy02x6hii"
+Sfx="*uid://bthhb6cj2t05h"
+StartMenuBackgroundMusic="*uid://nay1m163qpbx"
 
 [display]
 

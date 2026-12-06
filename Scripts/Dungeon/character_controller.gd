@@ -72,6 +72,9 @@ func load_character_sprite() -> void:
 		$Sprite2D.texture = load(fallback_path) as Texture2D
 		print("Missing sprite for ", type, ". Using default sprite.")
 	
+	if (is_in_group("Enemy")):
+		$Sprite2D.flip_h = true
+	
 func get_unlocked_cards(entity_type: String, unlocked_cards: Array) -> Array:
 	return unlocked_cards
 

@@ -93,6 +93,9 @@ func _process(_delta) -> void:
 		
 		if rooms.size() > 0:
 			GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
+			if GameState.current_level < 25:
+				while GameState.current_room_type == "dragons_den":
+					GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
 			transitions.start_dungeon(get_tree())
 		else:
 			push_error("No Available Room Types")
