@@ -51,7 +51,7 @@ func process_owner_start_of_turn_trigger(owner: Node, party_list: Array[Node], e
 			if character.is_dead:
 				break
 
-func process_start_of_turn_trigger(character: Node, trigger: StringName, all_characters: Array[Node]) -> void:
+func process_start_of_turn_trigger(character: Node, _trigger: StringName, all_characters: Array[Node]) -> void:
 	if !is_instance_valid(character):
 		return
 		
@@ -92,7 +92,7 @@ func process_start_of_turn_trigger(character: Node, trigger: StringName, all_cha
 				#Consume the trap
 				character.consume_modifier(i)
 				
-				var damage: float = deal_damage(null, character, poison_damage, all_characters)
+				var _damage: float = deal_damage(null, character, poison_damage, all_characters)
 			
 		if character.is_dead:
 			break

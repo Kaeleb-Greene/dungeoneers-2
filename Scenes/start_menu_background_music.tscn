@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://nay1m163qpbx"]
 
 [ext_resource type="AudioStream" uid="uid://dm3xypqbdoqb3" path="res://Assets/Music/MenuBackgroundMusic.mp3" id="1_tgffn"]
-[ext_resource type="Script" uid="uid://b8bdnvcotlili" path="res://Scenes/background_music.gd" id="2_xdepp"]
+[ext_resource type="Script" uid="uid://b8bdnvcotlili" path="res://Scripts/Control/background_music.gd" id="2_xdepp"]
 
 [node name="StartMenuBackgroundMusic" type="AudioStreamPlayer" unique_id=1133175353]
 process_mode = 3

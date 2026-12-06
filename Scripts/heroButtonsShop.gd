@@ -1,7 +1,7 @@
 extends Panel
-var charName1 = GameState.selected_party[0].capitalize()
-var charName2 = GameState.selected_party[1].capitalize()
-var charName3 = GameState.selected_party[2].capitalize()
+var charName1 = GameState.selected_party[0]
+var charName2 = GameState.selected_party[1]
+var charName3 = GameState.selected_party[2]
 
 func _ready() -> void:
 	print(charName1)

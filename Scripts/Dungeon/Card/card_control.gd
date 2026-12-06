@@ -375,6 +375,9 @@ func set_hand(cards: Dictionary) -> void:
 		add_card_to_hand(key)
 
 func update_hand_layout() -> void:
+	if !is_inside_tree():
+		return
+	
 	var card_count := hand_cards.size()
 	if card_count == 0:
 		return
@@ -453,12 +456,26 @@ func get_inspection_data(card_key: String) -> Dictionary:
 	}
 
 func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[Node], all_party: Array[Node]) -> bool:
-	
 	var card_type: String = get_card_type(card_key)
 	var effect_value: float = get_card_value(card_key)
 	var random: int = randi_range(1, 100) #Determines chance based card values
 	
 	var applied: bool = false # checks whether a card has been used
+	var study_time_card: String = ""
+	
+	#Study Time Exception Handling
+	if card_key == "study_time":
+		var available_cards: Array = []
+		for card in card_def:
+			var _type = get_card_type(card)
+			if _type == "attack":
+				available_cards.append(card)
+		study_time_card = available_cards.pick_random()
+		owner.unlock_card(study_time_card)
+		var current_hand_size: int = 0
+		for i in owner.cards:
+			current_hand_size += 1
+		owner.equip_card(current_hand_size+1, study_time_card)
 	
 	for i in range(_target.size()):
 		var target = _target[i]
@@ -472,9 +489,11 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 			return false
 		
 		if (!is_instance_valid(owner) || owner.is_queued_for_deletion()):
+			push_error("Owner is not valid!")
 			return false
 			 
 		if (!is_instance_valid(target) || target.is_queued_for_deletion()):
+			push_warning("Target is not valid!")
 			continue
 			
 		match card_type:
@@ -555,7 +574,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 									CAMERA.shake(10.0, 25.0)
 
 								COMBAT.hitstop(0.07)
-							target.apply_damage_numbers(damage_dealt, false)
+							target.take_damage(damage_dealt, false)
 						damage_applied = true
 					
 					"spirit_sacrifice":
@@ -583,7 +602,8 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 				#region MONSTER
 					"poison_strike":
 						target.add_modifier(&"poison_next", &"start_of_turn", effect_value*owner.stats[1], 2, 2, owner)
-					
+						print("Poison Strike has been played")
+						
 					"entangle":
 						if random <= 70:
 							target.add_modifier(&"petrify_next", &"start_of_turn", effect_value, 1, 1, owner)
@@ -848,7 +868,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 							if (health_difference > 0): # check for a full 10% (don't count it if it drops into negatives)
 								health_bonus += 1
 						
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", (effect_value*10)+(health_bonus/4), 2, -1, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", (effect_value*10.0)+(health_bonus/4.0), 2, -1, owner)
 						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value*health_bonus, 2, -1, owner)
 					
 					"thick_hide":
@@ -972,19 +992,10 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 				match card_key:
 					
 					"study_time":
-						var available_cards: Array = []
-						
-						for card in card_def:
-							var _type = get_card_type(card)
-							if _type == "attack":
-								available_cards.append(card)
-						
 						owner.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, 1, owner)
-						
-						var card_choice = available_cards.pick_random()
-						print(owner.type, " Used: ", card_choice)
-						use_card(owner, card_choice, _target, all_enemies, all_party)
-						
+						print(owner.type, " Used: ", study_time_card)
+						use_card(owner, study_time_card, _target, all_enemies, all_party)
+						owner.remove_card(study_time_card)
 						applied = true
 						
 					"arise":

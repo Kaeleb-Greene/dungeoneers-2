@@ -75,8 +75,8 @@ func load_character_sprite() -> void:
 	if (is_in_group("Enemy")):
 		$Sprite2D.flip_h = true
 	
-func get_unlocked_cards(entity_type: String, unlocked_cards: Array) -> Array:
-	return unlocked_cards
+func get_unlocked_cards(_unlocked_cards: Array) -> Array:
+	return _unlocked_cards
 
 func has_unlocked_card(card_key: String) -> bool:
 	return card_key in unlocked_cards
@@ -100,7 +100,20 @@ func equip_card(slot_index: int, card_key: String) -> bool:
 
 	cards["card_"+str(slot_index)] = card_key
 	return true
+
+func remove_card(card_key: String) -> void:
+	if card_key == "basic_attack":
+		return
 	
+	var card_to_remove = cards.find_key(card_key)
+	if card_to_remove == null:
+		return
+	cards.erase(card_to_remove)
+	
+	for i in cards.values():
+		if i == card_key:
+			unlocked_cards.erase(i)
+
 func can_use_card(card_key: String) -> bool:
 	if !has_unlocked_card(card_key):
 		return false
@@ -201,7 +214,7 @@ func process_modifier_duration() -> void:
 
 func take_damage(damage: float, critical_value: bool = false) -> void:
 	$HitFlashAnim.play("hitflash")
-	DamageNumbers.display_value(damage, damage_numbers.global_position, critical_value)
+	DamageNumbers.display_value(float(damage), damage_numbers.global_position, float(critical_value))
 
 func get_inspection_data() -> Dictionary:
 	var lines: Array[String] = []
@@ -242,7 +255,7 @@ func get_inspection_data() -> Dictionary:
 	}
 
 func heal(amount: float) -> float:
-	var owner: Node = self
+	var _owner: Node = self
 	
 	for curse in modifiers:
 		
@@ -253,17 +266,17 @@ func heal(amount: float) -> float:
 				push_error("Underworld Curse has an invalid source!")
 				continue
 			
-			owner = source
+			_owner = source
 			break
 		
-	if owner.is_dead:
+	if _owner.is_dead:
 		return 0
 	
-	var old_health: float = owner.stats[0]
-	owner.stats[0] = snapped(minf(owner.max_health, owner.stats[0] + amount), 0.1)
+	var old_health: float = _owner.stats[0]
+	_owner.stats[0] = snapped(minf(_owner.max_health, _owner.stats[0] + amount), 0.1)
 	
-	var actual_health: float = snapped((owner.stats[0] - old_health), 0.1)
-	owner.healthbar.set_health(owner.stats[0])
+	var actual_health: float = snapped((_owner.stats[0] - old_health), 0.1)
+	_owner.healthbar.set_health(_owner.stats[0])
 	
 	return actual_health
 
