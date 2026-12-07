@@ -8,9 +8,9 @@ extends CanvasLayer
 var background_Day: bool = false
 var backgroundDay: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground-Day.png")
 var backgroundNight: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground.png")
-@onready var SFX = get_node("../../../../ButtonClick")
+@onready var SFX = get_node("../PlayCard")
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("pause"):
 		toggle_pause()
 

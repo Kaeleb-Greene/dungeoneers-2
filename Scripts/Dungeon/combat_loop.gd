@@ -96,6 +96,8 @@ func init_new_room():
 		spawn_boss()
 
 func spawn_party() -> void:
+	GameState.current_party.clear()
+	
 	#party spawning
 	for i in selected_party.size():
 		#instance the character scene
@@ -409,6 +411,8 @@ func execute_selected_card(targets: Array[Node]) -> void:
 	if (successful_card):
 		#Advance the turn
 		var card_owner := active_character
+		if (!is_instance_valid(card_owner)) || (card_owner.is_queued_for_deletion()):
+			return
 		card_owner.process_modifier_duration()
 		advance_turn()
 	else:
@@ -748,6 +752,7 @@ func level_finish() -> void:
 	#go to shop after boss kill
 	if (current_level_is_boss):
 		transitions.go_to_shop(get_tree())
+		return
 	
 	init_new_room()
 	

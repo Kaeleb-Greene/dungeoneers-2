@@ -1,9 +1,5 @@
 extends Panel
 
-const TRANSITIONS = preload("res://Scripts/Control/transition.gd")
-
-var transitions = TRANSITIONS.new()
-
 @onready var ability_menu1 = $abilityUpgrade1
 @onready var ability_menu2 = $abilityUpgrade2
 @onready var ability_menu3 = $abilityUpgrade3
@@ -27,7 +23,7 @@ func get_abilities() -> Array:
 	var hero1Abilities = []
 	for key in character_abilities.card_def.keys(hero1Character, ""):
 		if key == "### " + hero1Character + " ###":
-			foundCharacter == true
+			foundCharacter = true
 			continue 
 		if foundCharacter:
 			if key.begins_with("###"):
@@ -85,17 +81,3 @@ func _on_reroll_pressed() -> void:
 	# reroll tokens = 0
 	
 	pass
-
-func _process(_delta) -> void:
-	if (Input.is_action_just_pressed("Debug_Move_To_Next_Scene")):
-		GameState.available_room_types.erase(GameState.current_room_type)
-		var rooms: Array[String] = GameState.available_room_types
-		
-		if rooms.size() > 0:
-			GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
-			if GameState.current_level < 25:
-				while GameState.current_room_type == "dragons_den":
-					GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
-			transitions.start_dungeon(get_tree())
-		else:
-			push_error("No Available Room Types")

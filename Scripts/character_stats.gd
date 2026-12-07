@@ -1,4 +1,6 @@
 extends Panel
+const TRANSITIONS = preload("res://Scripts/Control/transition.gd")
+var transitions = TRANSITIONS.new()
 var charStats = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 @onready var upgrade_Hero = $upgradeHero
 @onready var health_stat = $healthStat
@@ -16,7 +18,7 @@ var hero3Health :float = 80
 var hero3Attack :float =20
 var heroSelected :float = 0
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if(upgradeToken == 0):
 		blur.visible = true
 		proceed.modulate = Color("00d616ff")
@@ -163,8 +165,19 @@ func _on_ability_upgrade_1_pressed() -> void:
 			abilityText.modulate = Color("ffff")
 			abilityText.text =  str(abilitySave) + " "
 		
-			
-
-
 func _on_proceed_button_pressed() -> void:
-		get_tree().change_scene_to_file("res://Scenes/dungeon.tscn")
+	GameState.available_room_types.erase(GameState.current_room_type)
+	print(GameState.available_room_types)
+	var rooms: Array[String] = GameState.available_room_types
+	
+	if rooms.size() > 0:
+		if GameState.current_level < 25:
+			GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
+		else:
+			GameState.current_room_type = "dragons_den"
+		
+		print(GameState.current_room_type)
+		
+		transitions.start_dungeon(get_tree())
+	else:
+		push_error("No Available Room Types")

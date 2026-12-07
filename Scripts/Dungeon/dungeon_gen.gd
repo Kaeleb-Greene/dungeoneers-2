@@ -263,7 +263,7 @@ func init_entity_instance(id: Node, _type: Dictionary) -> void:
 	var starting_cards: Array = []
 	
 	if id.is_in_group("Party"):
-		starting_cards = ["basic_attack", stats[3][0], stats[3][1]]
+		starting_cards = ["basic_attack", stats[3][0]]
 	else:
 		starting_cards = stats[3]
 	for i in range(starting_cards.size()):
