@@ -19,6 +19,8 @@ func _ready() -> void:
 	hide_info()
 	
 func update_tooltip_layout() -> void:
+	if(!is_inside_tree()):
+		return
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 	
 	#Make sure container sizes are calculated

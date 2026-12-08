@@ -776,9 +776,6 @@ func level_finish() -> void:
 	start_current_turn()
 
 func _process(_delta: float):
-	if (Input.is_action_just_pressed("Debug_Quit")):
-		get_tree().quit()
-	
 	if currently_hovered == null:
 		return
 	

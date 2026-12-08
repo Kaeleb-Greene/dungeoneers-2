@@ -13,6 +13,8 @@
 [ext_resource type="AudioStream" uid="uid://bmg8tngnma7hk" path="res://Assets/SFX/Parry.mp3" id="11_ocu3a"]
 [ext_resource type="AudioStream" uid="uid://cguw85jlo5k" path="res://Assets/SFX/ArrowStrike.mp3" id="12_oqkf0"]
 [ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="13_7qtdt"]
+[ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="14_eoyr6"]
+[ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="14_tr666"]
 
 [sub_resource type="GDScript" id="GDScript_t83ds"]
 script/source = "extends Node2D
@@ -136,7 +138,170 @@ stream = ExtResource("12_oqkf0")
 process_mode = 3
 stream = ExtResource("13_7qtdt")
 
+[node name="pauseUI" type="CanvasLayer" parent="." unique_id=1063293984 node_paths=PackedStringArray("target_texture_rect")]
+process_mode = 3
+script = ExtResource("14_tr666")
+target_texture_rect = NodePath("")
+
+[node name="ButtonClick" type="AudioStreamPlayer2D" parent="pauseUI" unique_id=86092443]
+unique_name_in_owner = true
+stream = ExtResource("14_eoyr6")
+volume_db = -8.125
+
+[node name="pauseMenu" type="Panel" parent="pauseUI" unique_id=2145038801]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="pauseUI/pauseMenu" unique_id=1991565928]
+self_modulate = Color(0.29411766, 0.3372549, 0.43137255, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.031000001
+anchor_bottom = 0.056
+offset_left = 462.0
+offset_top = 21.0
+offset_right = 741.32
+offset_bottom = 655.68
+
+[node name="Options" type="Button" parent="pauseUI/pauseMenu/Panel" unique_id=1621016721]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 329.0
+offset_right = 158.0
+offset_bottom = 391.0
+scale = Vector2(2, 2)
+text = "Options
+"
+
+[node name="Exit" type="Button" parent="pauseUI/pauseMenu/Panel" unique_id=779157031]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 529.0
+offset_right = 158.0
+offset_bottom = 591.0
+scale = Vector2(2, 2)
+text = "Exit
+"
+
+[node name="ResumeButton" type="Button" parent="pauseUI/pauseMenu/Panel" unique_id=1028866459]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 129.0
+offset_right = 158.0
+offset_bottom = 191.0
+scale = Vector2(2, 2)
+text = "Resume
+"
+
+[node name="Label" type="Label" parent="pauseUI/pauseMenu/Panel" unique_id=329869414]
+layout_mode = 0
+offset_left = -55.99997
+offset_top = -21.0
+offset_right = 223.33337
+offset_bottom = 74.0
+scale = Vector2(1.5, 1.5)
+theme_override_font_sizes/font_size = 52
+text = "PAUSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="optionsMenu" type="Panel" parent="pauseUI" unique_id=773617723]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="pauseUI/optionsMenu" unique_id=65709795]
+self_modulate = Color(0.29411766, 0.3372549, 0.43137255, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.5
+offset_top = -263.0
+offset_right = 159.5
+offset_bottom = 263.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResumeButton2" type="Button" parent="pauseUI/optionsMenu/Panel" unique_id=1434108825]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 99.0
+offset_right = 158.0
+offset_bottom = 161.0
+scale = Vector2(2, 2)
+text = "Resume
+"
+
+[node name="musicSlider" type="HSlider" parent="pauseUI/optionsMenu/Panel" unique_id=669120245]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 254.0
+offset_right = 158.0
+offset_bottom = 316.0
+scale = Vector2(2, 2)
+max_value = 2.5
+step = 0.001
+value = 1.5
+scrollable = false
+
+[node name="sfxSlider" type="HSlider" parent="pauseUI/optionsMenu/Panel" unique_id=1285386054]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 409.0
+offset_right = 158.0
+offset_bottom = 471.0
+scale = Vector2(2, 2)
+max_value = 2.5
+step = 0.001
+value = 2.5
+scrollable = false
+
+[node name="sfxVolumeLabel2" type="Label" parent="pauseUI/optionsMenu/Panel" unique_id=430518634]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 254.0
+offset_right = 158.0
+offset_bottom = 316.0
+scale = Vector2(2, 2)
+text = "Music Volume"
+
+[node name="optionsLabel" type="Label" parent="pauseUI/optionsMenu/Panel" unique_id=369329170]
+layout_mode = 0
+offset_left = -122.0
+offset_top = -17.0
+offset_right = 328.0
+offset_bottom = 55.0
+scale = Vector2(1.25, 1.25)
+theme_override_font_sizes/font_size = 52
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="sfxVolumeLabel" type="Label" parent="pauseUI/optionsMenu/Panel" unique_id=1952813909]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 409.0
+offset_right = 158.0
+offset_bottom = 471.0
+scale = Vector2(2, 2)
+text = "SFX Volume"
+
 [connection signal="timeout" from="HitStopTimer" to="." method="_on_hit_stop_timer_timeout"]
+[connection signal="pressed" from="pauseUI/pauseMenu/Panel/Options" to="pauseUI" method="_on_options_pressed"]
+[connection signal="pressed" from="pauseUI/pauseMenu/Panel/Exit" to="pauseUI" method="_on_exit_pressed"]
+[connection signal="pressed" from="pauseUI/pauseMenu/Panel/ResumeButton" to="pauseUI" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="pauseUI/optionsMenu/Panel/ResumeButton2" to="pauseUI" method="_on_resume_button_2_pressed"]
+[connection signal="value_changed" from="pauseUI/optionsMenu/Panel/musicSlider" to="pauseUI" method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="pauseUI/optionsMenu/Panel/sfxSlider" to="pauseUI" method="_on_sfx_slider_value_changed"]
 
 [editable path="InfoToolTip"]
 [editable path="HUD"]

@@ -44,6 +44,7 @@ var hero3StatArray :Array = [hero3Health, hero3Attack, hero3Defense, GameState.s
 var heroSelected :float = 0
 
 func _process(_delta: float) -> void:
+	$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 	if(upgradeToken == 0):
 		blur.visible = true
 		proceed.modulate = Color("00d616ff")
