@@ -3,12 +3,13 @@ extends Node
 var current_level: int = 5
 var current_room_type: String = "crypt"
 var available_room_types: Array[String] = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern"]
-var selected_party: Array[String] = ["", "", ""]
+var selected_party: Array[String] = ["druid", "archer", "landon"]
 
 
 var current_party: Array[Node] = []
 
 func apply_changes(unlocked_cards: Array, new_stats: Array) -> void:
+	print("NEW STATS: ", new_stats)
 	for new_card in unlocked_cards.size():
 		#unlocked_cards: Array = [["heavenly_blow", "cleric"], ["swordsmanship", "knight"]
 		var current_character = get_character()

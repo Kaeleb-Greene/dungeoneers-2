@@ -4,34 +4,16 @@ extends Panel
 @onready var ability_menu2 = $abilityUpgrade2
 @onready var ability_menu3 = $abilityUpgrade3
 @onready var levelCounter = $levelCounter
-var character_abilities = preload("res://Scripts/Dungeon/Card/card_control.gd").new()
+var charAbilities = preload("res://Scripts/Dungeon/Card/card_control.gd").new()
  
+#var hero1Array :Array = [charAbilities.get_entity_stats(GameState.selected_party[0])]
+#var hero1Abilities = hero1Array[3], hero1Array[4], hero1Array[5]
 var hero1Character = GameState.selected_party[0]
 var hero2Character = GameState.selected_party[1]
 var hero3Character = GameState.selected_party[2]
 var rerollTokens = 1
-func get_character_abilities(hero1Character):
-	var available_abilities = []
-	for ability in character_abilities.card_def:
-		if character_abilities.card_def[ability][4] == hero1Character or character_abilities.card_def[ability][4] == "none":
-			available_abilities.append(ability)
-			print(available_abilities[0])
 
 
-func get_abilities() -> Array:
-	var foundCharacter = false
-	var hero1Abilities = []
-	for key in character_abilities.card_def.keys(hero1Character, ""):
-		if key == "### " + hero1Character + " ###":
-			foundCharacter = true
-			continue 
-		if foundCharacter:
-			if key.begins_with("###"):
-				break
-		hero1Abilities.append(key)
-		if hero1Abilities.size() == 3:
-			break
-	return []
 
 func _ready():
 	print(GameState)
@@ -40,7 +22,6 @@ func _ready():
 	
 
 func _on_hero_1_pressed() -> void:
-	get_character_abilities(hero1Character)
 	if GameState.current_level == 5:
 			ability_menu1.text = hero1Character + " ability"
 			ability_menu2.text = hero1Character + " ability"
