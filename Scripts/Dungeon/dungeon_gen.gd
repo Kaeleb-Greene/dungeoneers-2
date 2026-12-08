@@ -40,7 +40,7 @@ func reset_enemy_slots():
 func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _summon_type: String):
 	if (_party_spawn):
 		id.add_to_group("Party")
-		init_entity_instance(id, {_class_type: -1})
+		init_entity_instance(id, {_class_type: -1}, _is_boss)
 		return id
 	else:
 		id.add_to_group("Enemy")
@@ -48,8 +48,7 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 	randomize();
 	
 	if (_summon_type != ""):
-		print(_summon_type)
-		init_entity_instance(id, {_summon_type: -1})
+		init_entity_instance(id, {_summon_type: -1}, _is_boss)
 	
 	# determine what monsters are currently available for spawning based on the room type
 	# check whether it is a 5th level (every 5 levels is a boss battle)
@@ -62,38 +61,37 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 		if (!_is_boss) && (_class_type == ""):
 			match (room_type):
 				"crypt":
-					init_entity_instance(id, {"skeleton": 3, "zombie": 5, "raider": 2})
+					init_entity_instance(id, {"skeleton": 3, "zombie": 5, "raider": 2}, _is_boss)
 				"swamp":
-					init_entity_instance(id, {"goblin": 4, "orc": 3, "troll": 3})
+					init_entity_instance(id, {"goblin": 4, "orc": 3, "troll": 3}, _is_boss)
 				"cursed_tomb":
-					init_entity_instance(id, {"pharaoh": 2.5, "scarab_beetle": 3.5, "cobra": 4})
+					init_entity_instance(id, {"pharaoh": 2.5, "scarab_beetle": 3.5, "cobra": 4}, _is_boss)
 				"enchanted_library":
-					init_entity_instance(id, {"golem": 4, "evil_librarian": 4, "cultist": 2})
+					init_entity_instance(id, {"golem": 4, "evil_librarian": 4, "cultist": 2}, _is_boss)
 				"hellscape":
-					init_entity_instance(id, {"flying_demon": 3.5, "lava_frog": 4.5, "fire_serpent": 2})
+					init_entity_instance(id, {"flying_demon": 3.5, "lava_frog": 4.5, "fire_serpent": 2}, _is_boss)
 				"frozen_cavern":
-					init_entity_instance(id, {"frost_troll": 4.5, "mammoth": 3.5, "sabertooth_tiger": 2})
+					init_entity_instance(id, {"frost_troll": 4.5, "mammoth": 3.5, "sabertooth_tiger": 2}, _is_boss)
 				"dragons_den":
-					init_entity_instance(id, {"drake": 2.5, "kobald": 7.5})
+					init_entity_instance(id, {"drake": 2.5, "kobald": 7.5}, _is_boss)
 		elif (!_is_boss) && (_class_type != ""):
-			init_entity_instance(id, {_class_type: -1})
+			init_entity_instance(id, {_class_type: -1}, _is_boss)
 		else:
-			print_rich("[color=red]Boss being spawned")
 			match (room_type):
 				"crypt":
-					init_entity_instance(id, {"mega_knight": -1})
+					init_entity_instance(id, {"mega_knight": -1}, _is_boss)
 				"swamp":
-					init_entity_instance(id, {"bog_beast": -1})
+					init_entity_instance(id, {"bog_beast": -1}, _is_boss)
 				"cursed_tomb":
-					init_entity_instance(id, {"anubis_acolyte": -1})
+					init_entity_instance(id, {"anubis_acolyte": -1}, _is_boss)
 				"enchanted_library":
-					init_entity_instance(id, {"dark_wizard": -1})
+					init_entity_instance(id, {"dark_wizard": -1}, _is_boss)
 				"hellscape":
-					init_entity_instance(id, {"hellhound": -1})
+					init_entity_instance(id, {"hellhound": -1}, _is_boss)
 				"frozen_cavern":
-					init_entity_instance(id, {"yeti": -1})
+					init_entity_instance(id, {"yeti": -1}, _is_boss)
 				"dragons_den":
-					init_entity_instance(id, {"dragon": -1})
+					init_entity_instance(id, {"dragon": -1}, _is_boss)
 	return id
 
 func get_entity_stats(_type: String) -> Array:
@@ -142,7 +140,7 @@ func get_entity_stats(_type: String) -> Array:
 		"raider":
 			return [10, randi_range(3, 4), 0, ["rally", "raider_axe_throw", "shoot_bolt"]]	
 		"mega_knight": 
-			return [80, 3, 0, ["intermediate_strike", "chivalry", "mega_heal"]]
+			return [60, 3, 0, ["intermediate_strike", "chivalry", "mega_heal"]]
 		
 		#SWAMP
 		"goblin":
@@ -245,7 +243,7 @@ func get_spawn_chances(monster_types: Dictionary) -> String:
 	push_error("Could not get a final monster selection!")
 	return ""
 
-func init_entity_instance(id: Node, _type: Dictionary) -> void:
+func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool) -> void:
 	var type: String = get_spawn_chances(_type)
 	
 	# assign stats based on monster type to the new isntance of enemy
@@ -263,7 +261,10 @@ func init_entity_instance(id: Node, _type: Dictionary) -> void:
 	var starting_cards: Array = []
 	
 	if id.is_in_group("Party"):
-		starting_cards = ["basic_attack", stats[3][0]]
+		if id.type == "skeleton_summon" || id.type == "dog_summon":
+			starting_cards = [stats[3][0]]
+		else:
+			starting_cards = ["basic_attack", stats[3][0]]
 	else:
 		starting_cards = stats[3]
 	for i in range(starting_cards.size()):
@@ -271,6 +272,11 @@ func init_entity_instance(id: Node, _type: Dictionary) -> void:
 	
 	# place the enemy in the correct slot
 	var slot: int = 0
+	if is_boss:
+		slot = 2
+		enemy_slots["slot_2"] = id
+		id.slot = slot
+		return
 	if (id.is_in_group("Party")): 
 		if (party_slots.slot_1 == null): 
 			slot = 1

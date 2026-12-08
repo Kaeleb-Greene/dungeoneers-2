@@ -9,9 +9,9 @@ extends CharacterBody2D
 const IDLE_POSITION_PARTY = [Vector2(-480, -96), 
 						Vector2(-352, 0), 
 						Vector2(-480, 96),
-						Vector2(-288, -96),
-						Vector2(-176, 0), 
-						Vector2(-288, 96)]
+						Vector2(-224, -96),
+						Vector2(-96, 0), 
+						Vector2(-224, 96)]
 const IDLE_POSITION_ENEMY = [Vector2(480, -96), 
 						Vector2(352, 0), 
 						Vector2(480, 96),
@@ -70,7 +70,7 @@ func load_character_sprite() -> void:
 	else:
 		var fallback_path: String = SPRITE_PATH + DEFAULT_SPRITE
 		$Sprite2D.texture = load(fallback_path) as Texture2D
-		print("Missing sprite for ", type, ". Using default sprite.")
+		push_warning("Missing sprite for ", type, ". Using default sprite.")
 	
 	if (is_in_group("Enemy")):
 		$Sprite2D.flip_h = true

@@ -76,18 +76,18 @@ var card_def: Dictionary = {
 	#region SUPPORT
 
 	### CLERIC ###
-	"blessing": ["heal", 1.5, "Heal a party member for 50% of their max hp", "ally", "cleric", true],
+	"blessing": ["heal", 1.3, "Heal a party member for 30% of their max hp", "ally", "cleric", true],
 	"heavenly_blow": ["attack", 1, "Strike the enemy dealing Nx damage (n equals the number of party members above half health not including summons)", "enemy", "cleric", false],
-	"heavenly_blessing": ["heal", 1.25, "Heal your whole party for 25% of each max health", "all_allies", "cleric", false],
+	"heavenly_blessing": ["heal", 1.2, "Heal your whole party for 20% of each max health", "all_allies", "cleric", false],
 	
 	### ALCHEMIST ###
-	"hearty_potion": ["heal", 1.50, "Heal target for 50% of their max hp", "ally", "alchemist", true],
+	"hearty_potion": ["heal", 1.30, "Heal target for 30% of their max hp", "ally", "alchemist", true],
 	"robust_potion": ["buff", 1.25, "Increase a party members next attack by 25%", "ally", "alchemist", false],
 	"poison_potion": ["attack", 1.5, "throw a potion at an enemy dealing 1.5x and giving the target poison for 3 turns", "enemy", "alchemist", false],
 	
 	### DRUID ###
 	"thorny_vines": ["attack", .75, "Ensnare an enemy in vines dealing .75x dmg and skipping their next turn", "enemy", "druid", true],
-	"petals_of_vitality": ["heal", 1.5, "Heal a party member for 50% of their max health", "ally", "druid", false],
+	"petals_of_vitality": ["heal", 1.3, "Heal a party member for 30% of their max health", "ally", "druid", false],
 	"gaia_blessing": ["buff", 1.3, "Increase your entire parties dmg by 30% for 1 turns", "all_allies", "druid", false],
 	
 	### LANDON ###
@@ -123,7 +123,7 @@ var card_def: Dictionary = {
 	### MEGA KNIGHT ###
 	"maga_strike": ["attack", 2.0, "Attack all party members for 2x damage.", "all_party", "none", true],
 	"chivalry": ["buff", .1, "Increases attack and defense by .1 for every 10% of health lost for 2 turns.", "self", "none", true],
-	"mega_heal": ["heal", 1.3, "Heal for 30% of max health.", "self", "none", true],
+	"mega_heal": ["heal", 1.15, "Heal for 15% of max health.", "self", "none", true],
 	
 	#endregion
 	
@@ -176,7 +176,7 @@ var card_def: Dictionary = {
 	"blood_stone": ["attack", 1.0, "Attack for 1x damage, heal for .5x of damage.", "enemy", "none", true],
 	
 	### EVIL LIBRARIAN ###
-	"dark_blessing": ["heal", 1.5, "Read ancient literature that restores health to allies for 50% of max health, and apply weakness for 2 turns.", "all_allies", "none", true],
+	"dark_blessing": ["heal", 1.25, "Read ancient literature that restores health to allies for 25% of max health, and apply weakness for 2 turns.", "all_allies", "none", true],
 	"dark_restoration": ["special", .5, "Read ancient literature that kills itself to fully heal the enemy with the lowest hp and give it 50% damage and defense increase until the end of combat.", "other_ally", "none", true],
 	
 	### CULTIST ###
@@ -257,6 +257,16 @@ var card_def: Dictionary = {
 	
 	}
 
+func get_cards_for_class(char_class: String) -> Array:
+	var result: Array = []
+	for card_name in card_def:
+		var card = card_def[card_name]
+		# include the class's cards, plus universal ones ("none")
+		if card[4] == char_class or card[4] == "none":
+			result.append(card_name)
+	return result
+
+
 var selected_card: Node
 var screen_size
 var is_hovering_on_card
@@ -275,7 +285,8 @@ func on_hovered_off_card(card: Node) -> void:
 	highlight_card(card, false)
 	
 	var new_card_hovered = raycast_check_for_event()
-	if new_card_hovered:
+
+	if new_card_hovered && new_card_hovered.is_in_group("Card"):
 		tooltip.description_visual.text = ""
 		tooltip.show_info(get_inspection_data(new_card_hovered.card_key))
 		highlight_card(new_card_hovered, true)
@@ -777,9 +788,9 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 				
 				# Soul reaping heals based on actual damage dealt
 				if card_key == "soul_reaping" || card_key == "bloody_slash":
-					var healing = snapped(minf(owner.max_health, owner.stats[0]+damage_dealt), 0.1)
+					var healing = snapped(minf(owner.max_health, owner.stats[0]+(damage_dealt/2)), 0.1)
 					if (card_key == "blood_stone"):
-						healing = snapped(minf(owner.max_health, owner.stats[0]+damage_dealt/2), 0.1)
+						healing = snapped(minf(owner.max_health, owner.stats[0]+(damage_dealt/2)), 0.1)
 					owner.heal(healing)
 					owner.healthbar.set_health(owner.stats[0])
 	#################################### HEAL ######################################
@@ -992,7 +1003,6 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 				match card_key:
 					
 					"study_time":
-						owner.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, 1, owner)
 						print(owner.type, " Used: ", study_time_card)
 						use_card(owner, study_time_card, _target, all_enemies, all_party)
 						owner.remove_card(study_time_card)

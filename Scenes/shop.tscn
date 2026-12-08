@@ -360,6 +360,7 @@ texture = SubResource("GradientTexture2D_5xp22")
 script = ExtResource("7_tyrku")
 
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade3" to="characterStats" method="_on_ability_upgrade_1_pressed"]
+[connection signal="pressed" from="characterStats/upgrades/abilityUpgrade2" to="characterStats" method="_on_ability_upgrade_2_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade1" to="characterStats" method="_on_ability_upgrade_1_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/reroll" to="characterStats" method="_on_reroll_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/reroll" to="characterStats/upgrades" method="_on_reroll_pressed"]

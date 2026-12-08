@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bck5fxp0oa21w"
-path="res://.godot/imported/crypt_background_test_1.png-dae706a0af6e9e437a4ff56a3e8a4620.ctex"
+path="res://.godot/imported/crypt_background_test_1.png-258e3ca3a430b4c2d7ba32bfef2d2860.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/crypt_background_test_1.png"
-dest_files=["res://.godot/imported/crypt_background_test_1.png-dae706a0af6e9e437a4ff56a3e8a4620.ctex"]
+source_file="res://Assets/KeyArt/crypt_background_test_1.png"
+dest_files=["res://.godot/imported/crypt_background_test_1.png-258e3ca3a430b4c2d7ba32bfef2d2860.ctex"]
 
 [params]
 

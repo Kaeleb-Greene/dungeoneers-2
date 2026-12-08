@@ -103,6 +103,9 @@ func spawn_party() -> void:
 		#instance the character scene
 		var character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), true, selected_party[i], false, "")
 		
+		#Handle New Cards and Stats
+		GameState.apply_new_stats(character)
+		
 		#connect clicked signal from character_controller
 		var inspect_area = character.get_node("Area2D")
 		
@@ -245,6 +248,9 @@ func start_current_turn():
 	#get the active_turn_index
 	active_turn_index = posmod(active_turn_index, turn_queue.size())
 	active_character = turn_queue[active_turn_index]
+	
+	if is_instance_valid(CONTROL) && !GameState.unlocked_cards.is_empty():
+		GameState.apply_new_cards(active_character)
 	
 	#process start of turn modifiers
 	CONTROL.process_owner_start_of_turn(active_character, party_queue, enemy_queue)

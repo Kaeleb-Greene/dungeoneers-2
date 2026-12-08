@@ -1,30 +1,32 @@
 extends Node
 
-var current_level: int = 1
+var current_level: int = 5
 var current_room_type: String = "crypt"
 var available_room_types: Array[String] = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern"]
 var selected_party: Array[String] = ["", "", ""]
 
+var unlocked_cards: Array = []
+var new_stats: Array = []
 
 var current_party: Array[Node] = []
 
-func apply_changes(unlocked_cards: Array, new_stats: Array) -> void:
-	for new_card in unlocked_cards.size():
+func apply_new_cards(character: Node) -> void:
+	for new_card in range(unlocked_cards.size() -1, -1, -1):
+		if (unlocked_cards.is_empty()):
+			return
+		if (!is_instance_valid(character)):
+			return
 		#unlocked_cards: Array = [["heavenly_blow", "cleric"], ["swordsmanship", "knight"]
-		var current_character = get_character()
-		if current_character.type == unlocked_cards[1]:
-			current_character.add_card_to_character(unlocked_cards[0])
-			continue
-	
-	for stats in new_stats.size():
-		#new_stats: Array = [[[10, 2, 0], "cleric"], [[30, 3, 0.5], "knight]]]
-		var current_character = get_character()
-		if current_character.type == new_stats[1]:
-			current_character.stats = new_stats[0]
-			current_character.max_health = current_character.stats[0]
+		if character.type == unlocked_cards[new_card][1]:
+			character.add_card_to_character(unlocked_cards[new_card][0])
+			unlocked_cards.remove_at(new_card)
 
-func get_character() -> Node:
-	for i in get_children():
-		if i.is_in_group("Party"):
-			return i
-	return null
+func apply_new_stats(character: Node) -> void:
+	for stats in range(new_stats.size() -1, -1, -1):
+		#new_stats: Array = [[[10, 2, 0], "cleric"], [[30, 3, 0.5], "knight]]]
+		if character.type == new_stats[stats][3]:
+			character.stats[0] = new_stats[stats][0]
+			character.stats[1] = new_stats[stats][1]
+			character.stats[2] = new_stats[stats][2]
+			character.max_health = character.stats[0]
+			new_stats.erase(stats)
