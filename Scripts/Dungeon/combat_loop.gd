@@ -97,6 +97,7 @@ func init_new_room():
 
 func spawn_party() -> void:
 	GameState.current_party.clear()
+	GameState.current_character_stats.clear()
 	
 	#party spawning
 	for i in selected_party.size():
@@ -105,6 +106,7 @@ func spawn_party() -> void:
 		
 		#Handle New Cards and Stats
 		GameState.apply_new_stats(character)
+		GameState.current_character_stats.append([character.max_health, character.stats[1], character.stats[2]])
 		
 		#connect clicked signal from character_controller
 		var inspect_area = character.get_node("Area2D")
