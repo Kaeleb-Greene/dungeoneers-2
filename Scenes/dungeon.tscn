@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://babgk1uv7l72w" path="res://Scenes/dungeon_HUD.tscn" id="2_5v1xs"]
 [ext_resource type="Script" uid="uid://b03urwkf6y7ui" path="res://Scripts/Dungeon/camera_handling.gd" id="4_dcl0p"]
 [ext_resource type="Texture2D" uid="uid://bck5fxp0oa21w" path="res://Assets/KeyArt/crypt_background_test_1.png" id="4_l3tba"]
+[ext_resource type="Texture2D" uid="uid://dsxjmtu0r2ka4" path="res://Assets/KeyArt/DeckHolder.png" id="4_tr666"]
 [ext_resource type="PackedScene" uid="uid://b1yf4fhtpr42o" path="res://Scenes/info_tool_tip.tscn" id="6_5v1xs"]
 [ext_resource type="AudioStream" uid="uid://cleio2im10uym" path="res://Assets/SFX/WeakStrike.mp3" id="7_4qg0q"]
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="8_203el"]
@@ -48,6 +49,23 @@ script = ExtResource("1_oavya")
 mouse_filter = 2
 
 [node name="HUD" parent="." unique_id=1534200678 instance=ExtResource("2_5v1xs")]
+
+[node name="Hand" parent="HUD" index="0" unique_id=154763]
+position = Vector2(0, 24)
+
+[node name="HUDBase" type="ColorRect" parent="HUD" unique_id=2028206606]
+z_index = -5
+offset_left = -640.0
+offset_top = 244.0
+offset_right = 640.0
+offset_bottom = 362.0
+color = Color(0.13, 0.13, 0.13, 0.7490196)
+
+[node name="HandFlair" type="Sprite2D" parent="HUD" unique_id=628289705]
+z_index = -1
+position = Vector2(-8, 104)
+scale = Vector2(4, 4)
+texture = ExtResource("4_tr666")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=696356979]
 script = ExtResource("4_dcl0p")
@@ -129,6 +147,7 @@ bus = &"SFX"
 process_mode = 3
 stream = ExtResource("10_x01mf")
 bus = &"SFX"
+volume_db = 2.0
 
 [node name="Parry" type="AudioStreamPlayer2D" parent="." unique_id=1555942061]
 process_mode = 3
