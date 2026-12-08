@@ -16,9 +16,9 @@ var hero2Ability1 = false
 var hero2Ability2 = false
 var hero3Ability1 = false
 var hero3Ability2 = false
-var hero1AbilArray :Array = ["", GameState.selected_party[0]]
-var hero2AbilArray :Array = ["", GameState.selected_party[1]]
-var hero3AbilArray :Array = ["", GameState.selected_party[2]]
+var hero1AbilArray :Array = ["", 0]
+var hero2AbilArray :Array = ["", 1]
+var hero3AbilArray :Array = ["", 2]
 
 
 var hero1Upgrade = false
@@ -38,9 +38,9 @@ var hero2Defense :float = hero2Stats[2]
 var hero3Health :float = hero3Stats[0]
 var hero3Attack :float = hero3Stats[1]
 var hero3Defense :float = hero3Stats[2]
-var hero1StatArray :Array = [hero1Health, hero1Attack, hero1Defense, GameState.selected_party[0]]
-var hero2StatArray :Array = [hero2Health, hero2Attack, hero2Defense, GameState.selected_party[1]]
-var hero3StatArray :Array = [hero3Health, hero3Attack, hero3Defense, GameState.selected_party[2]]
+var hero1StatArray :Array = [hero1Health, hero1Attack, hero1Defense, 0]
+var hero2StatArray :Array = [hero2Health, hero2Attack, hero2Defense, 1]
+var hero3StatArray :Array = [hero3Health, hero3Attack, hero3Defense, 2]
 var heroSelected :float = 0
 
 func _process(_delta: float) -> void:
@@ -89,7 +89,7 @@ func _on_upgrade_hero_pressed() -> void:
 			hero1Attack = snapped(hero1Attack * 1.25, 0.1)
 			hero1Stats[0] = snapped(hero1Stats[0] * 1.25, 0.1)
 			hero1Stats[1] = snapped(hero1Stats[1] * 1.25, 0.1)
-			hero1StatArray = [hero1Health, hero1Attack, hero1Defense, GameState.selected_party[0]]
+			hero1StatArray = [hero1Health, hero1Attack, hero1Defense, 0]
 			$attackStat.text = str(hero1Attack)
 			$healthStat.text = str(hero1Health)
 			upgradeToken -= 1
@@ -100,7 +100,7 @@ func _on_upgrade_hero_pressed() -> void:
 			hero2Health = snapped(hero2Health * 1.25, 0.1)
 			hero2Stats[0] = snapped(hero2Stats[0] * 1.25, 0.1)
 			hero2Stats[1] = snapped(hero2Stats[1] * 1.25, 0.1)
-			hero2StatArray = [hero2Health, hero2Attack, hero2Defense, GameState.selected_party[1]]
+			hero2StatArray = [hero2Health, hero2Attack, hero2Defense, 1]
 			$attackStat.text = str(hero2Attack)
 			$healthStat.text = str(hero2Health)
 			upgradeToken -= 1
@@ -111,7 +111,7 @@ func _on_upgrade_hero_pressed() -> void:
 			hero3Health = snapped(hero3Health * 1.25, 0.1)
 			hero3Stats[0] = snapped(hero3Stats[0] * 1.25, 0.1)
 			hero3Stats[1] = snapped(hero3Stats[1] * 1.25, 0.1)
-			hero3StatArray = [hero3Health, hero3Attack, hero3Defense, GameState.selected_party[2]]
+			hero3StatArray = [hero3Health, hero3Attack, hero3Defense, 2]
 			hero3Upgrade = true
 			$attackStat.text = str(hero3Attack)
 			$healthStat.text = str(hero3Health)
@@ -222,11 +222,11 @@ func _on_proceed_button_pressed() -> void:
 		if(hero3Upgrade == true):
 			GameState.new_stats.append(hero3StatArray)
 		if(hero1Ability1 == true || hero1Ability2 == true):
-			GameState.unlocked_cards.append(hero1AbilArray)
+			GameState.new_unlock_cards.append(hero1AbilArray)
 		if(hero2Ability1 == true || hero2Ability2 == true):
-			GameState.unlocked_cards.append(hero2AbilArray)
+			GameState.new_unlock_cards.append(hero2AbilArray)
 		if(hero3Ability1 == true || hero3Ability2 == true):
-			GameState.unlocked_cards.append(hero3AbilArray)
+			GameState.new_unlock_cards.append(hero3AbilArray)
 	else:
 		push_error("No Available Room Types")
 

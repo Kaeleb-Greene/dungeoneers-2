@@ -197,6 +197,7 @@ expand_icon = true
 
 [node name="PlayCard" type="AudioStreamPlayer2D" parent="." unique_id=916174529]
 stream = ExtResource("9_tyrku")
+bus = &"SFX"
 
 [node name="pauseUI" type="CanvasLayer" parent="." unique_id=1710339922]
 process_mode = 3
@@ -206,6 +207,7 @@ script = ExtResource("4_8kdgp")
 unique_name_in_owner = true
 stream = ExtResource("9_5xp22")
 volume_db = -8.125
+bus = &"SFX"
 
 [node name="optionsMenu" type="Panel" parent="pauseUI" unique_id=330403186]
 visible = false
