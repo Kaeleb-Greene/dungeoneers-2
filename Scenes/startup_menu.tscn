@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bdd50weocwk7q" path="res://Assets/KeyArt/TitleCard.png" id="2_hcp74"]
 [ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="5_767sg"]
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="6_mrfl2"]
+[ext_resource type="AudioStream" uid="uid://ew54084rhehu" path="res://Assets/SFX/Honk.mp3" id="7_dj0l8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mrfl2"]
 shader = ExtResource("2_767sg")
@@ -163,11 +164,19 @@ offset_left = 1071.0
 offset_top = 101.0
 offset_right = 1203.0
 offset_bottom = 293.0
+action_mode = 0
 text = "
 "
 flat = true
 
+[node name="HonkButton" type="AudioStreamPlayer2D" parent="toggleTime" unique_id=556916076]
+unique_name_in_owner = true
+position = Vector2(-1071, -101)
+stream = ExtResource("7_dj0l8")
+max_polyphony = 5
+
 [node name="ButtonClick" type="AudioStreamPlayer2D" parent="." unique_id=1895314966]
+unique_name_in_owner = true
 stream = ExtResource("6_mrfl2")
 volume_db = -8.125
 

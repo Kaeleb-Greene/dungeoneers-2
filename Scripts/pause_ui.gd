@@ -9,12 +9,15 @@ var background_Day: bool = false
 var backgroundDay: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground-Day.png")
 var backgroundNight: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground.png")
 @onready var SFX = get_node("../../../../ButtonClick")
+@onready var SFXHonk: AudioStreamPlayer2D = %HonkButton
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("pause"):
 		toggle_pause()
 
 func _on_toggle_time_pressed() -> void:
+	SFX.play()
+	SFXHonk.play()
 	background_Day = !background_Day
 	if background_Day:
 		target_texture_rect.texture = backgroundDay
