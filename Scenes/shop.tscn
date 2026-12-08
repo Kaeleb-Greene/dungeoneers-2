@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b7fbg1vhs0ccs" path="res://Scripts/character_stats.gd" id="1_fgaav"]
 [ext_resource type="Script" uid="uid://0cv1xskgfvou" path="res://Scripts/shopUpgrades.gd" id="1_k6jq0"]
 [ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="4_8kdgp"]
+[ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="6_ow1eo"]
 [ext_resource type="Script" uid="uid://he4futk56k5h" path="res://Scripts/heroButtonsShop.gd" id="6_s8dlv"]
 [ext_resource type="Texture2D" uid="uid://sdwygerucufs" path="res://Assets/KeyArt/ShopMenu.png" id="7_s8dlv"]
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="7_tyrku"]
@@ -10,6 +11,33 @@
 [ext_resource type="Texture2D" uid="uid://c3uf7rkoqaje1" path="res://Assets/KeyArt/ShopMenuUI.png" id="8_s8dlv"]
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="9_5xp22"]
 [ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="9_tyrku"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ow1eo"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k6pkm"]
+bg_color = Color(0.35, 0.35, 0.35, 0.5882353)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1sjcd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjtuy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cuuv1"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5882353)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k6pkm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1sjcd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ow1eo"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5882353)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ow1eo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vsm1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3568l"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5882353)
 
 [sub_resource type="Gradient" id="Gradient_dcl0p"]
 offsets = PackedFloat32Array(0, 0.7180451)
@@ -35,6 +63,7 @@ position = Vector2(0, -28)
 scale = Vector2(5.71, 5.641)
 
 [node name="ShopMenuUi" type="Sprite2D" parent="." unique_id=1732132923]
+material = SubResource("CanvasItemMaterial_ow1eo")
 scale = Vector2(5.753, 5.641)
 texture = ExtResource("8_s8dlv")
 
@@ -52,10 +81,11 @@ modulate = Color(0, 0, 0, 1)
 self_modulate = Color(0, 0, 0, 1)
 top_level = true
 layout_mode = 0
-offset_left = 378.0
+offset_left = 397.0
 offset_top = -74.0
-offset_right = 634.0
-offset_bottom = 354.0
+offset_right = 616.0
+offset_bottom = 311.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k6pkm")
 
 [node name="upgrades" type="Panel" parent="characterStats" unique_id=1164472576]
 process_mode = 3
@@ -78,18 +108,26 @@ text = "Click a hero!"
 
 [node name="abilityUpgrade2" type="Button" parent="characterStats/upgrades" unique_id=1053079222]
 layout_mode = 0
-offset_left = 23.0
-offset_top = 480.0
-offset_right = 266.0
-offset_bottom = 605.0
+offset_left = 47.0
+offset_top = 465.0
+offset_right = 242.0
+offset_bottom = 588.0
+theme_override_fonts/font = ExtResource("6_ow1eo")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1sjcd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mjtuy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cuuv1")
 text = "Click a hero!"
 
 [node name="abilityUpgrade1" type="Button" parent="characterStats/upgrades" unique_id=1864353907]
 layout_mode = 0
-offset_left = 23.0
-offset_top = 300.0
-offset_right = 266.0
-offset_bottom = 425.0
+offset_left = 46.0
+offset_top = 306.0
+offset_right = 242.0
+offset_bottom = 431.0
+theme_override_fonts/font = ExtResource("6_ow1eo")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k6pkm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1sjcd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ow1eo")
 text = "Click a hero!"
 
 [node name="reroll" type="Button" parent="characterStats/upgrades" unique_id=416708368]
@@ -103,21 +141,26 @@ text = "reroll
 "
 
 [node name="levelCounter" type="Label" parent="characterStats/upgrades" unique_id=2130132424]
+visible = false
 layout_mode = 0
 offset_left = -92.0
 offset_top = -70.0
 offset_right = -4.0
 offset_bottom = -23.0
+theme_override_fonts/font = ExtResource("6_ow1eo")
 text = "Level"
 
 [node name="proceedLabel" type="Label" parent="characterStats/upgrades" unique_id=771864421]
 layout_mode = 0
-offset_left = -699.0
-offset_top = 491.0
-offset_right = -21.0
-offset_bottom = 570.0
-theme_override_font_sizes/font_size = 58
-text = "Proceed to the Dungeon"
+offset_left = -713.0
+offset_top = 425.0
+offset_right = -11.0
+offset_bottom = 634.0
+theme_override_fonts/font = ExtResource("6_ow1eo")
+theme_override_font_sizes/font_size = 50
+text = "Proceed to Dungeon"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="proceedButton" type="Button" parent="characterStats/upgrades/proceedLabel" unique_id=1749331129]
 visible = false
@@ -131,36 +174,48 @@ theme_override_font_sizes/font_size = 63
 
 [node name="upgradeHero" type="Button" parent="characterStats" unique_id=407854011]
 layout_mode = 0
-offset_left = -5.0
-offset_top = 233.0
-offset_right = 222.0
-offset_bottom = 288.0
+offset_left = 14.0
+offset_top = 232.0
+offset_right = 199.0
+offset_bottom = 283.0
+theme_override_fonts/font = ExtResource("6_ow1eo")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ow1eo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0vsm1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3568l")
 text = "Select a Hero!"
 
 [node name="healthStat" type="Label" parent="characterStats" unique_id=1732561295]
 layout_mode = 0
 offset_left = 89.0
-offset_top = 28.0
-offset_right = 242.0
-offset_bottom = 72.0
+offset_top = 23.0
+offset_right = 181.0
+offset_bottom = 63.0
+theme_override_fonts/font = ExtResource("6_ow1eo")
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="attackStat" type="Label" parent="characterStats" unique_id=1097841547]
 layout_mode = 0
 offset_left = 89.0
-offset_top = 89.0
-offset_right = 242.0
-offset_bottom = 133.0
+offset_top = 85.0
+offset_right = 181.0
+offset_bottom = 125.0
+theme_override_fonts/font = ExtResource("6_ow1eo")
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="upgradeTokens" type="Label" parent="characterStats" unique_id=512113114]
 layout_mode = 1
 anchors_preset = -1
 anchor_bottom = 0.5
-offset_top = 179.0
-offset_right = 76.0
-offset_bottom = 138.5
+offset_left = 14.0
+offset_top = 176.0
+offset_right = 198.0
+offset_bottom = 131.5
+theme_override_fonts/font = ExtResource("6_ow1eo")
 text = "1 upgrade token"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="heroes" type="Panel" parent="." unique_id=549266114]
 process_mode = 3
@@ -197,7 +252,6 @@ expand_icon = true
 
 [node name="PlayCard" type="AudioStreamPlayer2D" parent="." unique_id=916174529]
 stream = ExtResource("9_tyrku")
-bus = &"SFX"
 
 [node name="pauseUI" type="CanvasLayer" parent="." unique_id=1710339922]
 process_mode = 3
@@ -207,7 +261,6 @@ script = ExtResource("4_8kdgp")
 unique_name_in_owner = true
 stream = ExtResource("9_5xp22")
 volume_db = -8.125
-bus = &"SFX"
 
 [node name="optionsMenu" type="Panel" parent="pauseUI" unique_id=330403186]
 visible = false

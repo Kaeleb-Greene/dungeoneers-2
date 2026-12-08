@@ -120,7 +120,7 @@ func get_entity_stats(_type: String) -> Array:
 		"cleric":
 			return [14, 2, 0, ["blessing", "heavenly_blow", "heavenly_blessing"]]
 		"landon":
-			return [20, 50, 1, ["study_time", "self_improvement", "student_enrollment"]]
+			return [20, 5, 0.1, ["study_time", "self_improvement", "student_enrollment"]]
 		"druid":
 			return [14, 2, 0.1, ["thorny_vines", "petals_of_vitality", "gaia_blessing"]]
 			
@@ -140,7 +140,7 @@ func get_entity_stats(_type: String) -> Array:
 		"raider":
 			return [10, randi_range(3, 4), 0, ["rally", "raider_axe_throw", "shoot_bolt"]]	
 		"mega_knight": 
-			return [60, 3, 0, ["intermediate_strike", "chivalry", "mega_heal"]]
+			return [80, 3, 0, ["intermediate_strike", "chivalry", "mega_heal"]]
 		
 		#SWAMP
 		"goblin":
@@ -172,7 +172,7 @@ func get_entity_stats(_type: String) -> Array:
 		"cultist":
 			return [20, randi_range(3,4), 0, ["deluded_worship", "bloody_sacrifice", "intermediate_strike"]]
 		"golem":
-			return [40, 2, 0, ["rock_shield", "diamond_crust", "blood_stone"]]
+			return [35, 2, 0, ["rock_shield", "diamond_crust", "blood_stone"]]
 		"dark_wizard":
 			return [75, 5, 0, ["expanding_sources", "cursed_knowledge", "dark_fire_ball"]]
 			
@@ -182,7 +182,7 @@ func get_entity_stats(_type: String) -> Array:
 		"fire_imp":
 			return [4, 2, 0, ["intermediate_strike", "intermediate_strike", "intermediate_strike"]]
 		"lava_frog":
-			return [14, randi_range(3, 4), 0, ["lava_soup", "lava_splash", "intermediate_strike"]]
+			return [14, randi_range(2, 4), 0, ["lava_soup", "lava_splash", "intermediate_strike"]]
 		"fire_serpent":
 			return [18, randi_range(3,4), 0, ["red_flame", "white_flame", "green_flame"]]
 		"hellhound":
@@ -192,7 +192,7 @@ func get_entity_stats(_type: String) -> Array:
 		"frost_troll":
 			return [9, 2, 0, ["even_temper", "dominating_presence", "frozen_fist"]]
 		"mammoth":
-			return [14, randi_range(3, 4), 0, ["triumphate_cry", "frozen_stomp", "mobile_fortress"]]
+			return [30, randi_range(2, 3), 0, ["triumphate_cry", "frozen_stomp", "mobile_fortress"]]
 		"sabertooth_tiger":
 			return [18, randi_range(3,4), 0, ["mirage", "cold_blooded", "frozen_fangs"]]
 		"mirage":
@@ -264,7 +264,6 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool) -> void:
 		slot = 2
 		enemy_slots["slot_2"] = id
 		id.slot = slot
-		return
 	if (id.is_in_group("Party")): 
 		if (party_slots.slot_1 == null): 
 			slot = 1
@@ -290,7 +289,7 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool) -> void:
 			push_error("Could not assign a slot to: "+str(type))
 			id.queue_free()
 		
-	elif (id.is_in_group("Enemy")):
+	elif (id.is_in_group("Enemy")) && !is_boss:
 		if (enemy_slots.slot_1 == null): 
 			slot = 1
 			enemy_slots.slot_1 = id;

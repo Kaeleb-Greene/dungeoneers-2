@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1i01okvis15n"
-path="res://.godot/imported/Button_theme-Recovered.png-34d08e684bb1dc602d0edeea6ffef9ee.ctex"
+uid="uid://jmmg0x3l4wiq"
+path="res://.godot/imported/FloorCounter.png-b1d8eee4309220f90b521a8bbe255a56.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/KeyArt/Button_theme-Recovered.png"
-dest_files=["res://.godot/imported/Button_theme-Recovered.png-34d08e684bb1dc602d0edeea6ffef9ee.ctex"]
+source_file="res://Assets/KeyArt/FloorCounter.png"
+dest_files=["res://.godot/imported/FloorCounter.png-b1d8eee4309220f90b521a8bbe255a56.ctex"]
 
 [params]
 

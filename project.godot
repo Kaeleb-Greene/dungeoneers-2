@@ -24,6 +24,7 @@ buses/default_bus_layout="res://Assets/SFX/default_bus_layout.tres"
 GameState="*uid://dq7i72ymps8i5"
 DamageNumbers="*uid://qxiuy02x6hii"
 StartMenuBackgroundMusic="*uid://nay1m163qpbx"
+TransitionScreen="*uid://ohnhocktb6nh"
 
 [display]
 

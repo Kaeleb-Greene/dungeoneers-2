@@ -83,6 +83,11 @@ func _ready() -> void:
 	start_current_turn()
 
 func init_new_room():
+	var floorCount: Label = $HUD/floorHUD/floorCounter
+	if GameState.current_level <= 9:
+		floorCount.text = "0%s" % str(GameState.current_level) 
+	else:
+		floorCount.text = str(GameState.current_level)
 	#get the level index
 	current_level_index = GameState.current_level % 5
 	current_level_data = get_node("Level"+str(current_level_index))
@@ -706,7 +711,13 @@ func _on_character_died(character: Node) -> void:
 		active_character = null
 		combat_state = CombatState.IDLE
 		return
-		
+	
+	if party_queue.is_empty():
+		active_character = null
+		combat_state = CombatState.IDLE
+		game_over()
+		return
+	
 		#Assign correct new index so the array doesn't reset when faced with assignment error (-1 -> 0)
 	if (was_active):
 		var new_index: int = posmod(old_index, turn_queue.size())
@@ -777,6 +788,30 @@ func level_finish() -> void:
 	
 	active_character = turn_queue[0]
 	start_current_turn()
+
+func game_over() -> void:
+	if (!is_inside_tree()):
+		push_error("Cannot finish level as function is being run outside of node tree")
+		return
+		
+	if room_transitioning:
+		return
+		
+	room_transitioning = true
+	
+	GameState.current_room_type = "crypt"
+	GameState.available_room_types = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern"]
+	GameState.selected_party = ["", "", ""]
+	GameState.current_character_stats = []
+	GameState.unlocked_cards = [[], [], []]
+	
+	clear_room()
+	
+	var viewport = get_viewport_rect().size
+	$GameOver/GameOverVisual.position = Vector2(viewport.x/2, viewport.y/2)
+	$GameOver/AnimationPlayer.play("game_over_fade_in")
+	await get_tree().create_timer(2.5).timeout
+	transitions.go_to_main_menu(get_tree())
 
 func _process(_delta: float):
 	if currently_hovered == null:
