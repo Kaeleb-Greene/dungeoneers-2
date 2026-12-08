@@ -58,12 +58,12 @@ z_index = -5
 offset_left = -640.0
 offset_top = 244.0
 offset_right = 640.0
-offset_bottom = 362.0
+offset_bottom = 360.0
 color = Color(0.13, 0.13, 0.13, 0.7490196)
 
 [node name="HandFlair" type="Sprite2D" parent="HUD" unique_id=628289705]
 z_index = -1
-position = Vector2(-8, 104)
+position = Vector2(0, 210)
 scale = Vector2(4, 4)
 texture = ExtResource("4_tr666")
 
@@ -157,10 +157,9 @@ stream = ExtResource("12_oqkf0")
 process_mode = 3
 stream = ExtResource("13_7qtdt")
 
-[node name="pauseUI" type="CanvasLayer" parent="." unique_id=1063293984 node_paths=PackedStringArray("target_texture_rect")]
+[node name="pauseUI" type="CanvasLayer" parent="." unique_id=1063293984]
 process_mode = 3
 script = ExtResource("14_tr666")
-target_texture_rect = NodePath("")
 
 [node name="ButtonClick" type="AudioStreamPlayer2D" parent="pauseUI" unique_id=86092443]
 unique_name_in_owner = true
