@@ -80,11 +80,18 @@ grow_vertical = 2
 
 [node name="Panel" type="Panel" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu" unique_id=854708977]
 self_modulate = Color(0.29411766, 0.3372549, 0.43137255, 1)
-layout_mode = 0
-offset_left = 462.0
-offset_top = 21.0
-offset_right = 781.0
-offset_bottom = 696.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.5
+offset_top = -263.0
+offset_right = 159.5
+offset_bottom = 263.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ResumeButton2" type="Button" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel" unique_id=1667424700]
 layout_mode = 0
@@ -94,16 +101,6 @@ offset_right = 158.0
 offset_bottom = 161.0
 scale = Vector2(2, 2)
 text = "Resume
-"
-
-[node name="toggleTime" type="Button" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel" unique_id=1107219670]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 529.0
-offset_right = 158.0
-offset_bottom = 591.0
-scale = Vector2(2, 2)
-text = "Toggle Time
 "
 
 [node name="musicSlider" type="HSlider" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel" unique_id=2113589230]
@@ -155,70 +152,20 @@ offset_bottom = 471.0
 scale = Vector2(2, 2)
 text = "SFX Volume"
 
-[node name="pauseMenu" type="Panel" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" unique_id=1341135383]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Panel" type="Panel" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu" unique_id=2026985154]
-self_modulate = Color(0.29411766, 0.3372549, 0.43137255, 1)
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.031000001
-anchor_bottom = 0.056
-offset_left = 462.0
-offset_top = 21.0
-offset_right = 741.32
-offset_bottom = 655.68
-
-[node name="Options" type="Button" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel" unique_id=1118926858]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 329.0
-offset_right = 158.0
-offset_bottom = 391.0
-scale = Vector2(2, 2)
-text = "Options
-"
-
-[node name="Exit" type="Button" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel" unique_id=1527032023]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 529.0
-offset_right = 158.0
-offset_bottom = 591.0
-scale = Vector2(2, 2)
-text = "Exit"
-
-[node name="ResumeButton" type="Button" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel" unique_id=113052639]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 129.0
-offset_right = 158.0
-offset_bottom = 191.0
-scale = Vector2(2, 2)
-text = "Resume
-"
-
-[node name="Label" type="Label" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel" unique_id=1733169063]
-layout_mode = 0
-offset_left = -55.99997
-offset_top = -21.0
-offset_right = 223.33337
-offset_bottom = 74.0
-scale = Vector2(1.5, 1.5)
-theme_override_font_sizes/font_size = 52
-text = "PAUSE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="QuitGame" type="Button" parent="MenuUI/MenuButtonUI" unique_id=1615531946]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Quit"
+
+[node name="toggleTime" type="Button" parent="." unique_id=1107219670]
+layout_mode = 0
+offset_left = 1071.0
+offset_top = 101.0
+offset_right = 1203.0
+offset_bottom = 293.0
+text = "
+"
+flat = true
 
 [node name="ButtonClick" type="AudioStreamPlayer2D" parent="." unique_id=1895314966]
 stream = ExtResource("6_mrfl2")
@@ -228,9 +175,5 @@ volume_db = -8.125
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="." method="_on_options_menu_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_options_menu_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/ResumeButton2" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_resume_button_2_pressed"]
-[connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/toggleTime" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_toggle_time_pressed"]
-[connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel/Options" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_options_pressed"]
-[connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel/Exit" to="." method="_on_exit_pressed"]
-[connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel/Exit" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_exit_pressed"]
-[connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/pauseMenu/Panel/ResumeButton" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/QuitGame" to="." method="_on_quit_game_pressed"]
+[connection signal="pressed" from="toggleTime" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_toggle_time_pressed"]

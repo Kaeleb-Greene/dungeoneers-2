@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-#@onready var target_texture_rect: TextureRect = $"../../../../MenuBackground"
+
 @export var target_texture_rect: TextureRect
 @onready var pause_menu = $pauseMenu
 @onready var options_menu = $optionsMenu
