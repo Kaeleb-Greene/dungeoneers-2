@@ -146,8 +146,8 @@ bus = &"SFX"
 [node name="Healing" type="AudioStreamPlayer2D" parent="." unique_id=311082557]
 process_mode = 3
 stream = ExtResource("10_x01mf")
-bus = &"SFX"
 volume_db = 2.0
+bus = &"SFX"
 
 [node name="Parry" type="AudioStreamPlayer2D" parent="." unique_id=1555942061]
 process_mode = 3

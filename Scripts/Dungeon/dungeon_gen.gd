@@ -120,7 +120,7 @@ func get_entity_stats(_type: String) -> Array:
 		"cleric":
 			return [14, 2, 0, ["blessing", "heavenly_blow", "heavenly_blessing"]]
 		"landon":
-			return [20, 5, 0.2, ["study_time", "self_improvement", "student_enrollment"]]
+			return [20, 50, 1, ["study_time", "self_improvement", "student_enrollment"]]
 		"druid":
 			return [14, 2, 0.1, ["thorny_vines", "petals_of_vitality", "gaia_blessing"]]
 			
@@ -254,21 +254,9 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool) -> void:
 	id.max_health = stats[0]
 	id.type = type;
 	
-	id.unlocked_cards = stats[3]
+	id.unlocked_cards = stats[3].duplicate()
 	id.unlocked_cards.append("basic_attack") 
 	id.cards.clear()
-	
-	var starting_cards: Array = []
-	
-	if id.is_in_group("Party"):
-		if id.type == "skeleton_summon" || id.type == "dog_summon":
-			starting_cards = [stats[3][0]]
-		else:
-			starting_cards = ["basic_attack", stats[3][0]]
-	else:
-		starting_cards = stats[3]
-	for i in range(starting_cards.size()):
-		id.cards["card_"+str(i+1)] = starting_cards[i]
 	
 	# place the enemy in the correct slot
 	var slot: int = 0
@@ -328,4 +316,22 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool) -> void:
 			id.queue_free()
 			return
 		
+	var starting_cards: Array = []
+	
+	if id.is_in_group("Party"):
+		if id.type == "skeleton_summon" || id.type == "dog_summon":
+			starting_cards = [stats[3][0]]
+		else:
+			if slot <= 3:
+				starting_cards = ["basic_attack", stats[3][0]]
+				for card in GameState.unlocked_cards[slot-1]:
+					if !starting_cards.has(card):
+						starting_cards.append(card)
+	else:
+		starting_cards = stats[3]
+		
+	for i in range(starting_cards.size()):
+		id.cards["card_"+str(i+1)] = starting_cards[i]
+	
+	
 #endregion

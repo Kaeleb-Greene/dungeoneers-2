@@ -31,8 +31,6 @@ var skip_turn = false #for freeze and petrified modifiers
 var slot: int = 0
 var total_slots: int = 6
 
-
-
 var type: String = ""
 var attribute: String = ""
 var cards: Dictionary = {}

@@ -222,11 +222,11 @@ func _on_proceed_button_pressed() -> void:
 		if(hero3Upgrade == true):
 			GameState.new_stats.append(hero3StatArray)
 		if(hero1Ability1 == true || hero1Ability2 == true):
-			GameState.unlocked_cards.append(hero1AbilArray)
+			GameState.new_unlock_cards.append(hero1AbilArray)
 		if(hero2Ability1 == true || hero2Ability2 == true):
-			GameState.unlocked_cards.append(hero2AbilArray)
+			GameState.new_unlock_cards.append(hero2AbilArray)
 		if(hero3Ability1 == true || hero3Ability2 == true):
-			GameState.unlocked_cards.append(hero3AbilArray)
+			GameState.new_unlock_cards.append(hero3AbilArray)
 	else:
 		push_error("No Available Room Types")
 
