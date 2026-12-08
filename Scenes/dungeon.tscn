@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://babgk1uv7l72w" path="res://Scenes/dungeon_HUD.tscn" id="2_5v1xs"]
 [ext_resource type="Script" uid="uid://b03urwkf6y7ui" path="res://Scripts/Dungeon/camera_handling.gd" id="4_dcl0p"]
 [ext_resource type="Texture2D" uid="uid://bck5fxp0oa21w" path="res://Assets/KeyArt/crypt_background_test_1.png" id="4_l3tba"]
+[ext_resource type="Texture2D" uid="uid://jmmg0x3l4wiq" path="res://Assets/KeyArt/FloorCounter.png" id="4_ocu3a"]
 [ext_resource type="Texture2D" uid="uid://dsxjmtu0r2ka4" path="res://Assets/KeyArt/DeckHolder.png" id="4_tr666"]
 [ext_resource type="PackedScene" uid="uid://b1yf4fhtpr42o" path="res://Scenes/info_tool_tip.tscn" id="6_5v1xs"]
+[ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="6_oqkf0"]
 [ext_resource type="AudioStream" uid="uid://cleio2im10uym" path="res://Assets/SFX/WeakStrike.mp3" id="7_4qg0q"]
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="8_203el"]
 [ext_resource type="AudioStream" uid="uid://dnecpnhe7w4hk" path="res://Assets/SFX/IntermediateStrike.mp3" id="8_tr666"]
@@ -16,6 +18,20 @@
 [ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="13_7qtdt"]
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="14_eoyr6"]
 [ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="14_tr666"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7qtdt"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ocu3a"]
+bg_color = Color(0.12941177, 0.12941177, 0.12941177, 0.7490196)
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oqkf0"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ocu3a"]
+light_mode = 1
 
 [sub_resource type="GDScript" id="GDScript_t83ds"]
 script/source = "extends Node2D
@@ -50,7 +66,15 @@ mouse_filter = 2
 
 [node name="HUD" parent="." unique_id=1534200678 instance=ExtResource("2_5v1xs")]
 
-[node name="Hand" parent="HUD" index="0" unique_id=154763]
+[node name="CounterBack" type="Panel" parent="HUD" unique_id=740712085]
+material = SubResource("CanvasItemMaterial_7qtdt")
+offset_left = -142.0
+offset_top = -360.0
+offset_right = 143.0
+offset_bottom = -248.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ocu3a")
+
+[node name="Hand" parent="HUD" index="1" unique_id=154763]
 position = Vector2(0, 24)
 
 [node name="HUDBase" type="ColorRect" parent="HUD" unique_id=2028206606]
@@ -63,9 +87,34 @@ color = Color(0.13, 0.13, 0.13, 0.7490196)
 
 [node name="HandFlair" type="Sprite2D" parent="HUD" unique_id=628289705]
 z_index = -1
+material = SubResource("CanvasItemMaterial_oqkf0")
 position = Vector2(0, 210)
 scale = Vector2(4, 4)
 texture = ExtResource("4_tr666")
+
+[node name="floorHUD" type="Sprite2D" parent="HUD" unique_id=540896484]
+z_index = 10
+material = SubResource("CanvasItemMaterial_ocu3a")
+position = Vector2(0, -296)
+scale = Vector2(4, 4)
+texture = ExtResource("4_ocu3a")
+
+[node name="floorCounter" type="Label" parent="HUD/floorHUD" unique_id=170743794]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.5
+offset_top = -36.0
+offset_right = -3.5
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_oqkf0")
+theme_override_font_sizes/font_size = 24
+text = "00"
+horizontal_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=696356979]
 script = ExtResource("4_dcl0p")
@@ -92,7 +141,7 @@ script = SubResource("GDScript_t83ds")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=759659790]
 z_index = -99
-position = Vector2(2, 0)
+position = Vector2(2, 48)
 scale = Vector2(4, 4)
 texture = ExtResource("4_l3tba")
 
@@ -130,39 +179,32 @@ script = ExtResource("8_203el")
 process_mode = 3
 stream = ExtResource("7_4qg0q")
 volume_db = -9.75
-bus = &"SFX"
 
 [node name="IntermediateStrike" type="AudioStreamPlayer2D" parent="." unique_id=890924701]
 process_mode = 3
 stream = ExtResource("8_tr666")
 volume_db = -9.208
-bus = &"SFX"
 
 [node name="HeavyStrike" type="AudioStreamPlayer2D" parent="." unique_id=1970846788]
 process_mode = 3
 stream = ExtResource("9_eoyr6")
-bus = &"SFX"
 
 [node name="Healing" type="AudioStreamPlayer2D" parent="." unique_id=311082557]
 process_mode = 3
 stream = ExtResource("10_x01mf")
 volume_db = 2.0
-bus = &"SFX"
 
 [node name="Parry" type="AudioStreamPlayer2D" parent="." unique_id=1555942061]
 process_mode = 3
 stream = ExtResource("11_ocu3a")
-bus = &"SFX"
 
 [node name="ArrowStrike" type="AudioStreamPlayer2D" parent="." unique_id=969857825]
 process_mode = 3
 stream = ExtResource("12_oqkf0")
-bus = &"SFX"
 
 [node name="PlayCard" type="AudioStreamPlayer2D" parent="." unique_id=455133758]
 process_mode = 3
 stream = ExtResource("13_7qtdt")
-bus = &"SFX"
 
 [node name="pauseUI" type="CanvasLayer" parent="." unique_id=1063293984]
 process_mode = 3
@@ -172,7 +214,6 @@ script = ExtResource("14_tr666")
 unique_name_in_owner = true
 stream = ExtResource("14_eoyr6")
 volume_db = -8.125
-bus = &"SFX"
 
 [node name="pauseMenu" type="Panel" parent="pauseUI" unique_id=2145038801]
 visible = false

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://deyeqe180dbwk" path="res://Assets/KeyArt/MainMenuBackground.png" id="2_gpcx3"]
 [ext_resource type="Texture2D" uid="uid://bdd50weocwk7q" path="res://Assets/KeyArt/TitleCard.png" id="2_hcp74"]
 [ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="5_767sg"]
+[ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="5_e64ib"]
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="6_mrfl2"]
 [ext_resource type="AudioStream" uid="uid://ew54084rhehu" path="res://Assets/SFX/Honk.mp3" id="7_dj0l8"]
 
@@ -49,7 +50,7 @@ grow_vertical = 2
 theme_override_constants/separation = 12
 
 [node name="Title" type="Sprite2D" parent="MenuUI" unique_id=287904650]
-position = Vector2(159.25, -147.5)
+position = Vector2(231.25, -147.5)
 scale = Vector2(3.78125, 3.78125)
 texture = ExtResource("2_hcp74")
 
@@ -58,11 +59,13 @@ layout_mode = 2
 
 [node name="StartGame" type="Button" parent="MenuUI/MenuButtonUI" unique_id=2103337560]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("5_e64ib")
 theme_override_font_sizes/font_size = 32
 text = "     Enter Dungeon     "
 
 [node name="OptionsMenu" type="Button" parent="MenuUI/MenuButtonUI" unique_id=634346678]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("5_e64ib")
 theme_override_font_sizes/font_size = 32
 text = "Options"
 
@@ -75,7 +78,6 @@ target_texture_rect = NodePath("../../../../MenuBackground")
 unique_name_in_owner = true
 stream = ExtResource("6_mrfl2")
 volume_db = -8.125
-bus = &"SFX"
 
 [node name="optionsMenu" type="Panel" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" unique_id=2013997196]
 visible = false
@@ -165,6 +167,7 @@ text = "SFX Volume"
 
 [node name="QuitGame" type="Button" parent="MenuUI/MenuButtonUI" unique_id=1615531946]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("5_e64ib")
 theme_override_font_sizes/font_size = 32
 text = "Quit"
 
@@ -184,7 +187,6 @@ unique_name_in_owner = true
 position = Vector2(-1071, -101)
 stream = ExtResource("7_dj0l8")
 max_polyphony = 5
-bus = &"SFX"
 
 [connection signal="pressed" from="MenuUI/MenuButtonUI/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="." method="_on_options_menu_pressed"]

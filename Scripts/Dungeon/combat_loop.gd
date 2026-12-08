@@ -83,6 +83,11 @@ func _ready() -> void:
 	start_current_turn()
 
 func init_new_room():
+	var floorCount: Label = $HUD/floorHUD/floorCounter
+	if GameState.current_level <= 9:
+		floorCount.text = "0%s" % str(GameState.current_level) 
+	else:
+		floorCount.text = str(GameState.current_level)
 	#get the level index
 	current_level_index = GameState.current_level % 5
 	current_level_data = get_node("Level"+str(current_level_index))
