@@ -15,9 +15,9 @@ const IDLE_POSITION_PARTY = [Vector2(-480, -96),
 const IDLE_POSITION_ENEMY = [Vector2(480, -96), 
 						Vector2(352, 0), 
 						Vector2(480, 96),
-						Vector2(320, -96), 
-						Vector2(208, 0), 
-						Vector2(320, 96)]
+						Vector2(224, -96), 
+						Vector2(96, 0), 
+						Vector2(224, 96)]
 const SPRITE_PATH = "res://Assets/Sprites/Characters/"
 const DEFAULT_SPRITE = "skeleton_Larger.png"
 
@@ -51,6 +51,11 @@ signal character_clicked(character: Node)
 
 func _ready() -> void:
 	load_character_sprite()
+	position_character_sprite()
+	
+	var new_rect = RectangleShape2D.new()
+	new_rect.size = $Sprite2D.texture.get_size() * $Sprite2D.scale
+	$Area2D/CollisionShape2D.shape = new_rect
 	
 	inspect_area.input_pickable = true
 	inspect_area.input_event.connect(_on_inspect_area_input_event)
@@ -76,7 +81,12 @@ func load_character_sprite() -> void:
 	
 	if (is_in_group("Enemy")):
 		$Sprite2D.flip_h = true
-	
+		
+func position_character_sprite() -> void:
+	match type:
+		"zombie":
+			$Sprite2D.position += Vector2(-32, 0)
+
 func get_unlocked_cards(_unlocked_cards: Array) -> Array:
 	return _unlocked_cards
 

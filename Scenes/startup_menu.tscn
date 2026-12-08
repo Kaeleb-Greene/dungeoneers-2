@@ -75,6 +75,7 @@ target_texture_rect = NodePath("../../../../MenuBackground")
 unique_name_in_owner = true
 stream = ExtResource("6_mrfl2")
 volume_db = -8.125
+bus = &"SFX"
 
 [node name="optionsMenu" type="Panel" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" unique_id=2013997196]
 visible = false
@@ -183,6 +184,7 @@ unique_name_in_owner = true
 position = Vector2(-1071, -101)
 stream = ExtResource("7_dj0l8")
 max_polyphony = 5
+bus = &"SFX"
 
 [connection signal="pressed" from="MenuUI/MenuButtonUI/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="." method="_on_options_menu_pressed"]

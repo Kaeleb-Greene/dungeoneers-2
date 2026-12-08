@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://mn7xr4fygdlv" path="res://Scripts/Dungeon/character_controller.gd" id="1_d86u4"]
 [ext_resource type="Shader" uid="uid://cnf45ndekc14c" path="res://Assets/Shaders/hit_flash.gdshader" id="2_5wdr1"]
 [ext_resource type="PackedScene" uid="uid://dpwe75oo0aklk" path="res://Scenes/healthbar.tscn" id="3_4frha"]
-[ext_resource type="Texture2D" uid="uid://dsdoy652s6652" path="res://Assets/Sprites/Characters/archer_Character_Sheet.png" id="3_5wdr1"]
+[ext_resource type="Texture2D" uid="uid://n4847v2lp1jd" path="res://Assets/Sprites/Characters/archer_Character_Sheet.png" id="3_5wdr1"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="3_6x04s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jgrui"]
@@ -13,7 +13,7 @@ shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
 shader_parameter/hit_flash_amount = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4frha"]
-size = Vector2(64, 101)
+size = Vector2(95, 127)
 
 [sub_resource type="Animation" id="Animation_5wdr1"]
 length = 0.2
@@ -85,7 +85,7 @@ _data = {
 }
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_5wdr1"]
-polygon = PackedVector2Array(16, -78, -22, -78, -62, -4, -28, 120, 34, 122, 40, 80, 72, 34, 40, -20)
+polygon = PackedVector2Array(20, -42, -24, -42, -44, 12, -28, 120, 34, 122, 40, 80, 48, 32, 40, -20)
 
 [node name="party" type="CharacterBody2D" unique_id=812894927]
 y_sort_enabled = true
@@ -100,7 +100,7 @@ texture = ExtResource("3_5wdr1")
 [node name="Area2D" type="Area2D" parent="." unique_id=996653031]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1027729559]
-position = Vector2(0, 11.5)
+position = Vector2(1.5, -1.5)
 shape = SubResource("RectangleShape2D_4frha")
 
 [node name="HitFlashAnim" type="AnimationPlayer" parent="." unique_id=200207278]

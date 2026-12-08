@@ -105,7 +105,7 @@ func spawn_party() -> void:
 		var character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), true, selected_party[i], false, "")
 		
 		#Handle New Cards and Stats
-		GameState.apply_new_stats(character)
+		GameState.apply_new_stats(character, i)
 		GameState.current_character_stats.append([character.max_health, character.stats[1], character.stats[2]])
 		
 		#connect clicked signal from character_controller
@@ -252,7 +252,7 @@ func start_current_turn():
 	active_character = turn_queue[active_turn_index]
 	
 	if is_instance_valid(CONTROL) && !GameState.unlocked_cards.is_empty():
-		GameState.apply_new_cards(active_character)
+		GameState.apply_new_cards(active_character, active_character.slot-1)
 	
 	#process start of turn modifiers
 	CONTROL.process_owner_start_of_turn(active_character, party_queue, enemy_queue)
@@ -389,7 +389,10 @@ func _on_character_clicked(character: Node) -> void:
 func _on_inspectable_mouse_entered(character: Node) -> void:
 	if !is_instance_valid(character):
 		return
-		
+	
+	if (currently_hovered):
+		return
+	
 	currently_hovered = character
 	
 	if character.has_method("get_inspection_data"):

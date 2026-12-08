@@ -177,7 +177,7 @@ var card_def: Dictionary = {
 	
 	### EVIL LIBRARIAN ###
 	"dark_blessing": ["heal", 1.25, "Read ancient literature that restores health to allies for 25% of max health, and apply weakness for 2 turns.", "all_allies", "none", true],
-	"dark_restoration": ["special", .5, "Read ancient literature that kills itself to fully heal the enemy with the lowest hp and give it 50% damage and defense increase until the end of combat.", "other_ally", "none", true],
+	"dark_restoration": ["special", .5, "Read ancient literature that kills itself to fully heal the enemy with the lowest hp and give it 50% damage and defense increase for 3 turns.", "other_ally", "none", true],
 	
 	### CULTIST ###
 	"deluded_worship": ["buff", .25, "Raise all ally attack by 75% and apply vulnerable for 2 turns.", "all_allies", "none", true],
@@ -199,7 +199,7 @@ var card_def: Dictionary = {
 	
 	### LAVA FROG ###
 	"lava_soup": ["heal", 1.5, "Drink lava from where you dwell, heal self for half max health.", "self", "none", true],
-	"lava_splash": ["attack", 1.25, "Attack the entire party for 1.25x damage and apply burn.", "all_enemies", "none", true],
+	"lava_splash": ["attack", 0.75, "Attack the entire party for 0.75x damage and apply burn.", "all_enemies", "none", true],
 	
 	### FIRE SERPENT ###
 	"red_flame": ["attack", 1.25, "Shoot hot red flames at enemy party dealing 1.25x damage to every enemy and applying burn.", "all_enemies", "none", true],
@@ -871,16 +871,11 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = true
 					
 					"chivalry":
-						var health_difference: float = snapped(((target.max_health/target.stats[0])) - 1.0, 0.1)
-						var health_bonus: int = 1;
+						var health_lost: float = 1.0 - (float(target.stats[0]) / target.max_health)
+						var health_bonus: int = floori(health_lost * 10.0)
 						
-						while health_difference > 0:
-							health_difference -= 0.1
-							if (health_difference > 0): # check for a full 10% (don't count it if it drops into negatives)
-								health_bonus += 1
-						
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", (effect_value*10.0)+(health_bonus/4.0), 2, -1, owner)
-						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value*health_bonus, 2, -1, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", 1.0 + (effect_value * health_bonus * 0.1), 2, 2, owner)
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value * health_bonus * 0.1, 2, 2, owner)
 					
 					"thick_hide":
 						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 2, 2, owner)
@@ -1029,8 +1024,8 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.heal(healing)
 						target.healthbar.set_health(target.stats[0])
 						
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value+1.0, -1, -1, owner)
-						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, -1, -1, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value+1.0, 3, 3, owner)
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 3, 3, owner)
 						modifier_system.deal_damage(owner, owner, 10000, all_enemies+all_party)
 						if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
 							if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():

@@ -67,7 +67,7 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 				"cursed_tomb":
 					init_entity_instance(id, {"pharaoh": 2.5, "scarab_beetle": 3.5, "cobra": 4}, _is_boss)
 				"enchanted_library":
-					init_entity_instance(id, {"golem": 4, "evil_librarian": 4, "cultist": 2}, _is_boss)
+					init_entity_instance(id, {"golem": 2.5, "evil_librarian": 4.5, "cultist": 3}, _is_boss)
 				"hellscape":
 					init_entity_instance(id, {"flying_demon": 3.5, "lava_frog": 4.5, "fire_serpent": 2}, _is_boss)
 				"frozen_cavern":
