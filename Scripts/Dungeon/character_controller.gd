@@ -70,7 +70,7 @@ func load_character_sprite() -> void:
 	else:
 		var fallback_path: String = SPRITE_PATH + DEFAULT_SPRITE
 		$Sprite2D.texture = load(fallback_path) as Texture2D
-		print("Missing sprite for ", type, ". Using default sprite.")
+		push_warning("Missing sprite for ", type, ". Using default sprite.")
 	
 	if (is_in_group("Enemy")):
 		$Sprite2D.flip_h = true

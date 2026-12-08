@@ -175,17 +175,17 @@ func _on_ability_upgrade_1_pressed() -> void:
 		upgradeToken = 0
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero1Ability1 = true
-		hero1AbilArray[0] = abilityText
+		hero1AbilArray[0] = abilityText.text
 	elif currHero == 2 && upgradeToken == 1:
 		upgradeToken = 0
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero2Ability1 = true
-		hero2AbilArray[0] = abilityText
+		hero2AbilArray[0] = abilityText.text
 	elif currHero == 3 && upgradeToken == 1:
 		upgradeToken = 0
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero3Ability1 = true
-		hero3AbilArray[0] = abilityText
+		hero3AbilArray[0] = abilityText.text
 	else:
 			var abilitySave = abilityText.text
 			abilityText.text = "No tokens left!"
@@ -202,7 +202,6 @@ func _on_ability_upgrade_1_pressed() -> void:
 		
 func _on_proceed_button_pressed() -> void:	
 	GameState.available_room_types.erase(GameState.current_room_type)
-	print(GameState.available_room_types)
 	var rooms: Array[String] = GameState.available_room_types
 	
 	
@@ -214,21 +213,19 @@ func _on_proceed_button_pressed() -> void:
 		else:
 			GameState.current_room_type = "dragons_den"
 		
-		print(GameState.current_room_type)
-		
 		transitions.start_dungeon(get_tree())
 		if(hero1Upgrade == true):
-			GameState.apply_changes([], hero1StatArray) #health attack defense hero
+			GameState.new_stats.append(hero1StatArray)
 		if(hero2Upgrade == true):
-			GameState.apply_changes([], hero2StatArray) #health attack defense hero
+			GameState.new_stats.append(hero2StatArray)
 		if(hero3Upgrade == true):
-			GameState.apply_changes([], hero3StatArray) #health attack defense hero
+			GameState.new_stats.append(hero3StatArray)
 		if(hero1Ability1 == true || hero1Ability2 == true):
-			GameState.apply_changes(hero1AbilArray, [])
+			GameState.unlocked_cards.append(hero1AbilArray)
 		if(hero2Ability1 == true || hero2Ability2 == true):
-			GameState.apply_changes(hero2AbilArray, [])
+			GameState.unlocked_cards.append(hero2AbilArray)
 		if(hero3Ability1 == true || hero3Ability2 == true):
-			GameState.apply_changes(hero3AbilArray, [])
+			GameState.unlocked_cards.append(hero3AbilArray)
 	else:
 		push_error("No Available Room Types")
 
@@ -238,17 +235,17 @@ func _on_ability_upgrade_2_pressed() -> void:
 		upgradeToken = 0
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero1Ability2 = true
-		hero1AbilArray[0] = abilityText2
+		hero1AbilArray[0] = abilityText2.text
 	elif currHero == 2 && upgradeToken == 1:
 		upgradeToken = 0
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero2Ability2 = true
-		hero2AbilArray[0] = abilityText2
+		hero2AbilArray[0] = abilityText2.text
 	elif currHero == 3 && upgradeToken == 1:
 		upgradeToken = 0
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero3Ability2 = true
-		hero3AbilArray[0] = abilityText2
+		hero3AbilArray[0] = abilityText2.text
 	else:
 			var abilitySave = abilityText.text
 			abilityText.text = "No tokens left!"

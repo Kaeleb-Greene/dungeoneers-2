@@ -7,7 +7,7 @@ var transitions = TRANSITIONS.new()
 func _process(_delta) -> void:
 	if (Input.is_action_just_pressed("Debug_Move_To_Next_Scene")):
 		transitions.start_dungeon(get_tree())
-
+	
 	if(GameState.selected_party[0] != "" && GameState.selected_party[1] != "" && GameState.selected_party[2] != ""):
 		$readyButtonLabel.modulate = Color("00d616ff")
 		

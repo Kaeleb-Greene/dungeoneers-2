@@ -48,7 +48,6 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 	randomize();
 	
 	if (_summon_type != ""):
-		print(_summon_type)
 		init_entity_instance(id, {_summon_type: -1}, _is_boss)
 	
 	# determine what monsters are currently available for spawning based on the room type
@@ -78,7 +77,6 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 		elif (!_is_boss) && (_class_type != ""):
 			init_entity_instance(id, {_class_type: -1}, _is_boss)
 		else:
-			print_rich("[color=red]Boss being spawned")
 			match (room_type):
 				"crypt":
 					init_entity_instance(id, {"mega_knight": -1}, _is_boss)
