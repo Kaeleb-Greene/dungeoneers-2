@@ -26,7 +26,7 @@ func _on_toggle_time_pressed() -> void:
 
 func toggle_pause():
 	get_tree().paused = !get_tree().paused
-	pause_menu.visible = get_tree().paused
+	pause_menu.visible = true
 	options_menu.visible = false
 		
 
