@@ -257,6 +257,16 @@ var card_def: Dictionary = {
 	
 	}
 
+func get_cards_for_class(char_class: String) -> Array:
+	var result: Array = []
+	for card_name in card_def:
+		var card = card_def[card_name]
+		# include the class's cards, plus universal ones ("none")
+		if card[4] == char_class or card[4] == "none":
+			result.append(card_name)
+	return result
+
+
 var selected_card: Node
 var screen_size
 var is_hovering_on_card

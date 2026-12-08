@@ -8,6 +8,17 @@ var charStats = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 @onready var abilityText = $upgrades/abilityUpgrade1
 @onready var proceed = $upgrades/proceedLabel
 @onready var blur = $blurPanel
+@onready var abilityText2 = $upgrades/abilityUpgrade2
+
+var hero1Ability1 = false
+var hero1Ability2 = false
+var hero2Ability1 = false
+var hero2Ability2 = false
+var hero3Ability1 = false
+var hero3Ability2 = false
+var hero1AbilArray :Array = ["", GameState.selected_party[0]]
+var hero2AbilArray :Array = ["", GameState.selected_party[1]]
+var hero3AbilArray :Array = ["", GameState.selected_party[2]]
 
 
 var hero1Upgrade = false
@@ -161,13 +172,20 @@ func _on_upgrade_hero_mouse_exited() -> void:
 
 func _on_ability_upgrade_1_pressed() -> void:
 	if currHero == 1 && upgradeToken == 1:
-		#get rid of this if statement and change it to putting
-		#the ability text to your inventory or smthin.
 		upgradeToken = 0
+		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero1Ability1 = true
+		hero1AbilArray[0] = abilityText
 	elif currHero == 2 && upgradeToken == 1:
 		upgradeToken = 0
+		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero2Ability1 = true
+		hero2AbilArray[0] = abilityText
 	elif currHero == 3 && upgradeToken == 1:
 		upgradeToken = 0
+		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero3Ability1 = true
+		hero3AbilArray[0] = abilityText
 	else:
 			var abilitySave = abilityText.text
 			abilityText.text = "No tokens left!"
@@ -205,5 +223,42 @@ func _on_proceed_button_pressed() -> void:
 			GameState.apply_changes([], hero2StatArray) #health attack defense hero
 		if(hero3Upgrade == true):
 			GameState.apply_changes([], hero3StatArray) #health attack defense hero
+		if(hero1Ability1 == true || hero1Ability2 == true):
+			GameState.apply_changes(hero1AbilArray, [])
+		if(hero2Ability1 == true || hero2Ability2 == true):
+			GameState.apply_changes(hero2AbilArray, [])
+		if(hero3Ability1 == true || hero3Ability2 == true):
+			GameState.apply_changes(hero3AbilArray, [])
 	else:
 		push_error("No Available Room Types")
+
+
+func _on_ability_upgrade_2_pressed() -> void:
+	if currHero == 1 && upgradeToken == 1:
+		upgradeToken = 0
+		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero1Ability2 = true
+		hero1AbilArray[0] = abilityText2
+	elif currHero == 2 && upgradeToken == 1:
+		upgradeToken = 0
+		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero2Ability2 = true
+		hero2AbilArray[0] = abilityText2
+	elif currHero == 3 && upgradeToken == 1:
+		upgradeToken = 0
+		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero3Ability2 = true
+		hero3AbilArray[0] = abilityText2
+	else:
+			var abilitySave = abilityText.text
+			abilityText.text = "No tokens left!"
+			$upgradeTokens.modulate = Color("c22200")
+			abilityText.modulate = Color("c22200")
+			await get_tree().create_timer(1.0).timeout 
+			$upgradeTokens.modulate = Color("ffff")
+			await get_tree().create_timer(1.0).timeout 
+			$upgradeTokens.modulate = Color("c22200")
+			await get_tree().create_timer(1.0).timeout 
+			$upgradeTokens.modulate = Color("ffff")
+			abilityText.modulate = Color("ffff")
+			abilityText.text =  str(abilitySave) + " "
