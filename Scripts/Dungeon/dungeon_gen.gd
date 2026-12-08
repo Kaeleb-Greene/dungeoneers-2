@@ -120,7 +120,7 @@ func get_entity_stats(_type: String) -> Array:
 		"cleric":
 			return [14, 2, 0, ["blessing", "heavenly_blow", "heavenly_blessing"]]
 		"landon":
-			return [20, 50, 1, ["study_time", "self_improvement", "student_enrollment"]]
+			return [20, 5, 0.1, ["study_time", "self_improvement", "student_enrollment"]]
 		"druid":
 			return [14, 2, 0.1, ["thorny_vines", "petals_of_vitality", "gaia_blessing"]]
 			
@@ -264,7 +264,6 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool) -> void:
 		slot = 2
 		enemy_slots["slot_2"] = id
 		id.slot = slot
-		return
 	if (id.is_in_group("Party")): 
 		if (party_slots.slot_1 == null): 
 			slot = 1
@@ -290,7 +289,7 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool) -> void:
 			push_error("Could not assign a slot to: "+str(type))
 			id.queue_free()
 		
-	elif (id.is_in_group("Enemy")):
+	elif (id.is_in_group("Enemy")) && !is_boss:
 		if (enemy_slots.slot_1 == null): 
 			slot = 1
 			enemy_slots.slot_1 = id;
