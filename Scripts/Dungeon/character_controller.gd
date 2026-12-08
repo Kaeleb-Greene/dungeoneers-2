@@ -9,9 +9,9 @@ extends CharacterBody2D
 const IDLE_POSITION_PARTY = [Vector2(-480, -96), 
 						Vector2(-352, 0), 
 						Vector2(-480, 96),
-						Vector2(-288, -96),
-						Vector2(-176, 0), 
-						Vector2(-288, 96)]
+						Vector2(-224, -96),
+						Vector2(-96, 0), 
+						Vector2(-224, 96)]
 const IDLE_POSITION_ENEMY = [Vector2(480, -96), 
 						Vector2(352, 0), 
 						Vector2(480, 96),

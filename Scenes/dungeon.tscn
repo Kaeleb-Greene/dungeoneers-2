@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bap2s1muyvax7" path="res://Scripts/Dungeon/combat_loop.gd" id="1_oavya"]
 [ext_resource type="PackedScene" uid="uid://babgk1uv7l72w" path="res://Scenes/dungeon_HUD.tscn" id="2_5v1xs"]
 [ext_resource type="Script" uid="uid://b03urwkf6y7ui" path="res://Scripts/Dungeon/camera_handling.gd" id="4_dcl0p"]
-[ext_resource type="Texture2D" uid="uid://bck5fxp0oa21w" path="res://Scenes/crypt_background_test_1.png" id="4_l3tba"]
+[ext_resource type="Texture2D" uid="uid://bck5fxp0oa21w" path="res://Assets/KeyArt/crypt_background_test_1.png" id="4_l3tba"]
 [ext_resource type="PackedScene" uid="uid://b1yf4fhtpr42o" path="res://Scenes/info_tool_tip.tscn" id="6_5v1xs"]
 [ext_resource type="AudioStream" uid="uid://cleio2im10uym" path="res://Assets/SFX/WeakStrike.mp3" id="7_4qg0q"]
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="8_203el"]

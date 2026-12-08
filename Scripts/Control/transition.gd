@@ -17,12 +17,8 @@ func go_to_character_selection(tree: SceneTree) -> void:
 	
 func start_dungeon(tree: SceneTree) -> void:
 	tree.paused = false
-	print("TRANSITION TO DUNGEON STARTED!")
 	var error = tree.change_scene_to_file(DUNGEON)
-	print("TRANSITION RESULT: ", error)
 
 func go_to_shop(tree: SceneTree) -> void:
 	tree.paused = false
-	print("TRANSITION TO SHOP STARTED!")
 	var error = tree.change_scene_to_file(SHOP)
-	print("TRANSITION RESULT: ", error)
