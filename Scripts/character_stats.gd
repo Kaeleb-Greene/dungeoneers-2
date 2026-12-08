@@ -24,10 +24,10 @@ var hero3AbilArray :Array = ["", GameState.selected_party[2]]
 var hero1Upgrade = false
 var hero2Upgrade = false
 var hero3Upgrade = false
-var hero1Stats = charStats.get_entity_stats(GameState.selected_party[0])
-var hero2Stats = charStats.get_entity_stats(GameState.selected_party[1])
-var hero3Stats = charStats.get_entity_stats(GameState.selected_party[2])
-var upgradeToken = 1
+var hero1Stats = GameState.current_character_stats[0]
+var hero2Stats = GameState.current_character_stats[1]
+var hero3Stats = GameState.current_character_stats[2]
+var upgradeToken = 2
 var currHero = 0
 var hero1Health :float = hero1Stats[0]
 var hero1Attack :float = hero1Stats[1]
@@ -44,6 +44,7 @@ var hero3StatArray :Array = [hero3Health, hero3Attack, hero3Defense, GameState.s
 var heroSelected :float = 0
 
 func _process(_delta: float) -> void:
+	$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 	if(upgradeToken == 0):
 		blur.visible = true
 		proceed.modulate = Color("00d616ff")
@@ -83,38 +84,38 @@ func _on_hero_3_pressed() -> void:
 
 func _on_upgrade_hero_pressed() -> void:
 	if heroSelected == 0:
-		if currHero == 1 && upgradeToken == 1:
-			hero1Health = hero1Health * 1.25
-			hero1Attack = hero1Attack * 1.25
-			hero1Stats[0] = hero1Stats[0] * 1.25
-			hero1Stats[1] = hero1Stats[1] * 1.25
+		if currHero == 1 && upgradeToken >= 1:
+			hero1Health = snapped(hero1Health * 1.25, 0.1)
+			hero1Attack = snapped(hero1Attack * 1.25, 0.1)
+			hero1Stats[0] = snapped(hero1Stats[0] * 1.25, 0.1)
+			hero1Stats[1] = snapped(hero1Stats[1] * 1.25, 0.1)
 			hero1StatArray = [hero1Health, hero1Attack, hero1Defense, GameState.selected_party[0]]
 			$attackStat.text = str(hero1Attack)
 			$healthStat.text = str(hero1Health)
-			upgradeToken = 0
+			upgradeToken -= 1
 			$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 			hero1Upgrade = true
-		elif currHero == 2 && upgradeToken == 1:
-			hero2Attack = hero2Attack * 1.25
-			hero2Health = hero2Health * 1.25
-			hero2Stats[0] = hero2Stats[0] * 1.25
-			hero2Stats[1] = hero2Stats[1] * 1.25
+		elif currHero == 2 && upgradeToken >= 1:
+			hero2Attack = snapped(hero2Attack * 1.25, 0.1)
+			hero2Health = snapped(hero2Health * 1.25, 0.1)
+			hero2Stats[0] = snapped(hero2Stats[0] * 1.25, 0.1)
+			hero2Stats[1] = snapped(hero2Stats[1] * 1.25, 0.1)
 			hero2StatArray = [hero2Health, hero2Attack, hero2Defense, GameState.selected_party[1]]
 			$attackStat.text = str(hero2Attack)
 			$healthStat.text = str(hero2Health)
-			upgradeToken = 0
+			upgradeToken -= 1
 			$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 			hero2Upgrade = true
-		elif currHero == 3 && upgradeToken == 1:
-			hero3Attack = hero3Attack * 1.25
-			hero3Health = hero3Health * 1.25
-			hero3Stats[0] = hero3Stats[0] * 1.25
-			hero3Stats[1] = hero3Stats[1] * 1.25
+		elif currHero == 3 && upgradeToken >= 1:
+			hero3Attack = snapped(hero3Attack * 1.25, 0.1)
+			hero3Health = snapped(hero3Health * 1.25, 0.1)
+			hero3Stats[0] = snapped(hero3Stats[0] * 1.25, 0.1)
+			hero3Stats[1] = snapped(hero3Stats[1] * 1.25, 0.1)
 			hero3StatArray = [hero3Health, hero3Attack, hero3Defense, GameState.selected_party[2]]
 			hero3Upgrade = true
 			$attackStat.text = str(hero3Attack)
 			$healthStat.text = str(hero3Health)
-			upgradeToken = 0
+			upgradeToken -= 1
 			$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 			#make the upgrade button red or maybe a breaking animation?
 		else: 
@@ -134,19 +135,19 @@ func _on_upgrade_hero_pressed() -> void:
 		$upgradeHero.text = "Select a Hero!"
 	
 func _on_upgrade_hero_mouse_entered() -> void:
-	if currHero == 1 && upgradeToken == 1:
-		$attackStat.text = str(hero1Attack * 1.25)
-		$healthStat.text = str(hero1Health * 1.25)
+	if currHero == 1 && upgradeToken >= 1:
+		$attackStat.text = str(snapped(hero1Attack * 1.25, 0.1))
+		$healthStat.text = str(snapped(hero1Health * 1.25, 0.1))
 		$attackStat.modulate = Color("00ff8c")
 		$healthStat.modulate = Color("00ff8c")
-	if currHero == 2 && upgradeToken == 1:
-		$attackStat.text = str(hero2Attack * 1.25)
-		$healthStat.text = str(hero2Health * 1.25)
+	if currHero == 2 && upgradeToken >= 1:
+		$attackStat.text = str(snapped(hero2Attack * 1.25, 0.1))
+		$healthStat.text = str(snapped(hero2Health * 1.25, 0.1))
 		$attackStat.modulate = Color("00ff8c")
 		$healthStat.modulate = Color("00ff8c")
-	if currHero == 3 && upgradeToken == 1:
-		$attackStat.text = str(hero3Attack * 1.25)
-		$healthStat.text = str(hero3Health * 1.25)
+	if currHero == 3 && upgradeToken >= 1:
+		$attackStat.text = str(snapped(hero3Attack * 1.25, 0.1))
+		$healthStat.text = str(snapped(hero3Health * 1.25, 0.1))
 		$attackStat.modulate = Color("00ff8c")
 		$healthStat.modulate = Color("00ff8c")
 		
@@ -171,18 +172,18 @@ func _on_upgrade_hero_mouse_exited() -> void:
 
 
 func _on_ability_upgrade_1_pressed() -> void:
-	if currHero == 1 && upgradeToken == 1:
-		upgradeToken = 0
+	if currHero == 1 && upgradeToken >= 1:
+		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero1Ability1 = true
 		hero1AbilArray[0] = abilityText.text
-	elif currHero == 2 && upgradeToken == 1:
-		upgradeToken = 0
+	elif currHero == 2 && upgradeToken >= 1:
+		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero2Ability1 = true
 		hero2AbilArray[0] = abilityText.text
-	elif currHero == 3 && upgradeToken == 1:
-		upgradeToken = 0
+	elif currHero == 3 && upgradeToken >= 1:
+		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero3Ability1 = true
 		hero3AbilArray[0] = abilityText.text
@@ -231,18 +232,18 @@ func _on_proceed_button_pressed() -> void:
 
 
 func _on_ability_upgrade_2_pressed() -> void:
-	if currHero == 1 && upgradeToken == 1:
-		upgradeToken = 0
+	if currHero == 1 && upgradeToken >= 1:
+		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero1Ability2 = true
 		hero1AbilArray[0] = abilityText2.text
-	elif currHero == 2 && upgradeToken == 1:
-		upgradeToken = 0
+	elif currHero == 2 && upgradeToken >= 1:
+		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero2Ability2 = true
 		hero2AbilArray[0] = abilityText2.text
-	elif currHero == 3 && upgradeToken == 1:
-		upgradeToken = 0
+	elif currHero == 3 && upgradeToken >= 1:
+		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero3Ability2 = true
 		hero3AbilArray[0] = abilityText2.text

@@ -34,8 +34,8 @@ var card_def: Dictionary = {
 	
 	### DWARF ###
 		"explosive": ["curse", 2.0, "Build a bomb that does 2x dmg to the enemy on its next turn", "enemy", "dwarf", true],
-		"dwarven_weaponry": ["buff", 1.5, "Increase a party members attack by 1.5x for 1 turn.", "ally", "dwarf", false],
-		"dwarven_plating": ["buff", .75, "Increase a party members defense by .75x for 1 turn", "ally", "dwarf", false],
+		"dwarven_weaponry": ["buff", 1.3, "Increase a party members attack by 1.3x for 1 turn.", "ally", "dwarf", false],
+		"dwarven_plating": ["buff", .5, "Increase a party members defense by 50% for 1 turn", "ally", "dwarf", false],
 		
 	### BARBARIAN ###
 		"taunt": ["curse", .75, "Gain the attention of the enemies giving them a 75% chance to target you.", "all_enemies", "barbarian", true],
@@ -118,7 +118,7 @@ var card_def: Dictionary = {
 	### RAIDER ###
 	"shoot_bolt": ["attack", 1.25, "Shoot a bolt at a party member inflicting 1.25x damage.", "enemy", "none", true],
 	"raider_axe_throw": ["attack", 1.25, "Throw an axe at a party member inflicting 1.75x damage.", "enemy", "none", true],
-	"rally": ["buff", 1.5, "Organizes other monsters raising their attack by 1.5x.", "all_allies", "none", true],
+	"rally": ["buff", 1.25, "Organizes other monsters raising their attack by 1.25x.", "all_allies", "none", true],
 	
 	### MEGA KNIGHT ###
 	"maga_strike": ["attack", 2.0, "Attack all party members for 2x damage.", "all_party", "none", true],
@@ -135,7 +135,7 @@ var card_def: Dictionary = {
 	
 	### ORC ###
 	"hes_got_a_club": ["attack", 2.0, "Attack a party member for 2x damage.", "enemy", "none", true],
-	"thick_hide": ["buff", 0.4, "Raise defense by 40% for the next 2 turns.", "self", "none", true],
+	"thick_hide": ["buff", 0.25, "Raise defense by 25% for the next 2 turns.", "self", "none", true],
 	
 	### TROLL ###
 	"carnage": ["buff", 2.0, "Increase attack by 2x for 2 turns.", "self", "none", true],
@@ -143,7 +143,7 @@ var card_def: Dictionary = {
 	
 	### BOG BEAST ###
 	"entangle": ["attack", 1.0, "Wrap vines around a player attacking for 1x damage and stopping their next turn.", "enemy", "none", true],
-	"blunt_rage": ["buff", 2.0, "Increases attack by 2x for 1 turn.", "self", "none", true],
+	"blunt_rage": ["buff", 1.5, "Increases attack by 1.5x for 1 turn.", "self", "none", true],
 	
 	#endregion
 	
@@ -154,7 +154,7 @@ var card_def: Dictionary = {
 	"sacrificial_tomb": ["attack", 1.0, "Kill all minions apply damage to all enemies (.5x damage per minion) and wither for 1 turn.", "all_enemies", "none", true],
 	
 	### SCARAB BEETLE ###
-	"burrow": ["buff", 0.8, "Raise defense by 80% for 2 turns.", "self", "none", true],
+	"burrow": ["buff", 0.4, "Raise defense by 40% for 2 turns.", "self", "none", true],
 	"rough_and_tumble": ["attack", 1.75, "Attack for 1.75x damage and apply confusion for 1 turn.", "enemy", "none", true],
 	
 	### COBRA ###
@@ -171,8 +171,8 @@ var card_def: Dictionary = {
 	#region ENCHANTED_LIBRARY
 		
 	### GOLEM ### 
-	"rock_shield": ["buff", .7, "Raise defense by 70% for 1 turn.", "self", "none", true],
-	"diamond_crust": ["buff", .5, "Raise an allies defense by 50% for 1 turn.", "ally", "none", true],
+	"rock_shield": ["buff", .4, "Raise defense by 40% for 1 turn.", "self", "none", true],
+	"diamond_crust": ["buff", .3, "Raise an allies defense by 30% for 1 turn.", "ally", "none", true],
 	"blood_stone": ["attack", 1.0, "Attack for 1x damage, heal for .5x of damage.", "enemy", "none", true],
 	
 	### EVIL LIBRARIAN ###

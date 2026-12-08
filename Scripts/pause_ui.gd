@@ -8,7 +8,7 @@ extends CanvasLayer
 var background_Day: bool = false
 var backgroundDay: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground-Day.png")
 var backgroundNight: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground.png")
-@onready var SFX = get_node("../../../../ButtonClick")
+@onready var SFX = get_node("ButtonClick")
 @onready var SFXHonk: AudioStreamPlayer2D = %HonkButton
 
 func _process(_delta: float) -> void:
@@ -51,3 +51,11 @@ func _on_resume_button_2_pressed() -> void:
 func _on_options_menu_pressed() -> void:
 	SFX.play()
 	options_menu.visible = true
+
+
+func _on_music_slider_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(value))
+
+
+func _on_sfx_slider_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(value))
