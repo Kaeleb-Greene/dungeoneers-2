@@ -232,7 +232,7 @@ var card_def: Dictionary = {
 	
 	### YETI ###
 	"blizzard": ["attack", 1.75, "Attack all party members for 1.75x damage and apply frozen.", "all_enemies", "none", true],
-	"mountain_guardian": ["buff", 1, "Raise defense by .5 for 1 turn, apply weakness to all party members.", "self", "none", true],
+	"mountain_guardian": ["buff", .5, "Raise defense by .5 for 1 turn, apply weakness to all party members.", "self", "none", true],
 	
 	#endregion
 	
@@ -924,9 +924,9 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value*snapped(last_enemy_mult/3, 0.1), 2, 2, owner)
 					
 					"mountain_guardian":
-						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 2, 2, owner)
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 1, 1, owner)
 						for character in all_party:
-							character.add_modifier(&"weakness", &"outgoing_damage", effect_value, 2, 2, owner)
+							character.add_modifier(&"weakness", &"outgoing_damage", effect_value + .25, 1, 1, owner)
 					
 					#endregion
 	################################### CURSE ######################################

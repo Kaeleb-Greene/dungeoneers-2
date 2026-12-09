@@ -276,7 +276,7 @@ stream = ExtResource("9_eoyr6")
 [node name="Healing" type="AudioStreamPlayer2D" parent="." unique_id=311082557]
 process_mode = 3
 stream = ExtResource("10_x01mf")
-volume_db = 2.0
+volume_db = 12.0
 
 [node name="Parry" type="AudioStreamPlayer2D" parent="." unique_id=1555942061]
 process_mode = 3
