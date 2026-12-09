@@ -148,6 +148,24 @@ libraries/ = SubResource("AnimationLibrary_aqmfk")
 [node name="Overlay" parent="InfoToolTip" index="0" unique_id=1219075286]
 mouse_filter = 2
 
+[node name="Stats" parent="InfoToolTip/Overlay" index="0" unique_id=1430672695]
+mouse_filter = 2
+
+[node name="StatVisuals" parent="InfoToolTip/Overlay/Stats" index="0" unique_id=1056689933]
+mouse_filter = 2
+
+[node name="StatusEffects" parent="InfoToolTip/Overlay" index="2" unique_id=779296081]
+mouse_filter = 2
+
+[node name="StatusEffectVisuals" parent="InfoToolTip/Overlay/StatusEffects" index="0" unique_id=1942426042]
+mouse_filter = 2
+
+[node name="Description" parent="InfoToolTip/Overlay" index="3" unique_id=690200990]
+mouse_filter = 2
+
+[node name="DescriptionVisual" parent="InfoToolTip/Overlay/Description" index="0" unique_id=861533955]
+mouse_filter = 2
+
 [node name="HUD" parent="." unique_id=1534200678 instance=ExtResource("2_5v1xs")]
 
 [node name="Hand" parent="HUD" index="0" unique_id=154763]

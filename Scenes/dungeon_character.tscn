@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://mn7xr4fygdlv" path="res://Scripts/Dungeon/character_controller.gd" id="1_d86u4"]
 [ext_resource type="Shader" uid="uid://cnf45ndekc14c" path="res://Assets/Shaders/hit_flash.gdshader" id="2_5wdr1"]
 [ext_resource type="PackedScene" uid="uid://dpwe75oo0aklk" path="res://Scenes/healthbar.tscn" id="3_4frha"]
-[ext_resource type="Texture2D" uid="uid://n4847v2lp1jd" path="res://Assets/Sprites/Characters/archer_Character_Sheet.png" id="3_5wdr1"]
+[ext_resource type="Texture2D" uid="uid://n4847v2lp1jd" path="res://Assets/Sprites/Characters/Archer_Character_Sheet.png" id="3_5wdr1"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="3_6x04s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jgrui"]
@@ -92,6 +92,7 @@ y_sort_enabled = true
 script = ExtResource("1_d86u4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600599721]
+z_index = 10
 material = SubResource("ShaderMaterial_jgrui")
 position = Vector2(1, -1.0000038)
 scale = Vector2(4, 4)
