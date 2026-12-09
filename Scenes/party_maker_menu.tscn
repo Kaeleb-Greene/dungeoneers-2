@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://csufvre0pmp1g" path="res://Assets/KeyArt/PartyMakerMenu.png" id="1_13gvv"]
 [ext_resource type="Script" uid="uid://dscawx7jku5e8" path="res://Scripts/character_selection.gd" id="1_wyj0u"]
 [ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="2_li5hr"]
+[ext_resource type="AudioStream" uid="uid://dykdu8q03s34k" path="res://Assets/SFX/dragon-studio-armor-impact-from-sword-393843.mp3" id="2_shds7"]
 [ext_resource type="Script" uid="uid://muel0lkcyqn5" path="res://Scripts/characterSelector.gd" id="3_1filq"]
 [ext_resource type="Texture2D" uid="uid://n4847v2lp1jd" path="res://Assets/Sprites/Characters/archer_Character_Sheet.png" id="4_1filq"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="4_4l62t"]
@@ -18,6 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://c7bsw7ru3y5c8" path="res://Assets/Sprites/Characters/knight_Character_Sheet.png" id="12_li5hr"]
 [ext_resource type="Texture2D" uid="uid://diwm5bm7nkdxm" path="res://Assets/Sprites/Characters/huntsman_Character_Sheet.png" id="13_hp2vl"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4l62t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_shds7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ykx2r"]
+
 [sub_resource type="Theme" id="Theme_sv1hd"]
 
 [node name="Party_Maker_Menu" type="Control" unique_id=881602368]
@@ -28,6 +35,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wyj0u")
+
+[node name="EnterDungeon" type="AudioStreamPlayer2D" parent="." unique_id=1029230167]
+stream = ExtResource("2_shds7")
 
 [node name="ClickCard" type="AudioStreamPlayer2D" parent="." unique_id=1624124784]
 stream = ExtResource("2_li5hr")
@@ -63,9 +73,9 @@ modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0.25565878, 0.25565878, 0.25565878, 1)
 top_level = true
 layout_mode = 0
-offset_left = -42.0
-offset_top = -64.0
-offset_right = 90.0
+offset_left = -40.0
+offset_top = -61.0
+offset_right = 88.0
 offset_bottom = -45.0
 theme_override_font_sizes/font_size = 7
 
@@ -80,26 +90,29 @@ script = ExtResource("3_1filq")
 
 [node name="character1Button" type="Button" parent="charSelectPanel" unique_id=1090834169]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 50.0
-offset_bottom = 54.0
+offset_left = 21.0
+offset_top = 21.0
+offset_right = 49.0
+offset_bottom = 53.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4l62t")
 expand_icon = true
 
 [node name="character2Button" type="Button" parent="charSelectPanel" unique_id=1386341482]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 59.0
-offset_right = 50.0
-offset_bottom = 93.0
+offset_left = 21.0
+offset_top = 60.0
+offset_right = 49.0
+offset_bottom = 92.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_shds7")
 expand_icon = true
 
 [node name="character3Button" type="Button" parent="charSelectPanel" unique_id=812891642]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 100.0
-offset_right = 50.0
-offset_bottom = 134.0
+offset_left = 21.0
+offset_top = 101.0
+offset_right = 49.0
+offset_bottom = 133.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ykx2r")
 expand_icon = true
 
 [node name="ScrollContainer" type="ScrollContainer" parent="charSelectPanel" unique_id=1842514696]
