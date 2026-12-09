@@ -1,10 +1,11 @@
 extends Node
 
-var current_level: int = 1
+var current_level: int = 5
 var current_room_type: String = "crypt"
 var available_room_types: Array[String] = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern"]
 var selected_party: Array[String] = ["", "", ""]
 var current_character_stats: Array = []
+var current_character_levels: Array[int] = [1, 1, 1]
 var unlocked_cards: Array = [[], [], []]	#Character 1, 2, 3
 
 
@@ -17,7 +18,7 @@ func apply_new_cards(character: Node, party_index: int) -> void:
 	if (!is_instance_valid(character)):
 		return
 	
-	if party_index < 0 || party_index > unlocked_cards.size():
+	if party_index < 0 || party_index >= unlocked_cards.size():
 		push_error("Invalid Party Index: ", str(party_index))
 		return
 		
@@ -31,13 +32,3 @@ func apply_new_cards(character: Node, party_index: int) -> void:
 			
 			character.add_card_to_character(card_key)
 			new_unlock_cards.remove_at(i)
-
-func apply_new_stats(character: Node, party_index: int) -> void:
-	for i in range(new_stats.size() -1, -1, -1):
-		if new_stats[i][3] == party_index:
-			character.stats[0] = new_stats[i][0]
-			character.stats[1] = new_stats[i][1]
-			character.stats[2] = new_stats[i][2]
-			character.max_health = character.stats[0]
-			
-			new_stats.remove_at(i)

@@ -27,7 +27,11 @@ var hero3Upgrade = false
 var hero1Stats = GameState.current_character_stats[0]
 var hero2Stats = GameState.current_character_stats[1]
 var hero3Stats = GameState.current_character_stats[2]
-var upgradeToken = 3
+var hero1Level = GameState.current_character_levels[0]
+var hero2Level = GameState.current_character_levels[1]
+var hero3Level = GameState.current_character_levels[2]
+var levelLimit = 6
+var upgradeToken = 10
 var currHero = 0
 var hero1Health :float = hero1Stats[0]
 var hero1Attack :float = hero1Stats[1]
@@ -56,7 +60,10 @@ func _process(_delta: float) -> void:
 func _on_hero_1_pressed() -> void:
 	$healthStat.text = str(hero1Health)
 	$attackStat.text = str(hero1Attack)
-	$upgradeHero.text = "Upgrade hero"
+	if (hero1Level == levelLimit):
+		$upgradeHero.text = "Max Upgrade Reached"
+	else:
+		$upgradeHero.text = "Upgrade hero"
 	currHero = 1
 	health_stat.show()
 	attackStat.show()
@@ -68,7 +75,10 @@ func _on_hero_2_pressed() -> void:
 	$healthStat.text = str(hero2Health)
 	$attackStat.text = str(hero2Attack)
 	currHero = 2
-	$upgradeHero.text = "Upgrade hero"
+	if (hero2Level == levelLimit):
+		$upgradeHero.text = "Max Upgrade Reached"
+	else:
+		$upgradeHero.text = "Upgrade hero"
 	health_stat.show()
 	attackStat.show()
 
@@ -76,7 +86,10 @@ func _on_hero_3_pressed() -> void:
 	$healthStat.text = str(hero3Health)
 	$attackStat.text = str(hero3Attack)
 	currHero = 3
-	$upgradeHero.text = "Upgrade hero"
+	if (hero3Level == levelLimit):
+		$upgradeHero.text = "Max Level Reached"
+	else:
+		$upgradeHero.text = "Upgrade hero"
 	health_stat.show()
 	attackStat.show()
 
@@ -84,33 +97,36 @@ func _on_hero_3_pressed() -> void:
 
 func _on_upgrade_hero_pressed() -> void:
 	if heroSelected == 0:
-		if currHero == 1 && upgradeToken >= 1:
+		if currHero == 1 && upgradeToken >= 1 && hero1Level != levelLimit:
 			hero1Health = snapped(hero1Health * 1.25, 0.1)
 			hero1Attack = snapped(hero1Attack * 1.25, 0.1)
 			hero1Stats[0] = snapped(hero1Stats[0] * 1.25, 0.1)
 			hero1Stats[1] = snapped(hero1Stats[1] * 1.25, 0.1)
+			hero1Level += 1
 			hero1StatArray = [hero1Health, hero1Attack, hero1Defense, 0]
 			$attackStat.text = str(hero1Attack)
 			$healthStat.text = str(hero1Health)
 			upgradeToken -= 1
 			$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 			hero1Upgrade = true
-		elif currHero == 2 && upgradeToken >= 1:
+		elif currHero == 2 && upgradeToken >= 1 && hero2Level != levelLimit:
 			hero2Attack = snapped(hero2Attack * 1.25, 0.1)
 			hero2Health = snapped(hero2Health * 1.25, 0.1)
 			hero2Stats[0] = snapped(hero2Stats[0] * 1.25, 0.1)
 			hero2Stats[1] = snapped(hero2Stats[1] * 1.25, 0.1)
+			hero2Level += 1
 			hero2StatArray = [hero2Health, hero2Attack, hero2Defense, 1]
 			$attackStat.text = str(hero2Attack)
 			$healthStat.text = str(hero2Health)
 			upgradeToken -= 1
 			$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 			hero2Upgrade = true
-		elif currHero == 3 && upgradeToken >= 1:
+		elif currHero == 3 && upgradeToken >= 1 && hero3Level != levelLimit:
 			hero3Attack = snapped(hero3Attack * 1.25, 0.1)
 			hero3Health = snapped(hero3Health * 1.25, 0.1)
 			hero3Stats[0] = snapped(hero3Stats[0] * 1.25, 0.1)
 			hero3Stats[1] = snapped(hero3Stats[1] * 1.25, 0.1)
+			hero3Level += 1
 			hero3StatArray = [hero3Health, hero3Attack, hero3Defense, 2]
 			hero3Upgrade = true
 			$attackStat.text = str(hero3Attack)
@@ -135,17 +151,17 @@ func _on_upgrade_hero_pressed() -> void:
 		$upgradeHero.text = "Select a Hero!"
 	
 func _on_upgrade_hero_mouse_entered() -> void:
-	if currHero == 1 && upgradeToken >= 1:
+	if currHero == 1 && upgradeToken >= 1 && hero1Level != levelLimit:
 		$attackStat.text = str(snapped(hero1Attack * 1.25, 0.1))
 		$healthStat.text = str(snapped(hero1Health * 1.25, 0.1))
 		$attackStat.modulate = Color("00ff8c")
 		$healthStat.modulate = Color("00ff8c")
-	if currHero == 2 && upgradeToken >= 1:
+	if currHero == 2 && upgradeToken >= 1 && hero2Level != levelLimit:
 		$attackStat.text = str(snapped(hero2Attack * 1.25, 0.1))
 		$healthStat.text = str(snapped(hero2Health * 1.25, 0.1))
 		$attackStat.modulate = Color("00ff8c")
 		$healthStat.modulate = Color("00ff8c")
-	if currHero == 3 && upgradeToken >= 1:
+	if currHero == 3 && upgradeToken >= 1 && hero3Level != levelLimit:
 		$attackStat.text = str(snapped(hero3Attack * 1.25, 0.1))
 		$healthStat.text = str(snapped(hero3Health * 1.25, 0.1))
 		$attackStat.modulate = Color("00ff8c")
@@ -205,28 +221,25 @@ func _on_proceed_button_pressed() -> void:
 	GameState.available_room_types.erase(GameState.current_room_type)
 	var rooms: Array[String] = GameState.available_room_types
 	
-	
-
-	
 	if rooms.size() > 0:
 		if GameState.current_level < 25:
 			GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
 		else:
 			GameState.current_room_type = "dragons_den"
 		
-		transitions.start_dungeon(get_tree())
-		if(hero1Upgrade == true):
-			GameState.new_stats.append(hero1StatArray)
-		if(hero2Upgrade == true):
-			GameState.new_stats.append(hero2StatArray)
-		if(hero3Upgrade == true):
-			GameState.new_stats.append(hero3StatArray)
+		GameState.current_character_levels = [hero1Level, hero2Level, hero3Level]
+		GameState.current_character_stats[0] = [hero1Health, hero1Attack, hero1Defense]
+		GameState.current_character_stats[1] = [hero2Health, hero2Attack, hero2Defense]
+		GameState.current_character_stats[2] = [hero3Health, hero3Attack, hero3Defense]
+		
 		if(hero1Ability1 == true || hero1Ability2 == true):
 			GameState.new_unlock_cards.append(hero1AbilArray)
 		if(hero2Ability1 == true || hero2Ability2 == true):
 			GameState.new_unlock_cards.append(hero2AbilArray)
 		if(hero3Ability1 == true || hero3Ability2 == true):
 			GameState.new_unlock_cards.append(hero3AbilArray)
+		
+		transitions.start_dungeon(get_tree())
 	else:
 		push_error("No Available Room Types")
 

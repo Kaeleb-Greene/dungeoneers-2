@@ -88,6 +88,7 @@ func init_new_room():
 		floorCount.text = "0%s" % str(GameState.current_level) 
 	else:
 		floorCount.text = str(GameState.current_level)
+	
 	#get the level index
 	current_level_index = GameState.current_level % 5
 	current_level_data = get_node("Level"+str(current_level_index))
@@ -102,7 +103,6 @@ func init_new_room():
 
 func spawn_party() -> void:
 	GameState.current_party.clear()
-	GameState.current_character_stats.clear()
 	
 	#party spawning
 	for i in selected_party.size():
@@ -110,7 +110,23 @@ func spawn_party() -> void:
 		var character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), true, selected_party[i], false, "")
 		
 		#Handle New Cards and Stats
-		GameState.apply_new_stats(character, i)
+		character.level = GameState.current_character_levels[i]
+		
+		if GameState.current_character_stats.size() > i:
+			var saved_stats = GameState.current_character_stats[i]
+			character.stats[0] = saved_stats[0]
+			character.stats[1] = saved_stats[1]
+			character.stats[2] = saved_stats[2]
+			
+			character.max_health = saved_stats[0]
+		else:
+			#First time spawning characters
+			GameState.current_character_stats.append([
+				character.max_health,
+				character.stats[1],
+				character.stats[2]
+			])
+			
 		GameState.current_character_stats.append([character.max_health, character.stats[1], character.stats[2]])
 		
 		#connect clicked signal from character_controller

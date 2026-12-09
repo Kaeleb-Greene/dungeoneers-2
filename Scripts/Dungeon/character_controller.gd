@@ -24,6 +24,7 @@ const DEFAULT_SPRITE = "skeleton_Larger.png"
 # basic Stats [health, attack, defense]
 var stats: Array[float] = [0.0, 0.0, 0.0]
 var max_health: float = 0.0
+var level: int = 1
 
 var modifiers: Array[Dictionary] = []
 var skip_turn = false #for freeze and petrified modifiers

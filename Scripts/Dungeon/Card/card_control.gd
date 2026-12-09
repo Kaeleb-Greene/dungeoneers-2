@@ -912,7 +912,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = true
 					
 					"hells_guardian":
-						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, -1, 2, owner)
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 2, 2, owner)
 					
 					"even_temper":
 						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 2, 2, owner)
