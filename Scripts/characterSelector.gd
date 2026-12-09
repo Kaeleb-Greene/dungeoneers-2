@@ -17,10 +17,7 @@ func _process(_delta: float) -> void:
 func _on_archer_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
-	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
-		print("1st if statement")
-		print("archer in 1st slot work")
 		GameState.selected_party[0] = "archer"
 		charFilled = true
 		char1.icon = load("res://Assets/Sprites/Characters/archer_Character_Sheet.png")
@@ -28,24 +25,17 @@ func _on_archer_button_pressed() -> void:
 	if(GameState.selected_party[1] == "" && charFilled == false):
 		GameState.selected_party[1] = "archer"
 		charFilled = true
-		print("archer in 2nd slot work")
 		char2.icon = load("res://Assets/Sprites/Characters/archer_Character_Sheet.png")
 		print(GameState.selected_party[1])
 	if(GameState.selected_party[2] == "" && charFilled == false):
 		GameState.selected_party[2] = "archer"
 		charFilled = true
-		print("archer in 3rd slot work")
 		char3.icon = load("res://Assets/Sprites/Characters/archer_Character_Sheet.png")
-		print("3rd if statement")
 		print(GameState.selected_party[2])
-
 func _on_barbarian_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
-	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
-		print("1st if statement")
-		print("archer in 1st slot work")
 		GameState.selected_party[0] = "barbarian"
 		charFilled = true
 		char1.icon = load("res://Assets/Sprites/Characters/barbarian_Character_Sheet.png")
@@ -53,24 +43,18 @@ func _on_barbarian_button_pressed() -> void:
 	if(GameState.selected_party[1] == "" && charFilled == false):
 		GameState.selected_party[1] = "barbarian"
 		charFilled = true
-		print("archer in 2nd slot work")
 		char2.icon = load("res://Assets/Sprites/Characters/barbarian_Character_Sheet.png")
 		print(GameState.selected_party[1])
 	if(GameState.selected_party[2] == "" && charFilled == false):
 		GameState.selected_party[2] = "barbarian"
 		charFilled = true
-		print("archer in 3rd slot work")
 		char3.icon = load("res://Assets/Sprites/Characters/barbarian_Character_Sheet.png")
-		print("3rd if statement")
 		print(GameState.selected_party[2])
 
 func _on_druid_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
-	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
-		print("1st if statement")
-		print("archer in 1st slot work")
 		GameState.selected_party[0] = "druid"
 		charFilled = true
 		char1.icon = load("res://Assets/Sprites/Characters/druid_Character_Sheet.png")
@@ -78,24 +62,18 @@ func _on_druid_button_pressed() -> void:
 	if(GameState.selected_party[1] == "" && charFilled == false):
 		GameState.selected_party[1] = "druid"
 		charFilled = true
-		print("archer in 2nd slot work")
 		char2.icon = load("res://Assets/Sprites/Characters/druid_Character_Sheet.png")
 		print(GameState.selected_party[1])
 	if(GameState.selected_party[2] == "" && charFilled == false):
 		GameState.selected_party[2] = "druid"
 		charFilled = true
-		print("archer in 3rd slot work")
 		char3.icon = load("res://Assets/Sprites/Characters/druid_Character_Sheet.png")
-		print("3rd if statement")
 		print(GameState.selected_party[2])
 
 func _on_dwarf_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
-	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
-		print("1st if statement")
-		print("archer in 1st slot work")
 		GameState.selected_party[0] = "dwarf"
 		charFilled = true
 		char1.icon = load("res://Assets/Sprites/Characters/dwarf_Character_Sheet.png")
@@ -103,24 +81,18 @@ func _on_dwarf_button_pressed() -> void:
 	if(GameState.selected_party[1] == "" && charFilled == false):
 		GameState.selected_party[1] = "dwarf"
 		charFilled = true
-		print("archer in 2nd slot work")
 		char2.icon = load("res://Assets/Sprites/Characters/dwarf_Character_Sheet.png")
 		print(GameState.selected_party[1])
 	if(GameState.selected_party[2] == "" && charFilled == false):
 		GameState.selected_party[2] = "dwarf"
 		charFilled = true
-		print("archer in 3rd slot work")
 		char3.icon = load("res://Assets/Sprites/Characters/dwarf_Character_Sheet.png")
-		print("3rd if statement")
 		print(GameState.selected_party[2])
 
 func _on_necromancer_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
-	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
-		print("1st if statement")
-		print("archer in 1st slot work")
 		GameState.selected_party[0] = "necromancer"
 		charFilled = true
 		char1.icon = load("res://Assets/Sprites/Characters/necromancer_Character_Sheet.png")
@@ -128,24 +100,18 @@ func _on_necromancer_button_pressed() -> void:
 	if(GameState.selected_party[1] == "" && charFilled == false):
 		GameState.selected_party[1] = "necromancer"
 		charFilled = true
-		print("archer in 2nd slot work")
 		char2.icon = load("res://Assets/Sprites/Characters/necromancer_Character_Sheet.png")
 		print(GameState.selected_party[1])
 	if(GameState.selected_party[2] == "" && charFilled == false):
 		GameState.selected_party[2] = "necromancer"
 		charFilled = true
-		print("archer in 3rd slot work")
 		char3.icon = load("res://Assets/Sprites/Characters/necromancer_Character_Sheet.png")
-		print("3rd if statement")
 		print(GameState.selected_party[2])
 
 func _on_rogue_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
-	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
-		print("1st if statement")
-		print("archer in 1st slot work")
 		GameState.selected_party[0] = "rogue"
 		charFilled = true
 		char1.icon = load("res://Assets/Sprites/Characters/rogue_Character_Sheet.png")
@@ -153,24 +119,18 @@ func _on_rogue_button_pressed() -> void:
 	if(GameState.selected_party[1] == "" && charFilled == false):
 		GameState.selected_party[1] = "rogue"
 		charFilled = true
-		print("archer in 2nd slot work")
 		char2.icon = load("res://Assets/Sprites/Characters/rogue_Character_Sheet.png")
 		print(GameState.selected_party[1])
 	if(GameState.selected_party[2] == "" && charFilled == false):
 		GameState.selected_party[2] = "rogue"
 		charFilled = true
-		print("archer in 3rd slot work")
 		char3.icon = load("res://Assets/Sprites/Characters/rogue_Character_Sheet.png")
-		print("3rd if statement")
 		print(GameState.selected_party[2])
 
 func _on_wizard_button_pressed() -> void:
 	SFX.play()
 	charFilled = false
-	print("test")
 	if(GameState.selected_party[0] == "" && charFilled == false):
-		print("1st if statement")
-		print("archer in 1st slot work")
 		GameState.selected_party[0] = "wizard"
 		charFilled = true
 		char1.icon = load("res://Assets/Sprites/Characters/wizard_Character_Sheet.png")
@@ -178,15 +138,12 @@ func _on_wizard_button_pressed() -> void:
 	if(GameState.selected_party[1] == "" && charFilled == false):
 		GameState.selected_party[1] = "wizard"
 		charFilled = true
-		print("archer in 2nd slot work")
 		char2.icon = load("res://Assets/Sprites/Characters/wizard_Character_Sheet.png")
 		print(GameState.selected_party[1])
 	if(GameState.selected_party[2] == "" && charFilled == false):
 		GameState.selected_party[2] = "wizard"
 		charFilled = true
-		print("archer in 3rd slot work")
 		char3.icon = load("res://Assets/Sprites/Characters/wizard_Character_Sheet.png")
-		print("3rd if statement")
 		print(GameState.selected_party[2])
 
 func _on_character_1_button_pressed() -> void:
