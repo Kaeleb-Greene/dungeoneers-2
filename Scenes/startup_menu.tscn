@@ -11,7 +11,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mrfl2"]
 shader = ExtResource("2_767sg")
 
-[node name="StartupMenu" type="Control" unique_id=453158421]
+[node name="StartupMenu" type="Control" unique_id=453158421 node_paths=PackedStringArray("target_texture_rect")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,6 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hcp74")
+target_texture_rect = NodePath("MenuBackground")
 
 [node name="MenuBackground" type="TextureRect" parent="." unique_id=1019345415]
 z_index = -1
@@ -75,7 +76,6 @@ process_mode = 3
 unique_name_in_owner = true
 stream = ExtResource("6_mrfl2")
 volume_db = -8.125
-bus = &"SFX"
 
 [node name="optionsMenu" type="Panel" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" unique_id=2013997196]
 visible = false
@@ -188,7 +188,6 @@ unique_name_in_owner = true
 position = Vector2(-1071, -101)
 stream = ExtResource("7_dj0l8")
 max_polyphony = 5
-bus = &"SFX"
 
 [connection signal="pressed" from="MenuUI/MenuButtonUI/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="." method="_on_options_menu_pressed"]
