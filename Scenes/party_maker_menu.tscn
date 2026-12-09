@@ -25,7 +25,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ykx2r"]
 
-[sub_resource type="Theme" id="Theme_sv1hd"]
+[sub_resource type="Theme" id="Theme_shds7"]
 
 [node name="Party_Maker_Menu" type="Control" unique_id=881602368]
 layout_mode = 3
@@ -58,9 +58,9 @@ zoom = Vector2(5.6, 5.6)
 
 [node name="readyButtonLabel" type="Label" parent="." unique_id=493599771]
 layout_mode = 0
-offset_left = -40.0
-offset_top = -61.0
-offset_right = 88.0
+offset_left = -34.0
+offset_top = -59.0
+offset_right = 90.0
 offset_bottom = -45.0
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 9
@@ -73,45 +73,45 @@ modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0.25565878, 0.25565878, 0.25565878, 1)
 top_level = true
 layout_mode = 0
-offset_left = -40.0
-offset_top = -61.0
-offset_right = 88.0
+offset_left = -34.0
+offset_top = -59.0
+offset_right = 90.0
 offset_bottom = -45.0
 theme_override_font_sizes/font_size = 7
 
 [node name="charSelectPanel" type="Panel" parent="." unique_id=1543271516]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = -123.0
-offset_top = -77.0
-offset_right = 127.0
-offset_bottom = 73.0
+offset_left = -125.0
+offset_top = -76.0
+offset_right = 106.0
+offset_bottom = 62.0
 script = ExtResource("3_1filq")
 
 [node name="character1Button" type="Button" parent="charSelectPanel" unique_id=1090834169]
 layout_mode = 0
-offset_left = 21.0
+offset_left = 22.0
 offset_top = 21.0
-offset_right = 49.0
-offset_bottom = 53.0
+offset_right = 48.0
+offset_bottom = 51.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_4l62t")
 expand_icon = true
 
 [node name="character2Button" type="Button" parent="charSelectPanel" unique_id=1386341482]
 layout_mode = 0
-offset_left = 21.0
+offset_left = 22.0
 offset_top = 60.0
-offset_right = 49.0
-offset_bottom = 92.0
+offset_right = 48.0
+offset_bottom = 90.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_shds7")
 expand_icon = true
 
 [node name="character3Button" type="Button" parent="charSelectPanel" unique_id=812891642]
 layout_mode = 0
-offset_left = 21.0
+offset_left = 22.0
 offset_top = 101.0
-offset_right = 49.0
-offset_bottom = 133.0
+offset_right = 48.0
+offset_bottom = 131.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ykx2r")
 expand_icon = true
 
@@ -120,11 +120,9 @@ custom_minimum_size = Vector2(162, 100)
 layout_mode = 0
 offset_left = 66.0
 offset_top = 33.0
-offset_right = 228.0
+offset_right = 232.0
 offset_bottom = 139.0
-theme = SubResource("Theme_sv1hd")
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 2
+theme = SubResource("Theme_shds7")
 
 [node name="GridContainer" type="GridContainer" parent="charSelectPanel/ScrollContainer" unique_id=2041083788]
 layout_mode = 2
@@ -138,10 +136,10 @@ layout_mode = 2
 
 [node name="knightButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/knight" unique_id=186055737]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 11.0
+offset_top = 5.0
+offset_right = 51.0
+offset_bottom = 45.0
 icon = ExtResource("12_li5hr")
 expand_icon = true
 
@@ -150,10 +148,10 @@ layout_mode = 2
 
 [node name="wizardButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/wizard" unique_id=1437544656]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 11.0
+offset_top = 5.0
+offset_right = 51.0
+offset_bottom = 45.0
 icon = ExtResource("10_6qfc2")
 expand_icon = true
 
@@ -162,10 +160,10 @@ layout_mode = 2
 
 [node name="clericButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/cleric" unique_id=1214267214]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 11.0
+offset_top = 5.0
+offset_right = 51.0
+offset_bottom = 45.0
 icon = ExtResource("7_6qfc2")
 expand_icon = true
 
@@ -174,10 +172,10 @@ layout_mode = 2
 
 [node name="barbarianButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/barbarian" unique_id=151940144]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 11.0
+offset_top = 7.0
+offset_right = 51.0
+offset_bottom = 47.0
 icon = ExtResource("5_f0ljd")
 expand_icon = true
 
@@ -186,10 +184,10 @@ layout_mode = 2
 
 [node name="archerButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/archer" unique_id=42813380]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 11.0
+offset_top = 7.0
+offset_right = 51.0
+offset_bottom = 47.0
 text = "
 "
 icon = ExtResource("4_1filq")
@@ -200,10 +198,10 @@ layout_mode = 2
 
 [node name="alchemistButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/alchemist" unique_id=1761861670]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 11.0
+offset_top = 7.0
+offset_right = 51.0
+offset_bottom = 47.0
 icon = ExtResource("10_4l62t")
 expand_icon = true
 
@@ -212,10 +210,10 @@ layout_mode = 2
 
 [node name="necromancerButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/necromancer" unique_id=1180493300]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 11.0
+offset_top = 9.0
+offset_right = 51.0
+offset_bottom = 49.0
 icon = ExtResource("8_li5hr")
 expand_icon = true
 
@@ -224,10 +222,10 @@ layout_mode = 2
 
 [node name="huntsmanButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/huntsman" unique_id=1999980146]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 12.0
+offset_top = 9.0
+offset_right = 52.0
+offset_bottom = 49.0
 icon = ExtResource("13_hp2vl")
 expand_icon = true
 
@@ -236,10 +234,10 @@ layout_mode = 2
 
 [node name="druidButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/druid" unique_id=1079421774]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 12.0
+offset_top = 9.0
+offset_right = 52.0
+offset_bottom = 49.0
 icon = ExtResource("6_y2m31")
 expand_icon = true
 
@@ -248,10 +246,10 @@ layout_mode = 2
 
 [node name="dwarfButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/dwarf" unique_id=881429683]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 12.0
+offset_top = 11.0
+offset_right = 52.0
+offset_bottom = 51.0
 icon = ExtResource("7_cppft")
 expand_icon = true
 
@@ -260,10 +258,10 @@ layout_mode = 2
 
 [node name="rogueButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/rogue" unique_id=1393725176]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 12.0
+offset_top = 11.0
+offset_right = 52.0
+offset_bottom = 51.0
 icon = ExtResource("9_hp2vl")
 expand_icon = true
 
@@ -272,10 +270,10 @@ layout_mode = 2
 
 [node name="landonButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/landon" unique_id=1266912599]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 12.0
+offset_top = 11.0
+offset_right = 52.0
+offset_bottom = 51.0
 icon = ExtResource("11_cppft")
 expand_icon = true
 
@@ -284,10 +282,10 @@ layout_mode = 2
 
 [node name="Button" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/button6" unique_id=512257436]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 44.0
-offset_bottom = 44.0
+offset_left = 12.0
+offset_top = 26.0
+offset_right = 52.0
+offset_bottom = 66.0
 expand_icon = true
 
 [connection signal="pressed" from="readyButtonLabel/readyButton" to="." method="_on_ready_button_pressed"]
