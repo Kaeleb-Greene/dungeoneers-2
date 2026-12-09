@@ -222,8 +222,8 @@ var card_def: Dictionary = {
 	
 	### MAMMOTH ###
 	"triumphate_cry": ["curse", 1, "Apply weakness and vulnerable to all party members for 2 turns.", "all_enemies", "none", true],
-	"frozen_stomp": ["attack", 1.75, "Attack for 1.75x damage and apply frozen for 1 turn.", "enemy", "none", true],
-	"mobile_fortress": ["buff", 1, "Increase attack and defense by 1.5x, 2x if last enemy alive for 2 turns.", "self", "none", true],
+	"frozen_stomp": ["attack", 1.5, "Attack for 1.75x damage and apply frozen for 1 turn.", "enemy", "none", true],
+	"mobile_fortress": ["buff", 0.5, "Increase attack and defense by 1.5x for 2 turns.", "self", "none", true],
 	
 	### SABERTOOTH TIGER ###
 	"mirage": ["special", 1, "Fills every available enemy slot with mirages. If the original is attacked all mirages are destroyed.", "self", "none", true],
@@ -918,11 +918,8 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 2, 2, owner)
 					
 					"mobile_fortress":
-						var last_enemy_mult: float = 1.5
-						if all_enemies.size() == 1:
-							last_enemy_mult = 2.0
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value*last_enemy_mult, 2, 2, owner)
-						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value*snapped(last_enemy_mult/3, 0.1), 2, 2, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value*3, 2, 2, owner)
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value/2, 2, 2, owner)
 					
 					"mountain_guardian":
 						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 1, 1, owner)
@@ -978,7 +975,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.add_modifier(&"petrify_next", &"start_of_turn", effect_value, 1, 1, owner)
 					
 					"triumphate_cry":
-						target.add_modifier(&"weakness", &"outgoing_damage", effect_value*0.3, 2, 2, owner)
+						target.add_modifier(&"weakness", &"outgoing_damage", effect_value*0.7, 2, 2, owner)
 						target.add_modifier(&"vulnerable", &"incoming_damage", effect_value*1.5, 2, 2, owner)
 					
 					"lesser_draconic_aura":
