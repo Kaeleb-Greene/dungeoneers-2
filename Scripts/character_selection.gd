@@ -15,5 +15,6 @@ func _process(_delta) -> void:
 
 
 func _on_ready_button_pressed() -> void:
-	enterDungeon.play()
-	transitions.start_dungeon(get_tree())
+	if(GameState.selected_party[0] != "" && GameState.selected_party[1] != "" && GameState.selected_party[2] != ""):
+		enterDungeon.play()
+		transitions.start_dungeon(get_tree())
