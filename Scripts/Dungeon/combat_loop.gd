@@ -7,6 +7,7 @@ const CHARACTER_SCENE = preload("res://Scenes/dungeon_character.tscn")
 var transitions = preload("res://Scripts/Control/transition.gd").new()
 var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 
+
 # get the HUD and card slots
 @onready var CONTROL: Node = $HUD
 @onready var HITSTOP: Timer = $HitStopTimer
@@ -851,6 +852,7 @@ func game_over() -> void:
 	GameState.current_character_stats = []
 	GameState.unlocked_cards = [[], [], []]
 	GameState.current_level = 1
+	GameState.current_character_levels = [1, 1, 1]
 	
 	clear_room()
 	
