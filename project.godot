@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Dungeoneers2"
 run/main_scene="uid://drtdhwcvuq7bx"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [audio]
@@ -31,7 +31,6 @@ BackgroundMusic="*uid://b8bdnvcotlili"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/size/mode=4
 window/stretch/mode="viewport"
 
 [dotnet]
