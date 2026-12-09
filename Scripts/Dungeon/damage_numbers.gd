@@ -5,7 +5,7 @@ func display_value(value: int, _position: Vector2, critical_value: bool = false)
 	var number = Label.new()
 	number.global_position = _position
 	number.text = str(value)
-	number.z_index = 5
+	number.z_index = 15
 	number.label_settings = LabelSettings.new()
 
 	var color = "#FFBF00"

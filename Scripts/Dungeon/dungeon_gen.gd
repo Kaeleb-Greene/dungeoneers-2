@@ -37,18 +37,31 @@ func reset_enemy_slots():
 #region ENTITY INITIATION
 
 # INIT
-func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _summon_type: String):
+func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _summon_type: String, owner: Node = null):
+	if _summon_type != "":
+		
+		if _party_spawn:
+			id.add_to_group("Party")
+		else:
+			id.add_to_group("Enemy")
+		
+		if !is_instance_valid(owner):
+			push_error("Trying to spawn summon, but owner is not valid")
+			id.queue_free()
+			return null
+		
+		init_entity_instance(id, {_summon_type: -1}, _is_boss, owner)
+		return id
+	
 	if (_party_spawn):
 		id.add_to_group("Party")
 		init_entity_instance(id, {_class_type: -1}, _is_boss)
 		return id
-	else:
-		id.add_to_group("Enemy")
+	
+	id.add_to_group("Enemy")
+	
 	# change to random seed
 	randomize();
-	
-	if (_summon_type != ""):
-		init_entity_instance(id, {_summon_type: -1}, _is_boss)
 	
 	# determine what monsters are currently available for spawning based on the room type
 	# check whether it is a 5th level (every 5 levels is a boss battle)
@@ -125,9 +138,9 @@ func get_entity_stats(_type: String) -> Array:
 			return [14, 2, 0.1, ["thorny_vines", "petals_of_vitality", "gaia_blessing"]]
 			
 		"skeleton_summon":
-			return [8, 2, 0.1, ["shoot_arrow", "shoot_arrow", "shoot_arrow"]]
+			return [1, 1, 1, ["shoot_arrow", "shoot_arrow", "shoot_arrow"]]
 		"dog_summon":
-			return [5, 3, 0, ["bite", "bite", "bite"]]
+			return [1, 1, 1, ["bite", "bite", "bite"]]
 		#endregion
 		
 		#region MONSTER
@@ -154,7 +167,7 @@ func get_entity_stats(_type: String) -> Array:
 		
 		#CURSED TOMB
 		"pharaoh":
-			return [9, 2, 0, ["call_of_the_tomb", "sacrificial_tomb", "intermediate_strike"]]
+			return [9, 2, 0, ["call_of_the_tomb", "call_of_the_tomb", "call_of_the_tomb"]]
 		"mummy":
 			return [4, 2, 0, ["weak_strike", "weak_strike", "weak_strike"]]
 		"scarab_beetle":
@@ -243,15 +256,24 @@ func get_spawn_chances(monster_types: Dictionary) -> String:
 	push_error("Could not get a final monster selection!")
 	return ""
 
-func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool) -> void:
+func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool, _owner: Node = null) -> void:
 	var type: String = get_spawn_chances(_type)
 	
 	# assign stats based on monster type to the new isntance of enemy
-	var stats: Array = get_entity_stats(type)
-	id.stats[0] = stats[0]
-	id.stats[1] = stats[1]
-	id.stats[2] = stats[2]
-	id.max_health = stats[0]
+	var stats: Array 
+	if (_owner != null):
+		stats = get_entity_stats(type)
+		id.stats[0] = snapped(_owner.stats[0]/4, 0.1)
+		id.stats[1] = snapped(_owner.stats[1]/2, 0.1)
+		id.stats[2] = _owner.stats[2]
+		id.max_health = snapped(_owner.stats[0]/4, 0.1)
+	else:
+		stats = get_entity_stats(type)
+		id.stats[0] = stats[0]
+		id.stats[1] = stats[1]
+		id.stats[2] = stats[2]
+		id.max_health = stats[0]
+	
 	id.type = type;
 	
 	id.unlocked_cards = stats[3].duplicate()

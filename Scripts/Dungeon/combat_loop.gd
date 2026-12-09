@@ -148,12 +148,12 @@ func spawn_party() -> void:
 		
 		GameState.current_party.append(character)
 
-func spawn_summon(summon_type: String, group: String) -> Node:
+func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 	#instance the summoned character scene
 	var character = null
 	
 	if (group == "Party"):
-		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), true, summon_type, false, summon_type)
+		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), true, summon_type, false, summon_type, _owner)
 		
 		#connect death signal from character_controller
 		character.died.connect(_on_character_died)		
@@ -163,7 +163,7 @@ func spawn_summon(summon_type: String, group: String) -> Node:
 		party_queue.append(character)
 		
 	elif (group == "Enemy"):
-		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, summon_type, false, summon_type)
+		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, summon_type, false, summon_type, _owner)
 		
 		#connect death signal from character_controller
 		character.died.connect(_on_character_died)		

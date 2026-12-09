@@ -1,13 +1,12 @@
 extends Node
 
 var current_level: int = 1
-var current_room_type: String = "crypt"
+var current_room_type: String = "cursed_tomb"
 var available_room_types: Array[String] = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern"]
 var selected_party: Array[String] = ["", "", ""]
 var current_character_stats: Array = []
 var current_character_levels: Array[int] = [1, 1, 1]
 var unlocked_cards: Array = [[], [], []]	#Character 1, 2, 3
-
 
 var new_unlock_cards: Array = []
 var new_stats: Array = []

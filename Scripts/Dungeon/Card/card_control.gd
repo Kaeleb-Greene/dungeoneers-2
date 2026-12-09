@@ -43,7 +43,7 @@ var card_def: Dictionary = {
 		"drunken_rage": ["curse", 2, "Go berserk dealing 2x dmg for the next 2 attacks, but become petrified afterwards", "self", "barbarian", false],
 		
 	### NECROMANCER ###
-		"arise": ["special", .5, "Summon a skeleton .5x dmg on your turn that attacks randomly (cannot exceed 6 total party members)", "self", "necromancer", true],
+		"arise": ["special", .5, "Summon a skeleton .5x dmg on your turn that attacks for 1x damage (cannot exceed 6 total party members)", "self", "necromancer", true],
 		"soul_reaping": ["attack", .5, "Deal .5x dmg to an enemy stealing health for yourself", "enemy", "necromancer", false],
 		"spirit_sacrifice": ["attack", 1, "Destroy all active skeletons attacking for 1x damage + 1.5x dmg per skeleton", "enemy", "necromancer", false],
 	
@@ -1002,19 +1002,46 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = true
 						
 					"arise":
-						if (!all_party.size()+1 > 6):
-							COMBAT.spawn_summon("skeleton_summon", "Party")
+						var team_size: int
+						
+						if (owner.is_in_group("Party")):
+							team_size = all_party.size()
+						else:
+							team_size = all_enemies.size()
+						
+						if (team_size < 6):
+							COMBAT.spawn_summon("skeleton_summon", "Party", owner)
 							applied = true
+						else:
+							push_error("Party is full cannot summon more!")
 						
 					"mans_best_friend":
-						if (!all_party.size()+1 > 6):
-							COMBAT.spawn_summon("dog_summon", "Party")
+						var team_size: int
+						
+						if (owner.is_in_group("Party")):
+							team_size = all_party.size()
+						else:
+							team_size = all_enemies.size()
+						
+						if (team_size < 6):
+							COMBAT.spawn_summon("dog_summon", "Party", owner)
 							applied = true
+						else:
+							push_error("Party is full cannot summon more!")
 					
 					"call_of_the_tomb":
-						if (!all_party.size()+1 > 6):
-							COMBAT.spawn_summon("mummy", "Enemy")
+						var team_size: int
+						
+						if (owner.is_in_group("Party")):
+							team_size = all_party.size()
+						else:
+							team_size = all_enemies.size()
+						
+						if (team_size < 6):
+							COMBAT.spawn_summon("mummy", "Enemy", owner)
 							applied = true
+						else:
+							push_error("Party is full cannot summon more!")
 					
 					"dark_restoration":
 						
@@ -1034,21 +1061,40 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = true
 					
 					"expanding_sources":
-						if random <= 30:
-							if (!all_party.size()+2 > 6):
-								COMBAT.spawn_summon("cursed_book", "Enemy")
-								COMBAT.spawn_summon("cursed_book", "Enemy")
-								applied = true
+						var team_size: int
+						
+						if (owner.is_in_group("Party")):
+							team_size = all_party.size()
 						else:
-							if (!all_party.size()+1 > 6):
-								COMBAT.spawn_summon("cursed_book", "Enemy")
+							team_size = all_enemies.size()
+
+						if random <= 30:
+							if ((team_size+1) < 6):
+								COMBAT.spawn_summon("cursed_book", "Enemy", owner)
+								COMBAT.spawn_summon("cursed_book", "Enemy", owner)
 								applied = true
+							else:
+								push_error("Party is full cannot summon more!")
+						else:
+							if (team_size < 6):
+								COMBAT.spawn_summon("cursed_book", "Enemy", owner)
+								applied = true
+							else:
+								push_error("Party is full cannot summon more!")
 					
 					"wimp":
-						if (!all_party.size()+1 > 6):
-							COMBAT.spawn_summon("fire_imp", "Enemy")
+						var team_size: int
+						
+						if (owner.is_in_group("Party")):
+							team_size = all_party.size()
+						else:
+							team_size = all_enemies.size()
+
+						if (team_size < 6):
+							COMBAT.spawn_summon("fire_imp", "Enemy", owner)
 							applied = true
-					
+						else:
+							push_error("Party is full cannot summon more!")
 					"mirage":
 						target.add_modifier(&"mirage_guard", &"incoming_damage", effect_value, -1, -1, owner)
 						

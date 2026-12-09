@@ -79,7 +79,12 @@ func load_character_sprite() -> void:
 		push_warning("Missing sprite for ", type, ". Using default sprite.")
 	
 	if (is_in_group("Enemy")):
-		$Sprite2D.flip_h = true
+		if (is_in_group("Party")):
+			$Sprite2D.flip_h = false
+		else:
+			$Sprite2D.flip_h = true
+	else:
+		$Sprite2D.flip_h = false
 		
 func position_character_sprite() -> void:
 	match type:
