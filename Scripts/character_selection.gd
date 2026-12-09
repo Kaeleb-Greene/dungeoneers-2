@@ -1,6 +1,7 @@
 extends Control
 
 const TRANSITIONS = preload("res://Scripts/Control/transition.gd")
+#@onready var enterDungeon: AudioStreamPlayer2D = $EnterDungeon
 
 var transitions = TRANSITIONS.new()
 
@@ -17,5 +18,6 @@ func _process(_delta) -> void:
 
 
 func _on_ready_button_pressed() -> void:
+	#enterDungeon.play()
+	#await get_tree().create_timer(0.6).timeout
 	get_tree().change_scene_to_file("res://Scenes/dungeon.tscn")
-	print("puhh")
