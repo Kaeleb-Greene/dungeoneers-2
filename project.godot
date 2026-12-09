@@ -25,6 +25,7 @@ GameState="*uid://dq7i72ymps8i5"
 DamageNumbers="*uid://qxiuy02x6hii"
 StartMenuBackgroundMusic="*uid://nay1m163qpbx"
 TransitionScreen="*uid://ohnhocktb6nh"
+BackgroundMusic="*uid://b8bdnvcotlili"
 
 [display]
 
