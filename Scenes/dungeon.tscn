@@ -181,6 +181,7 @@ offset_bottom = -244.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ocu3a")
 
 [node name="HUDBase" type="ColorRect" parent="HUD" unique_id=2028206606]
+self_modulate = Color(1, 1, 1, 0)
 z_index = -5
 offset_left = -640.0
 offset_top = 244.0
