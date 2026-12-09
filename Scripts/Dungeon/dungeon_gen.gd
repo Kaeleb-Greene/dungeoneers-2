@@ -104,7 +104,7 @@ func get_entity_stats(_type: String) -> Array:
 		"dwarf":
 			return [14, 3, 0.2, ["explosive", "dwarven_weaponry", "dwarven_plating"]]
 		"barbarian":
-			return [18, 3, 0.1, ["taunt", "enrage", "drunken_rage"]]
+			return [18, 3, 0.1, ["enrage", "taunt", "drunken_rage"]]
 		"necromancer":
 			return [16, 7, 0.1, ["arise", "soul_reaping", "spirit_sacrifice"]]
 		"wizard":
