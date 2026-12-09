@@ -8,6 +8,9 @@ signal clicked(card: Node)
 
 var card_key: String = ""
 
+func _ready() -> void:
+	z_index = 3
+
 func set_title_text(new_text: String) -> void:
 	if !is_instance_valid(title):
 		return

@@ -297,7 +297,7 @@ func on_hovered_off_card(card: Node) -> void:
 func highlight_card(card: Node, hovered: bool) -> void:
 	if hovered:
 		card.scale = Vector2(1.05, 1.05)
-		card.z_index = 2
+		card.z_index = 3
 	else:
 		card.scale = Vector2(1, 1)
 		card.z_index = 2
@@ -342,6 +342,8 @@ func add_card_to_hand(card_key: String) -> Node:
 	
 	connect_card_signals(card)
 	update_hand_layout()
+	
+	highlight_card(card, false)
 	
 	return card
 
