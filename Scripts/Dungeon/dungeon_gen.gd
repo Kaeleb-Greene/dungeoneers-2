@@ -341,7 +341,7 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool, _owner: No
 	
 	if id.is_in_group("Party"):
 		if id.type == "skeleton_summon" || id.type == "dog_summon":
-			starting_cards = available_cards.keys()[0]
+			starting_cards = [available_cards.keys()[0]]
 		else:
 			if slot <= 3:
 				starting_cards = ["basic_attack", available_cards.keys()[0]]

@@ -421,6 +421,9 @@ func _on_inspectable_mouse_entered(character: Node) -> void:
 	
 func _on_inspectable_mouse_exited(character: Node) -> void:
 	if currently_hovered != character:
+		info_tooltip.hide_info()
+		currently_hovered = character
+		info_tooltip.show_info(character.get_inspection_data())
 		return
 		
 	currently_hovered = null
