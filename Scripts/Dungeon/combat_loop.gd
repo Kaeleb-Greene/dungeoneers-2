@@ -804,6 +804,7 @@ func game_over() -> void:
 	GameState.selected_party = ["", "", ""]
 	GameState.current_character_stats = []
 	GameState.unlocked_cards = [[], [], []]
+	GameState.current_level = 1
 	
 	clear_room()
 	
