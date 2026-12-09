@@ -181,7 +181,7 @@ var card_def: Dictionary = {
 	
 	### CULTIST ###
 	"deluded_worship": ["buff", .25, "Raise all ally attack by 75% and apply vulnerable for 2 turns.", "all_allies", "none", true],
-	"bloody_sacrifice": ["attack", 0.75, "Kill this enemy and apply all remaining health as damage to a random party member.", "enemy", "none", true],
+	"bloody_sacrifice": ["attack", 0.5, "Kill this enemy and apply half of all remaining health as damage to a random party member.", "enemy", "none", true],
 	 
 	### DARK WIZARD ###
 	"expanding_sources": ["special", 1.0, "Summons 1-2 cursed book minions.", "self", "none", true],
@@ -685,10 +685,10 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						damage_applied = true
 					
 					"dark_fire_ball":
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 1, 1, owner)
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
 					
 					"hot_rain":
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 1, 1, owner)
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
 					
 					"ashes":
 						var imp_kills: float = 0.0
@@ -712,16 +712,16 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						damage_applied = true
 					
 					"lava_splash":
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 1, 1, owner)
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
 					
 					"red_flame":
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 1, 1, owner)
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
 						
 					"white_flame":
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 2, 2, owner)
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 2, 2, owner)
 						
 					"hellfire":
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[0]*effect_value, 2, 2, owner)
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 2, 2, owner)
 					
 					"frozen_fist":
 						if random <= 80:
@@ -788,7 +788,8 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 				
 				# Soul reaping heals based on actual damage dealt
 				if card_key == "soul_reaping" || card_key == "bloody_slash":
-					var healing = snapped(minf(owner.max_health, owner.stats[0]+(damage_dealt/2)), 0.1)
+					var max_heal = owner.max_health - owner.stats[0]
+					var healing = snapped(minf(max_heal, (damage_dealt*2)), 0.1)
 					if (card_key == "blood_stone"):
 						healing = snapped(minf(owner.max_health, owner.stats[0]+(damage_dealt/2)), 0.1)
 					owner.heal(healing)

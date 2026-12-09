@@ -160,7 +160,7 @@ func get_entity_stats(_type: String) -> Array:
 		"scarab_beetle":
 			return [14, randi_range(3, 4), 0, ["burrow", "rough_and_tumble", "intermediate_strike"]]
 		"cobra":
-			return [18, randi_range(3,4), 0, ["strangle", "fang_strike", "intermediate_strike"]]
+			return [15, randi_range(3,4), 0, ["strangle", "fang_strike", "intermediate_strike"]]
 		"anubis_acolyte": 
 			return [100, 3, 0, ["plague", "bloody_slash", "underworld_consumption"]]
 		
