@@ -237,6 +237,7 @@ func _on_ability_upgrade_1_pressed() -> void:
 			abilityText.text =  str(abilitySave) + " "
 		
 func _on_proceed_button_pressed() -> void:	
+	print(upgradeToken)
 	GameState.available_room_types.erase(GameState.current_room_type)
 	var rooms: Array[String] = GameState.available_room_types
 	
@@ -257,8 +258,8 @@ func _on_proceed_button_pressed() -> void:
 			GameState.new_unlock_cards.append(hero2AbilArray)
 		if(hero3Ability1 == true || hero3Ability2 == true):
 			GameState.new_unlock_cards.append(hero3AbilArray)
-		
-		transitions.start_dungeon(get_tree())
+		if(upgradeToken == 0):
+			transitions.start_dungeon(get_tree())
 	else:
 		push_error("No Available Room Types")
 

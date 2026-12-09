@@ -171,10 +171,9 @@ vertical_alignment = 1
 [node name="proceedButton" type="Button" parent="characterStats/upgrades/proceedLabel" unique_id=1749331129]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = -13.0
-offset_top = -63.0
-offset_right = 691.0
-offset_bottom = 140.0
+offset_top = -3.0
+offset_right = 704.0
+offset_bottom = 213.0
 theme_override_font_sizes/font_size = 63
 
 [node name="heroLevel" type="Label" parent="characterStats/upgrades" unique_id=354109495]
