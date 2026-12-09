@@ -453,7 +453,38 @@ func execute_selected_card(targets: Array[Node]) -> void:
 		valid_targets.clear()
 		
 		start_current_turn()
+
+func get_enemy_card_chances(card_types: Dictionary) -> String:
+	var total_weight: float = 0.0
+	
+	#Calculate Total Rarity Weight
+	for card in card_types:
+		var weight: float = card_types[card]
 		
+		if weight == -1:
+			return card
+		
+		if weight < 0:
+			push_error("Invalid rarity weight for: " + card)
+			return ""
+		
+		total_weight += weight
+	if total_weight < 0:
+		push_error("Total card rarity weight is 0!")
+		return ""
+	
+	var random: float = randf_range(0.0, total_weight)
+	var cum_weight: float = 0.0
+	
+	for card in card_types:
+		cum_weight += card_types[card]
+		
+		if random <= cum_weight:
+			return card
+	
+	push_error("Could not get a final monster selection!")
+	return ""
+
 func _on_enemy_turn_timer_timeout():
 	#only count when in combat
 	if !combat_loop || combat_state != CombatState.ENEMY_DELAY:
@@ -466,19 +497,15 @@ func _on_enemy_turn_timer_timeout():
 	
 	#Set active_character to a local variable
 	var enemy: Node = active_character
-		
-	#Choose an available monster card and make sure it is valid
-	var available_cards: Array[String] = []
-	for card_value in enemy.cards.values():
-		if card_value != null:
-			available_cards.append(str(card_value))
+	print(active_character.enemy_card_dict)
 	
-	if available_cards.is_empty():
+	#Choose enemy card based on weighted randomizer
+	card_key = get_enemy_card_chances(active_character.enemy_card_dict)
+	
+	if card_key == "":
+		push_error("Enemy Card Key is Invalid")
 		advance_turn()
 		return
-	
-	#Get the enemy card key from a random selection of their hard coded card types available
-	card_key = available_cards.pick_random()
 	
 	#Find a valid target
 	var target: Array[Node] = get_enemy_target()

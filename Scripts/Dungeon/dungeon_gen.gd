@@ -113,113 +113,113 @@ func get_entity_stats(_type: String) -> Array:
 	match (_type):
 		#region PARTY
 		"knight":
-			return [16, 3, 0.3, ["mighty_blow", "swordsmanship", "knights_defense"]]
+			return [16, 3, 0.3, {"mighty_blow": 1, "swordsmanship": 1, "knights_defense": 1}]
 		"dwarf":
-			return [14, 3, 0.2, ["explosive", "dwarven_weaponry", "dwarven_plating"]]
+			return [14, 3, 0.2, {"explosive": 1, "dwarven_weaponry": 1, "dwarven_plating": 1}]
 		"barbarian":
-			return [18, 3, 0.1, ["enrage", "taunt", "drunken_rage"]]
+			return [18, 3, 0.1, {"enrage": 1, "taunt": 1, "drunken_rage": 1}]
 		"necromancer":
-			return [16, 7, 0.1, ["arise", "soul_reaping", "spirit_sacrifice"]]
+			return [16, 7, 0.1, {"arise": 1, "soul_reaping": 1, "spirit_sacrifice": 1}]
 		"wizard":
-			return [8, 5, 0, ["vegas_fireball", "fireball_maxima", "magical_field"]]
+			return [8, 5, 0, {"vegas_fireball": 1, "fireball_maxima": 1, "magical_field": 1}]
 		"archer":
-			return [10, 5, 0, ["arrow_barrage", "longshot", "freeze_arrow"]]
+			return [10, 5, 0, {"arrow_barrage": 1, "longshot": 1, "freeze_arrow": 1}]
 		"huntsman":
-			return [14, 4, 0, ["mans_best_friend", "buckshot", "hunters_mark"]]
+			return [14, 4, 0, {"mans_best_friend": 1, "buckshot": 1, "hunters_mark": 1}]
 		"rogue":
-			return [8, 6, 0, ["shadow_step", "pick_pocket", "backstab"]]
+			return [8, 6, 0, {"shadow_step": 1, "pick_pocket": 1, "backstab": 1}]
 		"alchemist":
-			return [12, 3, 0, ["hearty_potion", "robust_potion", "poison_potion"]]
+			return [12, 3, 0, {"hearty_potion": 1, "robust_potion": 1, "poison_potion": 1}]
 		"cleric":
-			return [14, 2, 0, ["blessing", "heavenly_blow", "heavenly_blessing"]]
+			return [14, 2, 0, {"blessing": 1, "heavenly_blow": 1, "heavenly_blessing": 1}]
 		"landon":
-			return [20, 5, 0.1, ["study_time", "self_improvement", "student_enrollment"]]
+			return [20, 5, 0.1, {"study_time": 1, "self_improvement": 1, "student_enrollment": 1}]
 		"druid":
-			return [14, 2, 0.1, ["thorny_vines", "petals_of_vitality", "gaia_blessing"]]
+			return [14, 2, 0.1, {"thorny_vines": 1, "petals_of_vitality": 1, "gaia_blessing": 1}]
 			
 		"skeleton_summon":
-			return [1, 1, 1, ["shoot_arrow", "shoot_arrow", "shoot_arrow"]]
+			return [1, 1, 1, {"shoot_arrow": 1}]
 		"dog_summon":
-			return [1, 1, 1, ["bite", "bite", "bite"]]
+			return [1, 1, 1, {"bite": 1}]
 		#endregion
 		
 		#region MONSTER
 		
 		#CRYPT
 		"skeleton":
-			return [4, 2, 0, ["shoot_arrow", "shoot_arrow", "shoot_arrow"]]
+			return [4, 2, 0, {"shoot_arrow": 1}]
 		"zombie":
-			return [6, 2, 0, ["bite", "bite", "bite"]]
+			return [6, 2, 0, {"bite": 1}]
 		"raider":
-			return [10, randi_range(3, 4), 0, ["rally", "raider_axe_throw", "shoot_bolt"]]	
+			return [10, randi_range(3, 4), 0, {"rally": 2, "raider_axe_throw": 3, "shoot_bolt": 4}]	
 		"mega_knight": 
-			return [60, 3, 0, ["intermediate_strike", "chivalry", "mega_heal"]]
+			return [60, 3, 0, {"intermediate_strike": 4, "chivalry": 2, "mega_heal": 1}]
 		
 		#SWAMP
 		"goblin":
-			return [9, 2, 0, ["dagger_throw", "dagger_throw", "poison_strike"]]
+			return [9, 2, 0, {"dagger_throw": 4, "poison_strike": 3}]
 		"orc":
-			return [14, randi_range(3, 4), 0, ["hes_got_a_club", "hes_got_a_club", "thick_hide"]]
+			return [14, randi_range(3, 4), 0, {"hes_got_a_club": 4, "thick_hide": 2}]
 		"troll":
-			return [18, randi_range(3, 4), 0, ["carnage", "piercing_gaze", "intermediate_strike"]]
+			return [18, randi_range(3, 4), 0, {"carnage": 2, "piercing_gaze": 1, "intermediate_strike": 4}]
 		"bog_beast": 
-			return [120, 4, 0.1, ["entangle", "blunt_rage", "heavy_strike"]]
+			return [120, 4, 0.1, {"entangle": 3, "blunt_rage": 1, "heavy_strike": 3}]
 		
 		#CURSED TOMB
 		"pharaoh":
-			return [9, 2, 0, ["call_of_the_tomb", "sacrificial_tomb", "intermediate_strike"]]
+			return [9, 2, 0, {"call_of_the_tomb": 3, "sacrificial_tomb": 1, "intermediate_strike": 3}]
 		"mummy":
-			return [4, 2, 0, ["weak_strike", "weak_strike", "weak_strike"]]
+			return [4, 2, 0, {"weak_strike": 1}]
 		"scarab_beetle":
-			return [14, randi_range(3, 4), 0, ["burrow", "rough_and_tumble", "intermediate_strike"]]
+			return [14, randi_range(3, 4), 0, {"burrow": 2, "rough_and_tumble": 2, "intermediate_strike": 4}]
 		"cobra":
-			return [15, randi_range(3,4), 0, ["strangle", "fang_strike", "intermediate_strike"]]
+			return [15, randi_range(3,4), 0, {"strangle": 2, "fang_strike": 2, "intermediate_strike": 4}]
 		"anubis_acolyte": 
-			return [100, 3, 0, ["plague", "bloody_slash", "underworld_consumption"]]
+			return [100, 3, 0, {"plague": 2, "bloody_slash": 4, "underworld_consumption": 3}]
 		
 		#ENCHANTED LIBRARY
 		"cursed_book":
-			return [4, 2, 0, ["weak_strike", "weak_strike", "weak_strike"]]
+			return [4, 2, 0, {"weak_strike": 1}]
 		"evil_librarian":
-			return [14, randi_range(3, 4), 0, ["dark_blessing", "dark_restoration", "intermediate_strike"]]
+			return [14, randi_range(3, 4), 0, {"dark_blessing": 3, "dark_restoration": 2, "intermediate_strike": 4}]
 		"cultist":
-			return [20, randi_range(3,4), 0, ["deluded_worship", "bloody_sacrifice", "intermediate_strike"]]
+			return [20, randi_range(3,4), 0, {"deluded_worship": 2, "bloody_sacrifice": 1, "intermediate_strike": 3}]
 		"golem":
-			return [35, 2, 0, ["rock_shield", "diamond_crust", "blood_stone"]]
+			return [35, 2, 0, {"rock_shield": 4, "diamond_crust": 3, "blood_stone": 2}]
 		"dark_wizard":
-			return [75, 5, 0, ["expanding_sources", "cursed_knowledge", "dark_fire_ball"]]
+			return [75, 5, 0, {"expanding_sources": 4, "cursed_knowledge": 2, "dark_fire_ball": 3}]
 			
 		#HELLSCAPE
 		"flying_demon":
-			return [9, 2, 0, ["hot_rain", "wimp", "ashes"]]
+			return [9, 2, 0, {"hot_rain": 2, "wimp": 4, "ashes": 1}]
 		"fire_imp":
-			return [4, 2, 0, ["intermediate_strike", "intermediate_strike", "intermediate_strike"]]
+			return [4, 2, 0, {"intermediate_strike": 1}]
 		"lava_frog":
-			return [14, randi_range(2, 4), 0, ["lava_soup", "lava_splash", "intermediate_strike"]]
+			return [14, randi_range(2, 4), 0, {"lava_soup": 3, "lava_splash": 2, "intermediate_strike": 4}]
 		"fire_serpent":
-			return [18, randi_range(3,4), 0, ["red_flame", "white_flame", "green_flame"]]
+			return [18, randi_range(3,4), 0, {"red_flame": 2, "white_flame": 4, "green_flame": 2}]
 		"hellhound":
-			return [100, 2, 0, ["hellfire", "death_omen", "hells_guardian"]]
+			return [100, 2, 0, {"hellfire": 3, "death_omen": 1, "hells_guardian": 2}]
 		
 		#FROZEN CAVERN
 		"frost_troll":
-			return [9, 2, 0, ["even_temper", "dominating_presence", "frozen_fist"]]
+			return [9, 2, 0, {"even_temper": 2, "dominating_presence": 1, "frozen_fist": 4}]
 		"mammoth":
-			return [30, randi_range(2, 3), 0, ["triumphate_cry", "frozen_stomp", "mobile_fortress"]]
+			return [30, randi_range(2, 3), 0, {"triumphate_cry": 2, "frozen_stomp": 4, "mobile_fortress": 1}]
 		"sabertooth_tiger":
-			return [18, randi_range(3,4), 0, ["mirage", "cold_blooded", "frozen_fangs"]]
+			return [18, randi_range(3,4), 0, {"mirage": 2, "cold_blooded": 2, "frozen_fangs": 4}]
 		"mirage":
-			return [1, 0, 0, ["null", "null", "null"]]
+			return [1, 0, 0, {"null": 1}]
 		"yeti":
-			return [120, 2, 0, ["blizzard", "mountain_guardian", "inhuman_strike"]]
+			return [120, 2, 0, {"blizzard": 1, "mountain_guardian": 2, "inhuman_strike": 4}]
 		
 		#DRAGONS DEN
 		"kobald":
-			return [10, randi_range(3,4), 0, ["group_sacrifice", "draconic_trap", "intermediate_strike"]]
+			return [10, randi_range(3,4), 0, {"group_sacrifice": 4, "draconic_trap": 3, "intermediate_strike": 1}]
 		"drake":
-			return [30, 2, 0, ["element_burst", "lesser_draconic_aura", "inhuman_strike"]]
+			return [30, 2, 0, {"element_burst": 4, "lesser_draconic_aura": 3, "inhuman_strike": 2}]
 		"dragon":
-			return [150, 5, .2, ["draconic_aura", "dragon_breathe", "dragon_heart"]]
+			return [150, 6, .2, {"draconic_aura": 2, "dragon_breathe": 4, "dragon_heart": 2}]
 		
 		#endregion
 		
@@ -275,10 +275,6 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool, _owner: No
 		id.max_health = stats[0]
 	
 	id.type = type;
-	
-	id.unlocked_cards = stats[3].duplicate()
-	id.unlocked_cards.append("basic_attack") 
-	id.cards.clear()
 	
 	# place the enemy in the correct slot
 	var slot: int = 0
@@ -337,22 +333,28 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool, _owner: No
 			id.queue_free()
 			return
 		
+	var available_cards: Dictionary = stats[3]
 	var starting_cards: Array = []
+	
+	id.cards.clear()
+	id.enemy_card_dict = available_cards
 	
 	if id.is_in_group("Party"):
 		if id.type == "skeleton_summon" || id.type == "dog_summon":
-			starting_cards = [stats[3][0]]
+			starting_cards = available_cards.keys()[0]
 		else:
 			if slot <= 3:
-				starting_cards = ["basic_attack", stats[3][0]]
+				starting_cards = ["basic_attack", available_cards.keys()[0]]
 				for card in GameState.unlocked_cards[slot-1]:
 					if !starting_cards.has(card):
 						starting_cards.append(card)
 	else:
-		starting_cards = stats[3]
+		starting_cards = available_cards.keys()
 		
 	for i in range(starting_cards.size()):
 		id.cards["card_"+str(i+1)] = starting_cards[i]
+	id.unlocked_cards = starting_cards.duplicate()
+	id.unlocked_cards.append("basic_attack") 
 	
 	
 #endregion

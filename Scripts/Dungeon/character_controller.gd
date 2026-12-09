@@ -35,6 +35,7 @@ var total_slots: int = 6
 var type: String = ""
 var attribute: String = ""
 var cards: Dictionary = {}
+var enemy_card_dict: Dictionary
 
 var unlocked_cards: Array = []
 var card_limit: int = 5
