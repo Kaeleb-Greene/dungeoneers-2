@@ -123,7 +123,7 @@ var card_def: Dictionary = {
 	### MEGA KNIGHT ###
 	"maga_strike": ["attack", 2.0, "Attack all party members for 2x damage.", "all_party", "none", true],
 	"chivalry": ["buff", .1, "Increases attack and defense by .1 for every 10% of health lost for 2 turns.", "self", "none", true],
-	"mega_heal": ["heal", 1.15, "Heal for 15% of max health.", "self", "none", true],
+	"mega_heal": ["heal", 1.10, "Heal for 10% of max health.", "self", "none", true],
 	
 	#endregion
 	
