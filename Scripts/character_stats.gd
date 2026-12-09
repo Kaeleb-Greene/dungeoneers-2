@@ -2,6 +2,7 @@ extends Panel
 const TRANSITIONS = preload("res://Scripts/Control/transition.gd")
 var transitions = TRANSITIONS.new()
 var charStats = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
+
 @onready var upgrade_Hero = $upgradeHero
 @onready var health_stat = $healthStat
 @onready var attackStat = $attackStat
@@ -60,11 +61,13 @@ func _process(_delta: float) -> void:
 func _on_hero_1_pressed() -> void:
 	$healthStat.text = str(hero1Health)
 	$attackStat.text = str(hero1Attack)
+	$upgrades/heroLevel.text = "Hero Lvl: " + str(hero1Level)
 	if (hero1Level == levelLimit):
-		$upgradeHero.text = "Max Upgrade Reached"
+		$upgradeHero.text = "Max Level"
 	else:
 		$upgradeHero.text = "Upgrade hero"
 	currHero = 1
+	
 	health_stat.show()
 	attackStat.show()
 
@@ -74,9 +77,10 @@ func _on_hero_1_pressed() -> void:
 func _on_hero_2_pressed() -> void:
 	$healthStat.text = str(hero2Health)
 	$attackStat.text = str(hero2Attack)
+	$upgrades/heroLevel.text = "Hero Lvl: " + str(hero2Level)
 	currHero = 2
 	if (hero2Level == levelLimit):
-		$upgradeHero.text = "Max Upgrade Reached"
+		$upgradeHero.text = "Max Level"
 	else:
 		$upgradeHero.text = "Upgrade hero"
 	health_stat.show()
@@ -85,9 +89,10 @@ func _on_hero_2_pressed() -> void:
 func _on_hero_3_pressed() -> void:
 	$healthStat.text = str(hero3Health)
 	$attackStat.text = str(hero3Attack)
+	$upgrades/heroLevel.text = "Hero Lvl: " + str(hero3Level)
 	currHero = 3
 	if (hero3Level == levelLimit):
-		$upgradeHero.text = "Max Level Reached"
+		$upgradeHero.text = "Max Level"
 	else:
 		$upgradeHero.text = "Upgrade hero"
 	health_stat.show()
@@ -103,6 +108,7 @@ func _on_upgrade_hero_pressed() -> void:
 			hero1Stats[0] = snapped(hero1Stats[0] * 1.25, 0.1)
 			hero1Stats[1] = snapped(hero1Stats[1] * 1.25, 0.1)
 			hero1Level += 1
+			$upgrades/heroLevel.text = "Hero Lvl: " + str(hero1Level)
 			hero1StatArray = [hero1Health, hero1Attack, hero1Defense, 0]
 			$attackStat.text = str(hero1Attack)
 			$healthStat.text = str(hero1Health)
@@ -115,6 +121,7 @@ func _on_upgrade_hero_pressed() -> void:
 			hero2Stats[0] = snapped(hero2Stats[0] * 1.25, 0.1)
 			hero2Stats[1] = snapped(hero2Stats[1] * 1.25, 0.1)
 			hero2Level += 1
+			$upgrades/heroLevel.text = "Hero Lvl: " + str(hero2Level)
 			hero2StatArray = [hero2Health, hero2Attack, hero2Defense, 1]
 			$attackStat.text = str(hero2Attack)
 			$healthStat.text = str(hero2Health)
@@ -127,6 +134,7 @@ func _on_upgrade_hero_pressed() -> void:
 			hero3Stats[0] = snapped(hero3Stats[0] * 1.25, 0.1)
 			hero3Stats[1] = snapped(hero3Stats[1] * 1.25, 0.1)
 			hero3Level += 1
+			$upgrades/heroLevel.text = "Hero Lvl: " + str(hero3Level)
 			hero3StatArray = [hero3Health, hero3Attack, hero3Defense, 2]
 			hero3Upgrade = true
 			$attackStat.text = str(hero3Attack)
@@ -135,18 +143,29 @@ func _on_upgrade_hero_pressed() -> void:
 			$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 			#make the upgrade button red or maybe a breaking animation?
 		else: 
-			$upgradeHero.text = "No tokens left!"
-			$upgradeTokens.modulate = Color("c22200")
-			$upgradeHero.modulate = Color("c22200")
-			await get_tree().create_timer(1.0).timeout 
-			$upgradeTokens.modulate = Color("ffff")
-			await get_tree().create_timer(1.0).timeout 
-			$upgradeTokens.modulate = Color("c22200")
-			await get_tree().create_timer(1.0).timeout 
-			$upgradeTokens.modulate = Color("ffff")
-			$upgradeHero.modulate = Color("ffff")
-			$upgradeHero.text = "Upgrade hero"
-			pass # raise an error
+			if(hero1Level == levelLimit || hero2Level == levelLimit || hero3Level == levelLimit):
+				$upgradeHero.text = "Max hero level!"
+				$upgradeHero.modulate = Color("c22200")
+				await get_tree().create_timer(1.0).timeout 
+				$upgradeHero.modulate = Color("ffff")
+				await get_tree().create_timer(1.0).timeout 
+				$upgradeHero.modulate = Color("c22200")
+				await get_tree().create_timer(1.0).timeout 
+				$upgradeHero.modulate = Color("ffff")
+				$upgradeHero.text = "Max Level"
+			else:
+				$upgradeHero.text = "No tokens left!"
+				$upgradeTokens.modulate = Color("c22200")
+				$upgradeHero.modulate = Color("c22200")
+				await get_tree().create_timer(1.0).timeout 
+				$upgradeTokens.modulate = Color("ffff")
+				await get_tree().create_timer(1.0).timeout 
+				$upgradeTokens.modulate = Color("c22200")
+				await get_tree().create_timer(1.0).timeout 
+				$upgradeTokens.modulate = Color("ffff")
+				$upgradeHero.modulate = Color("ffff")
+				$upgradeHero.text = "Upgrade hero"
+				pass # raise an error
 	else:
 		$upgradeHero.text = "Select a Hero!"
 	
@@ -218,6 +237,7 @@ func _on_ability_upgrade_1_pressed() -> void:
 			abilityText.text =  str(abilitySave) + " "
 		
 func _on_proceed_button_pressed() -> void:	
+	print(upgradeToken)
 	GameState.available_room_types.erase(GameState.current_room_type)
 	var rooms: Array[String] = GameState.available_room_types
 	
@@ -238,8 +258,8 @@ func _on_proceed_button_pressed() -> void:
 			GameState.new_unlock_cards.append(hero2AbilArray)
 		if(hero3Ability1 == true || hero3Ability2 == true):
 			GameState.new_unlock_cards.append(hero3AbilArray)
-		
-		transitions.start_dungeon(get_tree())
+		if(upgradeToken == 0):
+			transitions.start_dungeon(get_tree())
 	else:
 		push_error("No Available Room Types")
 

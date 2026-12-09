@@ -169,14 +169,22 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="proceedButton" type="Button" parent="characterStats/upgrades/proceedLabel" unique_id=1749331129]
-visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = -13.0
-offset_top = -63.0
-offset_right = 691.0
-offset_bottom = 140.0
+offset_top = -3.0
+offset_right = 704.0
+offset_bottom = 213.0
 theme_override_font_sizes/font_size = 63
+
+[node name="heroLevel" type="Label" parent="characterStats/upgrades" unique_id=354109495]
+layout_mode = 0
+offset_left = 50.0
+offset_top = -23.0
+offset_right = 241.0
+theme_override_fonts/font = ExtResource("6_ow1eo")
+text = "Hero Lvl: "
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="upgradeHero" type="Button" parent="characterStats" unique_id=407854011]
 layout_mode = 0
@@ -219,7 +227,7 @@ offset_top = 176.0
 offset_right = 198.0
 offset_bottom = 131.5
 theme_override_fonts/font = ExtResource("6_ow1eo")
-text = "1 upgrade token"
+text = "3 upgrade token"
 horizontal_alignment = 1
 vertical_alignment = 1
 
