@@ -12,6 +12,8 @@ var alpha_change = false
 func go_to_main_menu(tree: SceneTree) -> void:
 	TransitionScreen.fade_transition_visual()
 	await TransitionScreen.on_transition_finished
+	StartMenuBackgroundMusic.stop()
+	StartMenuBackgroundMusic.change_music("menu")
 	tree.change_scene_to_file(MAIN_MENU)
 	
 func go_to_character_selection(tree: SceneTree) -> void:
@@ -23,10 +25,14 @@ func start_dungeon(tree: SceneTree) -> void:
 	TransitionScreen.fade_transition_visual()
 	await TransitionScreen.on_transition_finished
 	tree.paused = false
+	StartMenuBackgroundMusic.stop()
+	StartMenuBackgroundMusic.change_music("dungeon")
 	var error = tree.change_scene_to_file(DUNGEON)
 
 func go_to_shop(tree: SceneTree) -> void:
 	TransitionScreen.fade_transition_visual()
 	await TransitionScreen.on_transition_finished
 	tree.paused = false
+	StartMenuBackgroundMusic.stop()
+	StartMenuBackgroundMusic.change_music("menu")
 	var error = tree.change_scene_to_file(SHOP)

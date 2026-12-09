@@ -7,6 +7,7 @@ var selected_party: Array[String] = ["", "", ""]
 var current_character_stats: Array = []
 var unlocked_cards: Array = [[], [], []]	#Character 1, 2, 3
 
+
 var new_unlock_cards: Array = []
 var new_stats: Array = []
 

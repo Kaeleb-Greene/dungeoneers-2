@@ -1,18 +1,20 @@
 extends AudioStreamPlayer
 
 @onready var MENU_TRACK = preload("res://Assets/Music/MenuBackgroundMusic.mp3")
-@onready var DUNGEON_TRACK = ""
+@onready var DUNGEON_TRACK = preload("res://Assets/Music/DungeonBackgroundMusic.mp3")
 @onready var SHOP_TRACK = ""
 @onready var VICTORY_TRACK = ""
 @onready var GAME_OVER_TRACK = ""
 
-var current_track = MENU_TRACK
-
-func _ready() -> void:
-	change_music()
-
-func change_music() -> void:
-	if stream == current_track && self.playing:
+func change_music(new_track: String) -> void:
+	if new_track == null:
 		return
-	stream = MENU_TRACK
+	match new_track:
+		"dungeon":
+			if stream != DUNGEON_TRACK:
+				stream = DUNGEON_TRACK
+		"menu":
+			if stream != MENU_TRACK:
+				stream = MENU_TRACK
+		
 	play()
