@@ -140,7 +140,7 @@ func get_entity_stats(_type: String) -> Array:
 		"raider":
 			return [10, randi_range(3, 4), 0, ["rally", "raider_axe_throw", "shoot_bolt"]]	
 		"mega_knight": 
-			return [80, 3, 0, ["intermediate_strike", "chivalry", "mega_heal"]]
+			return [60, 3, 0, ["intermediate_strike", "chivalry", "mega_heal"]]
 		
 		#SWAMP
 		"goblin":
