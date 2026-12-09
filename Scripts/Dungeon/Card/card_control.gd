@@ -86,7 +86,7 @@ var card_def: Dictionary = {
 	"poison_potion": ["attack", 1.5, "throw a potion at an enemy dealing 1.5x and giving the target poison for 3 turns", "enemy", "alchemist", false],
 	
 	### DRUID ###
-	"thorny_vines": ["attack", .75, "Ensnare an enemy in vines dealing .75x dmg and skipping their next turn", "enemy", "druid", true],
+	"thorny_vines": ["attack", .75, "Attempt to ensnare an enemy in vines dealing .75x dmg and skipping their next turn", "enemy", "druid", true],
 	"petals_of_vitality": ["heal", 1.3, "Heal a party member for 30% of their max health", "ally", "druid", false],
 	"gaia_blessing": ["buff", 1.3, "Increase your entire parties dmg by 30% for 1 turns", "all_allies", "druid", false],
 	
