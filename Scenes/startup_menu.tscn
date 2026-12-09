@@ -4,7 +4,6 @@
 [ext_resource type="Shader" uid="uid://btswnx02b4ysd" path="res://Assets/Shaders/scroll.gdshader" id="2_767sg"]
 [ext_resource type="Texture2D" uid="uid://deyeqe180dbwk" path="res://Assets/KeyArt/MainMenuBackground.png" id="2_gpcx3"]
 [ext_resource type="Texture2D" uid="uid://bdd50weocwk7q" path="res://Assets/KeyArt/TitleCard.png" id="2_hcp74"]
-[ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="5_767sg"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="5_e64ib"]
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="6_mrfl2"]
 [ext_resource type="AudioStream" uid="uid://ew54084rhehu" path="res://Assets/SFX/Honk.mp3" id="7_dj0l8"]
@@ -69,15 +68,14 @@ theme_override_fonts/font = ExtResource("5_e64ib")
 theme_override_font_sizes/font_size = 32
 text = "Options"
 
-[node name="pauseUI" type="CanvasLayer" parent="MenuUI/MenuButtonUI/OptionsMenu" unique_id=818096593 node_paths=PackedStringArray("target_texture_rect")]
+[node name="pauseUI" type="CanvasLayer" parent="MenuUI/MenuButtonUI/OptionsMenu" unique_id=818096593]
 process_mode = 3
-script = ExtResource("5_767sg")
-target_texture_rect = NodePath("../../../../MenuBackground")
 
 [node name="ButtonClick" type="AudioStreamPlayer2D" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" unique_id=1895314966]
 unique_name_in_owner = true
 stream = ExtResource("6_mrfl2")
 volume_db = -8.125
+bus = &"SFX"
 
 [node name="optionsMenu" type="Panel" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" unique_id=2013997196]
 visible = false
@@ -109,8 +107,8 @@ offset_top = 99.0
 offset_right = 158.0
 offset_bottom = 161.0
 scale = Vector2(2, 2)
-text = "Resume
-"
+theme_override_fonts/font = ExtResource("5_e64ib")
+text = "Back"
 
 [node name="musicSlider" type="HSlider" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel" unique_id=2113589230]
 layout_mode = 0
@@ -143,6 +141,7 @@ offset_top = 254.0
 offset_right = 158.0
 offset_bottom = 316.0
 scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("5_e64ib")
 text = "Music Volume"
 
 [node name="optionsLabel" type="Label" parent="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel" unique_id=1069532062]
@@ -152,6 +151,7 @@ offset_top = -17.0
 offset_right = 328.0
 offset_bottom = 55.0
 scale = Vector2(1.25, 1.25)
+theme_override_fonts/font = ExtResource("5_e64ib")
 theme_override_font_sizes/font_size = 52
 text = "OPTIONS"
 horizontal_alignment = 1
@@ -163,6 +163,7 @@ offset_top = 409.0
 offset_right = 158.0
 offset_bottom = 471.0
 scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("5_e64ib")
 text = "SFX Volume"
 
 [node name="QuitGame" type="Button" parent="MenuUI/MenuButtonUI" unique_id=1615531946]
@@ -187,12 +188,17 @@ unique_name_in_owner = true
 position = Vector2(-1071, -101)
 stream = ExtResource("7_dj0l8")
 max_polyphony = 5
+bus = &"SFX"
 
 [connection signal="pressed" from="MenuUI/MenuButtonUI/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="." method="_on_options_menu_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_options_menu_pressed"]
+[connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/ResumeButton2" to="." method="_on_resume_button_2_pressed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/ResumeButton2" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_resume_button_2_pressed"]
+[connection signal="value_changed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/musicSlider" to="." method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/musicSlider" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/sfxSlider" to="." method="_on_sfx_slider_value_changed"]
 [connection signal="value_changed" from="MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu/Panel/sfxSlider" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_sfx_slider_value_changed"]
 [connection signal="pressed" from="MenuUI/MenuButtonUI/QuitGame" to="." method="_on_quit_game_pressed"]
+[connection signal="pressed" from="toggleTime" to="." method="_on_toggle_time_pressed"]
 [connection signal="pressed" from="toggleTime" to="MenuUI/MenuButtonUI/OptionsMenu/pauseUI" method="_on_toggle_time_pressed"]

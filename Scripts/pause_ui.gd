@@ -1,6 +1,5 @@
 extends CanvasLayer
 
-
 @export var target_texture_rect: TextureRect
 @onready var pause_menu = $pauseMenu
 @onready var options_menu = $optionsMenu
@@ -29,8 +28,9 @@ func toggle_pause():
 	pause_menu.visible = true
 	options_menu.visible = false
 		
-
 func _on_resume_button_pressed() -> void:
+	if get_tree().paused == true:
+		get_tree().paused = false
 	SFX.play()
 	pause_menu.visible = false
 	
@@ -47,11 +47,11 @@ func _on_options_pressed() -> void:
 func _on_resume_button_2_pressed() -> void:
 	SFX.play()
 	options_menu.visible = false
+	pause_menu.visible = true
 
 func _on_options_menu_pressed() -> void:
 	SFX.play()
 	options_menu.visible = true
-
 
 func _on_music_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(value))

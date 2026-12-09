@@ -38,9 +38,11 @@ script = ExtResource("1_wyj0u")
 
 [node name="EnterDungeon" type="AudioStreamPlayer2D" parent="." unique_id=1029230167]
 stream = ExtResource("2_shds7")
+bus = &"SFX"
 
 [node name="ClickCard" type="AudioStreamPlayer2D" parent="." unique_id=1624124784]
 stream = ExtResource("2_li5hr")
+bus = &"SFX"
 
 [node name="Background" type="ColorRect" parent="." unique_id=1204809646]
 layout_mode = 0

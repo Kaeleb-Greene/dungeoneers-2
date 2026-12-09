@@ -167,7 +167,7 @@ func get_entity_stats(_type: String) -> Array:
 		
 		#CURSED TOMB
 		"pharaoh":
-			return [9, 2, 0, ["call_of_the_tomb", "call_of_the_tomb", "call_of_the_tomb"]]
+			return [9, 2, 0, ["call_of_the_tomb", "sacrificial_tomb", "intermediate_strike"]]
 		"mummy":
 			return [4, 2, 0, ["weak_strike", "weak_strike", "weak_strike"]]
 		"scarab_beetle":

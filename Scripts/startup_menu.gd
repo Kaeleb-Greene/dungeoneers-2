@@ -1,23 +1,41 @@
 extends Control
 
-const TRANSITIONS = preload("res://Scripts/Control/transition.gd")
+var transitions = preload("res://Scripts/Control/transition.gd").new()
 
-@onready var SFX = $ButtonClick
+@export var target_texture_rect: TextureRect
+@onready var options_menu = $MenuUI/MenuButtonUI/OptionsMenu/pauseUI/optionsMenu
 
-var transitions := TRANSITIONS.new()
+var background_Day: bool = false
+var backgroundDay: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground-Day.png")
+var backgroundNight: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground.png")
+@onready var SFX = get_node("MenuUI/MenuButtonUI/OptionsMenu/pauseUI/ButtonClick")
+@onready var SFXHonk: AudioStreamPlayer2D = %HonkButton
 
-func _on_start_game_pressed() -> void:
+func _on_toggle_time_pressed() -> void:
+	SFX.play()
+	SFXHonk.play()
+	background_Day = !background_Day
+	if background_Day:
+		target_texture_rect.texture = backgroundDay
+	else:
+		target_texture_rect.texture = backgroundNight
 
-	await get_tree().create_timer(0.15).timeout
-	transitions.go_to_character_selection(get_tree())
+func _on_resume_button_2_pressed() -> void:
+	SFX.play()
+	options_menu.visible = false
 
 func _on_options_menu_pressed() -> void:
-	pass
+	SFX.play()
+	options_menu.visible = true
+
+func _on_music_slider_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(value))
+
+func _on_sfx_slider_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(value))
+
+func _on_start_game_pressed() -> void:
+	transitions.go_to_character_selection(get_tree())
 
 func _on_quit_game_pressed() -> void:
-	await get_tree().create_timer(0.25).timeout
-	get_tree().quit()
-
-func _on_exit_pressed() -> void:
-	await get_tree().create_timer(0.25).timeout
 	get_tree().quit()
