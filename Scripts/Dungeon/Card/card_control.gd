@@ -469,6 +469,22 @@ func get_inspection_data(card_key: String) -> Dictionary:
 		"lines": lines
 	}
 
+func check_modifier_application(character: Node, tag: StringName):
+	if !is_instance_valid(character):
+		push_error("Invalid Character when doing mod check")
+		return
+	
+	if !is_in_group("Party") && !is_in_group("Enemy"):
+		push_error("Character not in active group")
+		return
+		
+	for i in character.modifiers:
+		var mod = character.modifiers[i]
+		var mod_value: float
+		
+		if mod.get("id") == tag:
+			mod_value = mod.get("value")
+
 func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[Node], all_party: Array[Node]) -> bool:
 	var card_type: String = get_card_type(card_key)
 	var effect_value: float = get_card_value(card_key)
@@ -837,6 +853,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						
 					"dwarven_plating":
 						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 1, -1, owner)
+						check_modifier_application(target, &"defense_bonus")
 						applied = true
 					
 					"self_improvement":

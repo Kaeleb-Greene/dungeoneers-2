@@ -244,6 +244,7 @@ func get_next_character() -> Node:
 	
 	#Loop logic, return to start if we have exceeded the total number of values in turn_queue
 	if (current_index == -1):
+		
 		return turn_queue[0]
 	
 	#increment by one from the current_index 
@@ -296,10 +297,14 @@ func start_current_turn():
 	#PLAYER TURN
 	if active_character.is_in_group("Party"):
 		CONTROL.set_hand(active_character.cards)
+		for i in CONTROL.hand_cards:
+			i.visible = true
 		combat_state = CombatState.PLAYER_INPUT
 	
 	#ENEMY TURN
 	elif active_character.is_in_group("Enemy"):
+		for i in CONTROL.hand_cards:
+			i.visible = false
 		combat_state = CombatState.ENEMY_DELAY
 		enemy_turn_timer.start()
 		
@@ -422,6 +427,9 @@ func _on_inspectable_mouse_entered(character: Node) -> void:
 	
 func _on_inspectable_mouse_exited(character: Node) -> void:
 	if currently_hovered != character:
+		info_tooltip.hide_info()
+		currently_hovered = character
+		info_tooltip.show_info(character.get_inspection_data())
 		return
 		
 	currently_hovered = null
