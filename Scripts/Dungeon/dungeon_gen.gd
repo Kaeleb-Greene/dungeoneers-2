@@ -113,9 +113,9 @@ func get_entity_stats(_type: String) -> Array:
 	match (_type):
 		#region PARTY
 		"knight":
-			return [16, 3, 0.3, {"mighty_blow": 1, "swordsmanship": 1, "knights_defense": 1}]
+			return [20, 3, 0.2, {"mighty_blow": 1, "swordsmanship": 1, "knights_defense": 1}]
 		"dwarf":
-			return [14, 3, 0.2, {"explosive": 1, "dwarven_weaponry": 1, "dwarven_plating": 1}]
+			return [14, 3, 0.3, {"explosive": 1, "dwarven_weaponry": 1, "dwarven_plating": 1}]
 		"barbarian":
 			return [18, 3, 0.1, {"enrage": 1, "taunt": 1, "drunken_rage": 1}]
 		"necromancer":
@@ -133,7 +133,7 @@ func get_entity_stats(_type: String) -> Array:
 		"cleric":
 			return [14, 2, 0, {"blessing": 1, "heavenly_blow": 1, "heavenly_blessing": 1}]
 		"landon":
-			return [20, 5, 0.1, {"study_time": 1, "self_improvement": 1, "student_enrollment": 1}]
+			return [18, 5, 0.1, {"study_time": 1, "self_improvement": 1, "student_enrollment": 1}]
 		"druid":
 			return [14, 2, 0.1, {"thorny_vines": 1, "petals_of_vitality": 1, "gaia_blessing": 1}]
 			
@@ -147,11 +147,11 @@ func get_entity_stats(_type: String) -> Array:
 		
 		#CRYPT
 		"skeleton":
-			return [4, 2, 0, {"shoot_arrow": 1}]
+			return [6, 2, 0, {"shoot_arrow": 1}]
 		"zombie":
-			return [6, 2, 0, {"bite": 1}]
+			return [8, 2, 0, {"bite": 1}]
 		"raider":
-			return [10, randi_range(3, 4), 0, {"rally": 2, "raider_axe_throw": 3, "shoot_bolt": 4}]	
+			return [12, randi_range(3, 4), 0, {"rally": 2, "raider_axe_throw": 3, "shoot_bolt": 4}]	
 		"mega_knight": 
 			return [60, 3, 0, {"intermediate_strike": 4, "chivalry": 2, "mega_heal": 1}]
 		
@@ -191,7 +191,7 @@ func get_entity_stats(_type: String) -> Array:
 			
 		#HELLSCAPE
 		"flying_demon":
-			return [9, 2, 0, {"hot_rain": 2, "wimp": 4, "ashes": 1}]
+			return [10, 2, 0, {"hot_rain": 2, "wimp": 4, "ashes": 1}]
 		"fire_imp":
 			return [4, 2, 0, {"intermediate_strike": 1}]
 		"lava_frog":
@@ -203,11 +203,11 @@ func get_entity_stats(_type: String) -> Array:
 		
 		#FROZEN CAVERN
 		"frost_troll":
-			return [9, 2, 0, {"even_temper": 2, "dominating_presence": 1, "frozen_fist": 4}]
+			return [18, 2, 0, {"even_temper": 2, "dominating_presence": 1, "frozen_fist": 4}]
 		"mammoth":
 			return [30, randi_range(2, 3), 0, {"triumphate_cry": 2, "frozen_stomp": 4, "mobile_fortress": 1}]
 		"sabertooth_tiger":
-			return [18, randi_range(3,4), 0, {"mirage": 2, "cold_blooded": 2, "frozen_fangs": 4}]
+			return [12, randi_range(3,4), 0, {"mirage": 2, "cold_blooded": 2, "frozen_fangs": 4}]
 		"mirage":
 			return [1, 0, 0, {"null": 1}]
 		"yeti":
