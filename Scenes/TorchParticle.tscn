@@ -10,14 +10,14 @@ _data = [Vector2(0, 0.5), 0.0, 0.0, 0, 1, Vector2(1, 0.5), 0.0, 0.0, 1, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_icg10"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(0.78, 0.11699998, 0, 1, 0.77, 0.30107, 0.100099996, 1, 0.09, 0.09, 0.09, 1)
+offsets = PackedFloat32Array(0.08609272, 0.37748346, 1)
+colors = PackedColorArray(0.78, 0.50699997, 0, 1, 0.77, 0.133595, 0.100099996, 1, 0, 0, 0, 1)
 
 [node name="Area2D" type="Area2D" unique_id=1064725095]
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=20913162]
 amount = 100
-lifetime = 0.5
+lifetime = 0.45
 preprocess = 0.5
 speed_scale = 0.3
 randomness = 0.1
