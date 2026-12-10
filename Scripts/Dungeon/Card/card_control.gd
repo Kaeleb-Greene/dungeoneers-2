@@ -58,7 +58,7 @@ var card_def: Dictionary = {
 	"magical_field": ["buff", 1, "Shield yourself or an ally in a magical bubble for 1 turn that reflects all incoming attack", "ally", "wizard", false],
 	
 	### ARCHER ###
-	"arrow_barrage": ["attack", .25, "Rain down arrows on the enemy with a 30% chance to deal 2x dmg on each enemy. Else: 1.25x damage", "all_enemies", "archer", true],
+	"arrow_barrage": ["attack", .25, "Rain down arrows on the enemy with a 20% chance to deal 2x dmg on each enemy. Else: 1.25x damage", "all_enemies", "archer", true],
 	"longshot": ["attack", 2, "Draw your bow back for a heavy shot dealing 2x dmg", "enemy", "archer", false],
 	"freeze_arrow": ["attack", 1, "Does 1x dmg, 25% chance to freeze the enemy for their next turn", "enemy", "archer", false],
 	
@@ -559,7 +559,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						damage_applied = true
 							
 					"arrow_barrage":
-						if random <= 30: #30% chance
+						if random <= 20: #20% chance
 							base_damage = owner.stats[1] * (effect_value*8) #2x
 						else:
 							base_damage = owner.stats[1] * (effect_value*5) #1.25x

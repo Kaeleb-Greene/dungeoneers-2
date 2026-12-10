@@ -449,6 +449,7 @@ shadow_filter = 1
 shadow_filter_smooth = 2.5
 shadow_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_5xp22")
+texture_scale = 1.5
 script = ExtResource("7_tyrku")
 
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade3" to="characterStats" method="_on_ability_upgrade_1_pressed"]

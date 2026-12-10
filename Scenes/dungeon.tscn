@@ -239,7 +239,7 @@ wait_time = 0.05
 one_shot = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=764183169]
-color = Color(0.63866097, 0.6386611, 0.63866085, 1)
+color = Color(0.43, 0.43, 0.43, 1)
 
 [node name="LightController" type="Node2D" parent="." unique_id=1687381059]
 
@@ -259,7 +259,7 @@ position = Vector2(-0.14544678, 0.05633545)
 color = Color(1, 0.49803922, 0.30588236, 1)
 shadow_enabled = true
 shadow_filter = 1
-shadow_filter_smooth = 2.5
+shadow_filter_smooth = 0.5
 shadow_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_ixqhf")
 texture_scale = 1.5
