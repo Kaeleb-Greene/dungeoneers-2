@@ -13,12 +13,15 @@
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="8_203el"]
 [ext_resource type="AudioStream" uid="uid://dnecpnhe7w4hk" path="res://Assets/SFX/IntermediateStrike.mp3" id="8_tr666"]
 [ext_resource type="AudioStream" uid="uid://cnf3hl5a0axn0" path="res://Assets/SFX/HeavyStrike.mp3" id="9_eoyr6"]
+[ext_resource type="Texture2D" uid="uid://drdo6vsslada7" path="res://Assets/KeyArt/torchHead.png" id="10_aqmfk"]
 [ext_resource type="AudioStream" uid="uid://dp0r4a46bcmje" path="res://Assets/SFX/Healing.mp3" id="10_x01mf"]
+[ext_resource type="PackedScene" uid="uid://u3roe1kxxlwy" path="res://Scenes/TorchParticle.tscn" id="11_cqf22"]
 [ext_resource type="AudioStream" uid="uid://bmg8tngnma7hk" path="res://Assets/SFX/Parry.mp3" id="11_ocu3a"]
 [ext_resource type="AudioStream" uid="uid://cguw85jlo5k" path="res://Assets/SFX/ArrowStrike.mp3" id="12_oqkf0"]
 [ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="13_7qtdt"]
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="14_eoyr6"]
 [ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="14_tr666"]
+[ext_resource type="AudioStream" uid="uid://vrwm3j8qplst" path="res://Assets/SFX/mouse-squeak.mp3" id="22_cyw20"]
 
 [sub_resource type="Animation" id="Animation_7qtdt"]
 length = 0.001
@@ -81,14 +84,6 @@ _data = {
 &"game_over_fade_in": SubResource("Animation_cqf22")
 }
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7qtdt"]
-light_mode = 1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ocu3a"]
-bg_color = Color(0.12941177, 0.12941177, 0.12941177, 0.7490196)
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oqkf0"]
 light_mode = 1
 
@@ -120,6 +115,8 @@ width = 512
 height = 512
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyw20"]
 
 [node name="Dungeon" type="Node2D" unique_id=1683826129]
 script = ExtResource("1_oavya")
@@ -175,14 +172,6 @@ mouse_filter = 2
 z_index = 2
 position = Vector2(0, 24)
 
-[node name="CounterBack" type="Panel" parent="HUD" unique_id=740712085]
-material = SubResource("CanvasItemMaterial_7qtdt")
-offset_left = -136.0
-offset_top = -360.0
-offset_right = 136.0
-offset_bottom = -244.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_ocu3a")
-
 [node name="HandFlair" type="Sprite2D" parent="HUD" unique_id=628289705]
 z_index = 1
 material = SubResource("CanvasItemMaterial_oqkf0")
@@ -205,9 +194,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -57.5
-offset_top = -36.0
+offset_top = -35.75
 offset_right = -3.5
-offset_bottom = -6.0
+offset_bottom = -5.75
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("6_oqkf0")
@@ -240,7 +229,7 @@ script = SubResource("GDScript_t83ds")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=759659790]
 z_index = -99
-position = Vector2(0, -12)
+position = Vector2(0, -24)
 scale = Vector2(4, 4)
 texture = ExtResource("4_l3tba")
 
@@ -254,24 +243,47 @@ color = Color(0.63866097, 0.6386611, 0.63866085, 1)
 
 [node name="LightController" type="Node2D" parent="." unique_id=1687381059]
 
-[node name="PointLight2D" type="PointLight2D" parent="LightController" unique_id=132211921]
-position = Vector2(-299, -311)
+[node name="torchRightTexture" type="TextureRect" parent="LightController" unique_id=830003607]
+z_index = 1
+offset_left = 326.0
+offset_top = -248.0
+offset_right = 378.0
+offset_bottom = -204.0
+texture = ExtResource("10_aqmfk")
+
+[node name="torchRight" parent="LightController" unique_id=630777748 instance=ExtResource("11_cqf22")]
+position = Vector2(352.14545, -238.05634)
+
+[node name="torchRightLight" type="PointLight2D" parent="LightController/torchRight" unique_id=2117355028]
+position = Vector2(-0.14544678, 0.05633545)
 color = Color(1, 0.49803922, 0.30588236, 1)
 shadow_enabled = true
 shadow_filter = 1
 shadow_filter_smooth = 2.5
 shadow_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_ixqhf")
+texture_scale = 1.5
 script = ExtResource("8_203el")
 
-[node name="PointLight2D2" type="PointLight2D" parent="LightController" unique_id=1861969418]
-position = Vector2(304, -299)
+[node name="torchLeftTexture" type="TextureRect" parent="LightController" unique_id=557396471]
+z_index = 1
+offset_left = -378.0
+offset_top = -248.0
+offset_right = -326.0
+offset_bottom = -204.0
+texture = ExtResource("10_aqmfk")
+
+[node name="torchLeft" parent="LightController" unique_id=1064725095 instance=ExtResource("11_cqf22")]
+position = Vector2(-352, -238)
+
+[node name="torchLeftLight" type="PointLight2D" parent="LightController/torchLeft" unique_id=132211921]
 color = Color(1, 0.49803922, 0.30588236, 1)
-energy = 1.25
 shadow_enabled = true
 shadow_filter = 1
 shadow_filter_smooth = 2.5
+shadow_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_ixqhf")
+texture_scale = 1.5
 script = ExtResource("8_203el")
 
 [node name="WeakStrike" type="AudioStreamPlayer2D" parent="." unique_id=80545221]
@@ -469,6 +481,17 @@ scale = Vector2(2, 2)
 theme_override_fonts/font = ExtResource("6_oqkf0")
 text = "SFX Volume"
 
+[node name="mouseHole" type="Button" parent="pauseUI" unique_id=1007423224]
+offset_left = 10.0
+offset_top = -140.0
+offset_right = 26.0
+offset_bottom = -120.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cyw20")
+
+[node name="mouse" type="AudioStreamPlayer2D" parent="pauseUI/mouseHole" unique_id=1491488983]
+stream = ExtResource("22_cyw20")
+volume_db = 20.0
+
 [connection signal="timeout" from="HitStopTimer" to="." method="_on_hit_stop_timer_timeout"]
 [connection signal="pressed" from="pauseUI/pauseMenu/Panel/Options" to="pauseUI" method="_on_options_pressed"]
 [connection signal="pressed" from="pauseUI/pauseMenu/Panel/Exit" to="pauseUI" method="_on_exit_pressed"]
@@ -476,6 +499,7 @@ text = "SFX Volume"
 [connection signal="pressed" from="pauseUI/optionsMenu/Panel/ResumeButton2" to="pauseUI" method="_on_resume_button_2_pressed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/musicSlider" to="pauseUI" method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/sfxSlider" to="pauseUI" method="_on_sfx_slider_value_changed"]
+[connection signal="pressed" from="pauseUI/mouseHole" to="HUD" method="_on_mouse_hole_pressed"]
 
 [editable path="InfoToolTip"]
 [editable path="HUD"]

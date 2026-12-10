@@ -6,6 +6,7 @@ var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
 @onready var CAMERA = get_node("../Camera2D")
 @onready var hand: Node = $Hand
 @onready var tooltip = get_node("../InfoToolTip")
+@onready var squeak: AudioStreamPlayer2D = $"../mouseHole/mouse"
 
 const card_scene = preload("res://Scenes/dungeon_card.tscn")
 const COLLISION_MASK_CARD = 1
@@ -1149,3 +1150,6 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.add_modifier(&"draconic_trap", &"outgoing_damage", target.stats[1], 2, 2, owner)
 						applied = true
 	return applied
+
+func _on_mouse_hole_pressed() -> void:
+	squeak.play()
