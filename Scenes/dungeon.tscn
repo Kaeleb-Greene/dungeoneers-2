@@ -11,6 +11,7 @@
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="6_oqkf0"]
 [ext_resource type="AudioStream" uid="uid://cleio2im10uym" path="res://Assets/SFX/WeakStrike.mp3" id="7_4qg0q"]
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="8_203el"]
+[ext_resource type="FontFile" uid="uid://djj6uhym8v16x" path="res://Assets/Fonts/PixeloidMono.ttf" id="8_pkfph"]
 [ext_resource type="AudioStream" uid="uid://dnecpnhe7w4hk" path="res://Assets/SFX/IntermediateStrike.mp3" id="8_tr666"]
 [ext_resource type="AudioStream" uid="uid://cnf3hl5a0axn0" path="res://Assets/SFX/HeavyStrike.mp3" id="9_eoyr6"]
 [ext_resource type="Texture2D" uid="uid://drdo6vsslada7" path="res://Assets/KeyArt/torchHead.png" id="10_aqmfk"]
@@ -93,6 +94,9 @@ light_mode = 1
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cqf22"]
 light_mode = 1
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cyw20"]
+light_mode = 1
+
 [sub_resource type="GDScript" id="GDScript_t83ds"]
 script/source = "extends Node2D
 
@@ -119,6 +123,7 @@ fill_from = Vector2(0.5, 0.5)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyw20"]
 
 [node name="Dungeon" type="Node2D" unique_id=1683826129]
+y_sort_enabled = true
 script = ExtResource("1_oavya")
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=2041099238]
@@ -182,27 +187,117 @@ texture = ExtResource("4_tr666")
 [node name="floorHUD" type="Sprite2D" parent="HUD" unique_id=540896484]
 z_index = 10
 material = SubResource("CanvasItemMaterial_ocu3a")
-position = Vector2(0, -296)
+position = Vector2(0, -274)
 scale = Vector2(4, 4)
 texture = ExtResource("4_ocu3a")
 
 [node name="floorCounter" type="Label" parent="HUD/floorHUD" unique_id=170743794]
 material = SubResource("CanvasItemMaterial_cqf22")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -57.5
-offset_top = -35.75
-offset_right = -3.5
-offset_bottom = -5.75
+anchors_preset = -1
+anchor_left = 0.4375
+anchor_top = 0.4375
+anchor_right = 0.4375
+anchor_bottom = 0.4375
+offset_left = -87.0
+offset_top = -28.34375
+offset_right = -23.0
+offset_bottom = -3.34375
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("6_oqkf0")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 17
 text = "00"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="biomeDisplay" type="Label" parent="HUD/floorHUD" unique_id=807635219]
+material = SubResource("CanvasItemMaterial_cyw20")
+offset_left = -60.0
+offset_top = -23.5
+offset_right = 60.0
+offset_bottom = -5.5
+theme_override_fonts/font = ExtResource("6_oqkf0")
+theme_override_font_sizes/font_size = 9
+text = "Enchanted Library"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="HUD" unique_id=645325669]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 339.0
+offset_top = 271.0
+offset_right = 619.0
+offset_bottom = 360.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HUD/Panel" unique_id=1919445320]
+z_index = 9
+custom_minimum_size = Vector2(278, 90)
+layout_mode = 0
+offset_top = -2.0
+offset_right = 287.0
+offset_bottom = 88.0
+horizontal_scroll_mode = 0
+
+[node name="GridContainer" type="GridContainer" parent="HUD/Panel/ScrollContainer" unique_id=1688740248]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(20, 500)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Panel/ScrollContainer/GridContainer" unique_id=345277846]
+z_index = 3
+z_as_relative = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pkfph")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="HUD/Panel/ScrollContainer/GridContainer" unique_id=1803542650]
+z_index = 3
+z_as_relative = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pkfph")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="HUD/Panel/ScrollContainer/GridContainer" unique_id=1021035219]
+z_index = 3
+z_as_relative = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pkfph")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="HUD/Panel/ScrollContainer/GridContainer" unique_id=1264743201]
+z_index = 3
+z_as_relative = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pkfph")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="HUD/Panel/ScrollContainer/GridContainer" unique_id=1172580988]
+z_index = 3
+z_as_relative = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pkfph")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="HUD/Panel/ScrollContainer/GridContainer" unique_id=619943116]
+z_index = 3
+z_as_relative = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pkfph")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label7" type="Label" parent="HUD/Panel/ScrollContainer/GridContainer" unique_id=2116284897]
+z_index = 3
+z_as_relative = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pkfph")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=696356979]
 script = ExtResource("4_dcl0p")
@@ -239,7 +334,7 @@ wait_time = 0.05
 one_shot = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=764183169]
-color = Color(0.63866097, 0.6386611, 0.63866085, 1)
+color = Color(0.43, 0.43, 0.43, 1)
 
 [node name="LightController" type="Node2D" parent="." unique_id=1687381059]
 
@@ -259,10 +354,10 @@ position = Vector2(-0.14544678, 0.05633545)
 color = Color(1, 0.49803922, 0.30588236, 1)
 shadow_enabled = true
 shadow_filter = 1
-shadow_filter_smooth = 2.5
+shadow_filter_smooth = 0.5
 shadow_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_ixqhf")
-texture_scale = 1.5
+texture_scale = 1.75
 script = ExtResource("8_203el")
 
 [node name="torchLeftTexture" type="TextureRect" parent="LightController" unique_id=557396471]
@@ -283,7 +378,7 @@ shadow_filter = 1
 shadow_filter_smooth = 2.5
 shadow_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_ixqhf")
-texture_scale = 1.5
+texture_scale = 1.75
 script = ExtResource("8_203el")
 
 [node name="WeakStrike" type="AudioStreamPlayer2D" parent="." unique_id=80545221]
@@ -356,7 +451,7 @@ theme_override_fonts/font = ExtResource("6_oqkf0")
 text = "Options
 "
 
-[node name="Exit" type="Button" parent="pauseUI/pauseMenu/Panel" unique_id=779157031]
+[node name="Exit2" type="Button" parent="pauseUI/pauseMenu/Panel" unique_id=505289865]
 layout_mode = 0
 offset_left = 18.0
 offset_top = 529.0
@@ -364,7 +459,7 @@ offset_right = 158.0
 offset_bottom = 591.0
 scale = Vector2(2, 2)
 theme_override_fonts/font = ExtResource("6_oqkf0")
-text = "Exit
+text = "Exit Dungeon
 "
 
 [node name="ResumeButton" type="Button" parent="pauseUI/pauseMenu/Panel" unique_id=1028866459]
@@ -380,15 +475,13 @@ text = "Resume
 
 [node name="Label" type="Label" parent="pauseUI/pauseMenu/Panel" unique_id=329869414]
 layout_mode = 0
-offset_left = -55.99997
-offset_top = -21.0
-offset_right = 223.33337
-offset_bottom = 74.0
+offset_right = 212.66669
+offset_bottom = 81.0
 scale = Vector2(1.5, 1.5)
 theme_override_fonts/font = ExtResource("6_oqkf0")
 theme_override_font_sizes/font_size = 52
 text = "PAUSE"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="optionsMenu" type="Panel" parent="pauseUI" unique_id=773617723]
@@ -461,15 +554,15 @@ text = "Music Volume"
 
 [node name="optionsLabel" type="Label" parent="pauseUI/optionsMenu/Panel" unique_id=369329170]
 layout_mode = 0
-offset_left = -122.0
-offset_top = -17.0
-offset_right = 328.0
-offset_bottom = 55.0
+offset_left = 3.500023
+offset_right = 258.69998
+offset_bottom = 66.39998
 scale = Vector2(1.25, 1.25)
 theme_override_fonts/font = ExtResource("6_oqkf0")
-theme_override_font_sizes/font_size = 52
+theme_override_font_sizes/font_size = 45
 text = "OPTIONS"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="sfxVolumeLabel" type="Label" parent="pauseUI/optionsMenu/Panel" unique_id=1952813909]
 layout_mode = 0
@@ -481,25 +574,30 @@ scale = Vector2(2, 2)
 theme_override_fonts/font = ExtResource("6_oqkf0")
 text = "SFX Volume"
 
-[node name="mouseHole" type="Button" parent="pauseUI" unique_id=1007423224]
+[node name="mouseEasterEgg" type="CanvasLayer" parent="." unique_id=250064988]
+
+[node name="mouse" type="AudioStreamPlayer2D" parent="mouseEasterEgg" unique_id=1491488983]
+position = Vector2(10, -140)
+stream = ExtResource("22_cyw20")
+volume_db = 20.0
+
+[node name="mouseHole" type="Button" parent="mouseEasterEgg/mouse" unique_id=1007423224]
+top_level = true
+z_index = 15
 offset_left = 10.0
 offset_top = -140.0
 offset_right = 26.0
 offset_bottom = -120.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_cyw20")
 
-[node name="mouse" type="AudioStreamPlayer2D" parent="pauseUI/mouseHole" unique_id=1491488983]
-stream = ExtResource("22_cyw20")
-volume_db = 20.0
-
 [connection signal="timeout" from="HitStopTimer" to="." method="_on_hit_stop_timer_timeout"]
 [connection signal="pressed" from="pauseUI/pauseMenu/Panel/Options" to="pauseUI" method="_on_options_pressed"]
-[connection signal="pressed" from="pauseUI/pauseMenu/Panel/Exit" to="pauseUI" method="_on_exit_pressed"]
+[connection signal="pressed" from="pauseUI/pauseMenu/Panel/Exit2" to="pauseUI" method="_on_exit_2_pressed"]
 [connection signal="pressed" from="pauseUI/pauseMenu/Panel/ResumeButton" to="pauseUI" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="pauseUI/optionsMenu/Panel/ResumeButton2" to="pauseUI" method="_on_resume_button_2_pressed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/musicSlider" to="pauseUI" method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/sfxSlider" to="pauseUI" method="_on_sfx_slider_value_changed"]
-[connection signal="pressed" from="pauseUI/mouseHole" to="HUD" method="_on_mouse_hole_pressed"]
+[connection signal="pressed" from="mouseEasterEgg/mouse/mouseHole" to="." method="_on_mouse_hole_pressed"]
 
 [editable path="InfoToolTip"]
 [editable path="HUD"]

@@ -108,11 +108,11 @@ root_node = NodePath("../Sprite2D")
 libraries/ = SubResource("AnimationLibrary_l5neg")
 
 [node name="Label" type="Label" parent="." unique_id=95070399]
-visible = false
-offset_left = -64.0
-offset_top = -72.0
-offset_right = -24.0
-offset_bottom = -49.0
+z_index = 1
+offset_left = -60.0
+offset_top = -102.0
+offset_right = -20.0
+offset_bottom = -79.0
 theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("3_6x04s")
 

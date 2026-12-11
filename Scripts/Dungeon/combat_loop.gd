@@ -7,6 +7,9 @@ const CHARACTER_SCENE = preload("res://Scenes/dungeon_character.tscn")
 var transitions = preload("res://Scripts/Control/transition.gd").new()
 var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 
+# get the sliders
+@onready var music_slider = get_node("pauseUI/optionsMenu/Panel/musicSlider")
+@onready var sfx_slider = get_node("pauseUI/optionsMenu/Panel/sfxSlider")
 
 # get the HUD and card slots
 @onready var CONTROL: Node = $HUD
@@ -14,6 +17,7 @@ var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 
 #Get the SFX
 @onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard]
+@onready var squeak: AudioStreamPlayer2D = get_node("mouseEasterEgg/mouse")
 
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip
@@ -61,6 +65,9 @@ var card_key: String
 var enemy_turn_timer: Timer
 
 func _ready() -> void:
+	music_slider.value = GameState.music_slider_value
+	sfx_slider.value = GameState.sfx_slider_value
+	
 	#Create a timer for enemy turns
 	enemy_turn_timer = Timer.new()
 	enemy_turn_timer.wait_time = 1
@@ -89,6 +96,15 @@ func init_new_room():
 		floorCount.text = "0%s" % str(GameState.current_level) 
 	else:
 		floorCount.text = str(GameState.current_level)
+	var biomeDisplay: Label = $HUD/floorHUD/biomeDisplay
+	if (GameState.current_room_type == "enchanted_library"):
+		biomeDisplay.text = "enchanted library"
+	elif (GameState.current_room_type == "cursed_tomb"):
+		biomeDisplay.text = "cursed tomb"
+	elif (GameState.current_room_type == "frozen_cavern"):
+		biomeDisplay.text = "frozen cavern"
+	else:
+		biomeDisplay.text = GameState.current_room_type
 	
 	#get the level index
 	current_level_index = GameState.current_level % 5
@@ -127,8 +143,6 @@ func spawn_party() -> void:
 				character.stats[1],
 				character.stats[2]
 			])
-			
-		GameState.current_character_stats.append([character.max_health, character.stats[1], character.stats[2]])
 		
 		#connect clicked signal from character_controller
 		var inspect_area = character.get_node("Area2D")
@@ -152,7 +166,7 @@ func spawn_party() -> void:
 func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 	#instance the summoned character scene
 	var character = null
-	
+
 	if (group == "Party"):
 		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), true, summon_type, false, summon_type, _owner)
 		
@@ -528,6 +542,11 @@ func _on_enemy_turn_timer_timeout():
 	#Check that we have selected a card
 	if (!card_key.is_empty()):
 		print(active_character.type, " played ", card_key)
+		$HUD/Panel/ScrollContainer/GridContainer/Label.text = str(active_character.type) + " played " + card_key
+
+
+
+
 		var used_card = CONTROL.use_card(enemy, card_key, target, enemy_queue, party_queue)
 		
 		if used_card == true:
@@ -875,4 +894,7 @@ func _process(_delta: float):
 		currently_hovered = null
 		info_tooltip.hide_info()
 		return
-	
+
+func _on_mouse_hole_pressed() -> void:
+	squeak.play()
+	print("test")

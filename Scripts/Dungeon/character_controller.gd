@@ -5,6 +5,9 @@ extends CharacterBody2D
 @onready var card_controller = get_node("../HUD")
 @onready var COMBAT = get_parent()
 @onready var inspect_area = $Area2D
+@onready var SFX: Array = [get_node("../WeakStrike")]
+
+var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
 
 const IDLE_POSITION_PARTY = [Vector2(-480, -96), 
 						Vector2(-352, 0), 
@@ -70,7 +73,9 @@ func _ready() -> void:
 	$Label.text = type
 
 func load_character_sprite() -> void:
-	var sprite_path: String = SPRITE_PATH + type.to_lower() + "_Character_Sheet.png"
+	var sprite_type: String = type.to_lower()
+	if sprite_type == "mirage": sprite_type = "sabertooth_tiger"
+	var sprite_path: String = SPRITE_PATH + sprite_type + "_Character_Sheet.png"
 	
 	if ResourceLoader.exists(sprite_path):
 		$Sprite2D.texture = load(sprite_path) as Texture2D
@@ -229,6 +234,21 @@ func process_modifier_duration() -> void:
 			else:
 				modifiers[i]["duration"] = duration
 
+func process_enrage_damage(damage: float, target: Node, entity_list: Array, CAMERA: Node):
+	await get_tree().create_timer(0.25).timeout
+	if (!is_instance_valid(target)):
+		return
+	var _damage_dealt: float = modifier_system.deal_damage(self, target, damage, entity_list)
+	if (!is_instance_valid(target) || target.is_queued_for_deletion()):
+		return
+	target.take_damage(_damage_dealt, false)
+	if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
+		if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
+			CAMERA.shake(10.0, 25.0)
+
+		COMBAT.hitstop(0.07)
+	SFX[0].play()
+	
 func take_damage(damage: float, critical_value: bool = false) -> void:
 	$HitFlashAnim.play("hitflash")
 	DamageNumbers.display_value(float(damage), damage_numbers.global_position, float(critical_value))
@@ -315,3 +335,7 @@ func add_card_to_character(new_card: String):
 	unlock_card(new_card)
 	if equip_card(current_hand_size+1, new_card):
 		card_controller.add_card_to_hand(new_card)
+
+func _process(_delta) -> void:
+	if is_mirage == true:
+		self.modulate = Color(1, 1, 1, 0.25)

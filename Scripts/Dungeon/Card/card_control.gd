@@ -6,7 +6,6 @@ var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
 @onready var CAMERA = get_node("../Camera2D")
 @onready var hand: Node = $Hand
 @onready var tooltip = get_node("../InfoToolTip")
-@onready var squeak: AudioStreamPlayer2D = $"../mouseHole/mouse"
 
 const card_scene = preload("res://Scenes/dungeon_card.tscn")
 const COLLISION_MASK_CARD = 1
@@ -30,11 +29,11 @@ var card_def: Dictionary = {
 	
 	### KNIGHT ###
 		"mighty_blow": ["attack", 1, "Strike a heavy blow to an enemy dealing 1.5x dmg, if target is below half hp deal 2x dmg.", "enemy", "knight", true],
-		"swordsmanship": ["buff", 1, "Parry the next attack towards you and deal 1x dmg to the Attacker, if the attackers dmg stat is higher than it fails.", "self", "knight", false],
+		"swordsmanship": ["buff", 1.5, "Parry the next attack towards you and deal 1x dmg to the Attacker, if the attackers dmg stat is higher than it fails.", "self", "knight", false],
 		"knights_defense": ["buff", 1, "Shield a party member absorbing the damage for them for 1 turn.", "other_ally", "knight", false],
 	
 	### DWARF ###
-		"explosive": ["curse", 2.0, "Build a bomb that does 2x dmg to the enemy on its next turn", "enemy", "dwarf", true],
+		"explosive": ["curse", 3.0, "Build a bomb that does 3x dmg to the enemy on its next turn", "enemy", "dwarf", true],
 		"dwarven_weaponry": ["buff", 1.3, "Increase a party members attack by 1.3x for 1 turn.", "ally", "dwarf", false],
 		"dwarven_plating": ["buff", .5, "Increase a party members defense by 50% for 1 turn", "ally", "dwarf", false],
 		
@@ -58,8 +57,8 @@ var card_def: Dictionary = {
 	"magical_field": ["buff", 1, "Shield yourself or an ally in a magical bubble for 1 turn that reflects all incoming attack", "ally", "wizard", false],
 	
 	### ARCHER ###
-	"arrow_barrage": ["attack", .25, "Rain down arrows on the enemy with a 30% chance to deal 2x dmg on each enemy. Else: 1.25x damage", "all_enemies", "archer", true],
-	"longshot": ["attack", 2, "Draw your bow back for a heavy shot dealing 2x dmg", "enemy", "archer", false],
+	"arrow_barrage": ["attack", .25, "Rain down arrows on the enemy with a 20% chance to deal 2x dmg on each enemy. Else: 1.25x damage", "all_enemies", "archer", true],
+	"longshot": ["attack", 3, "Draw your bow back for a heavy shot dealing 3x dmg", "enemy", "archer", false],
 	"freeze_arrow": ["attack", 1, "Does 1x dmg, 25% chance to freeze the enemy for their next turn", "enemy", "archer", false],
 	
 	### HUNTSMAN ###
@@ -559,7 +558,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						damage_applied = true
 							
 					"arrow_barrage":
-						if random <= 30: #30% chance
+						if random <= 20: #20% chance
 							base_damage = owner.stats[1] * (effect_value*8) #2x
 						else:
 							base_damage = owner.stats[1] * (effect_value*5) #1.25x
@@ -597,14 +596,15 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 					"enrage":
 						base_damage = owner.stats[1] * effect_value
 						
-						if random <= 30:
-							var damage_dealt: float = modifier_system.deal_damage(owner, target, base_damage, all_enemies+all_party)
-							if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
-								if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
-									CAMERA.shake(10.0, 25.0)
+						if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
+							if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
+								CAMERA.shake(10.0, 25.0)
 
-								COMBAT.hitstop(0.07)
-							target.take_damage(damage_dealt, false)
+							COMBAT.hitstop(0.07)
+						
+						if random <= 45:
+							owner.process_enrage_damage(base_damage, target, all_enemies+all_party, CAMERA)
+							
 						damage_applied = true
 					
 					"spirit_sacrifice":
@@ -1133,7 +1133,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 							if empty_slot in current_used_slots:
 								continue
 							
-							var mirage = COMBAT.spawn_summon("mirage", "Enemy")
+							var mirage = COMBAT.spawn_summon("mirage", "Enemy", owner)
 							
 							if (is_instance_valid(mirage)):
 								mirage.is_mirage = true
@@ -1167,6 +1167,3 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.add_modifier(&"draconic_trap", &"outgoing_damage", target.stats[1], 2, 2, owner)
 						applied = true
 	return applied
-
-func _on_mouse_hole_pressed() -> void:
-	squeak.play()
