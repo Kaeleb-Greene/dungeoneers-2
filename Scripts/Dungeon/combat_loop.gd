@@ -17,6 +17,7 @@ var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 
 #Get the SFX
 @onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard]
+@onready var squeak: AudioStreamPlayer2D = get_node("../mouse")
 
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip
@@ -881,4 +882,6 @@ func _process(_delta: float):
 		currently_hovered = null
 		info_tooltip.hide_info()
 		return
-	
+
+func _on_mouse_hole_pressed() -> void:
+	squeak.play()
