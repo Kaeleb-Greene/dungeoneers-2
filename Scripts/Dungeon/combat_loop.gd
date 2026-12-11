@@ -7,6 +7,9 @@ const CHARACTER_SCENE = preload("res://Scenes/dungeon_character.tscn")
 var transitions = preload("res://Scripts/Control/transition.gd").new()
 var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 
+# get the sliders
+@onready var music_slider = get_node("pauseUI/optionsMenu/Panel/musicSlider")
+@onready var sfx_slider = get_node("pauseUI/optionsMenu/Panel/sfxSlider")
 
 # get the HUD and card slots
 @onready var CONTROL: Node = $HUD
@@ -61,6 +64,9 @@ var card_key: String
 var enemy_turn_timer: Timer
 
 func _ready() -> void:
+	music_slider.value = GameState.music_slider_value
+	sfx_slider.value = GameState.sfx_slider_value
+	
 	#Create a timer for enemy turns
 	enemy_turn_timer = Timer.new()
 	enemy_turn_timer.wait_time = 1
@@ -152,7 +158,7 @@ func spawn_party() -> void:
 func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 	#instance the summoned character scene
 	var character = null
-	
+
 	if (group == "Party"):
 		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), true, summon_type, false, summon_type, _owner)
 		

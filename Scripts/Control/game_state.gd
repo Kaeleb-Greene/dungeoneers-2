@@ -9,6 +9,8 @@ var current_character_levels: Array[int] = [1, 1, 1]
 var unlocked_cards: Array = [[], [], []]	#Character 1, 2, 3
 var new_unlock_cards: Array = []
 var new_stats: Array = []
+var music_slider_value: float = 1.5
+var sfx_slider_value: float = 1.5
 
 var current_party: Array[Node] = []
 

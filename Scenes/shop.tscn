@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://d044th6buajhx" path="res://Scenes/shopkeeper.tscn" id="7_ymrm4"]
 [ext_resource type="Texture2D" uid="uid://c3uf7rkoqaje1" path="res://Assets/KeyArt/ShopMenuUI.png" id="8_s8dlv"]
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="9_5xp22"]
+[ext_resource type="AudioStream" uid="uid://dykdu8q03s34k" path="res://Assets/SFX/dragon-studio-armor-impact-from-sword-393843.mp3" id="9_k6pkm"]
 [ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="9_tyrku"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ow1eo"]
@@ -270,6 +271,11 @@ expand_icon = true
 
 [node name="PlayCard" type="AudioStreamPlayer2D" parent="." unique_id=916174529]
 stream = ExtResource("9_tyrku")
+bus = &"SFX"
+
+[node name="EnterDungeon" type="AudioStreamPlayer2D" parent="." unique_id=474207275]
+stream = ExtResource("9_k6pkm")
+bus = &"SFX"
 
 [node name="pauseUI" type="CanvasLayer" parent="." unique_id=1710339922]
 process_mode = 3
@@ -279,6 +285,7 @@ script = ExtResource("4_8kdgp")
 unique_name_in_owner = true
 stream = ExtResource("9_5xp22")
 volume_db = -8.125
+bus = &"SFX"
 
 [node name="optionsMenu" type="Panel" parent="pauseUI" unique_id=330403186]
 visible = false
