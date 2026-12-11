@@ -526,6 +526,11 @@ func _on_enemy_turn_timer_timeout():
 	#Check that we have selected a card
 	if (!card_key.is_empty()):
 		print(active_character.type, " played ", card_key)
+		$HUD/Panel/ScrollContainer/GridContainer/Label.text = str(active_character.type) + " played " + card_key
+
+
+
+
 		var used_card = CONTROL.use_card(enemy, card_key, target, enemy_queue, party_queue)
 		
 		if used_card == true:
