@@ -9,7 +9,7 @@ var hero1Character = GameState.selected_party[0]
 var hero2Character = GameState.selected_party[1]
 var hero3Character = GameState.selected_party[2]
 var rerollTokens = 1
-
+var toolTipReady = 0
 var hero1Array: Array = charAbilities.get_cards_for_class(GameState.selected_party[0])
 var hero2Array: Array = charAbilities.get_cards_for_class(GameState.selected_party[1])
 var hero3Array: Array = charAbilities.get_cards_for_class(GameState.selected_party[2])
@@ -27,17 +27,20 @@ func _ready():
 func _on_hero_1_pressed() -> void:
 	ability_menu1.text = hero1Array[5]
 	ability_menu2.text = hero1Array[6]
+	toolTipReady = 1
 
 
 func _on_hero_2_pressed() -> void:
 	ability_menu1.text = hero2Array[5]
 	ability_menu2.text = hero2Array[6]
+	toolTipReady = 1
 
 
 
 func _on_hero_3_pressed() -> void:
 	ability_menu1.text = hero3Array[5]
 	ability_menu2.text = hero3Array[6]
+	toolTipReady = 1
 
 
 func _on_reroll_pressed() -> void:
@@ -49,4 +52,21 @@ func _on_reroll_pressed() -> void:
 
 
 func _on_ability_upgrade_1_mouse_entered() -> void:
-	pass
+	if(toolTipReady == 1):
+		$ability1ToolTip.text = (charAbilities.card_def.get($abilityUpgrade1.text)[2])
+
+
+func _on_ability_upgrade_2_mouse_entered() -> void:
+	if(toolTipReady == 1):
+		$ability2ToolTip.text = (charAbilities.card_def.get($abilityUpgrade2.text)[2])
+
+
+func _on_ability_upgrade_1_mouse_exited() -> void:
+	if(toolTipReady == 1):
+		$ability1ToolTip.text = ""
+
+
+
+func _on_ability_upgrade_2_mouse_exited() -> void:
+	if(toolTipReady == 1):
+			$ability2ToolTip.text = ""

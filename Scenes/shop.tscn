@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bp347uortgpy5"]
 
+[ext_resource type="Texture2D" uid="uid://dy645lefqss8e" path="res://Assets/KeyArt/ShopKeeperSpeechBubble.png" id="1_1cyt5"]
 [ext_resource type="Script" uid="uid://b7fbg1vhs0ccs" path="res://Scripts/character_stats.gd" id="1_fgaav"]
 [ext_resource type="Script" uid="uid://0cv1xskgfvou" path="res://Scripts/shopUpgrades.gd" id="1_k6jq0"]
 [ext_resource type="Script" uid="uid://1i8qswv7jw5u" path="res://Scripts/pause_ui.gd" id="4_8kdgp"]
@@ -8,11 +9,16 @@
 [ext_resource type="Texture2D" uid="uid://sdwygerucufs" path="res://Assets/KeyArt/ShopMenu.png" id="7_s8dlv"]
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="7_tyrku"]
 [ext_resource type="PackedScene" uid="uid://d044th6buajhx" path="res://Scenes/shopkeeper.tscn" id="7_ymrm4"]
+[ext_resource type="FontFile" uid="uid://bcx78ps57q6us" path="res://Assets/Fonts/Cairopixel.ttf" id="8_0vsm1"]
 [ext_resource type="Texture2D" uid="uid://bniofsdohg7ci" path="res://Assets/Sprites/Dungeon/Environment/border Done.png" id="8_1sjcd"]
+[ext_resource type="FontFile" uid="uid://dhnd7ur2g1fsp" path="res://Assets/Fonts/Cairopixel.otf" id="8_3568l"]
 [ext_resource type="Texture2D" uid="uid://c3uf7rkoqaje1" path="res://Assets/KeyArt/ShopMenuUI.png" id="8_s8dlv"]
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="9_5xp22"]
 [ext_resource type="AudioStream" uid="uid://dykdu8q03s34k" path="res://Assets/SFX/dragon-studio-armor-impact-from-sword-393843.mp3" id="9_k6pkm"]
 [ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="9_tyrku"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m7ttk"]
+light_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ow1eo"]
 light_mode = 1
@@ -61,6 +67,13 @@ fill_from = Vector2(0.5, 0.5)
 [node name="Node2D" type="Node2D" unique_id=1430072747]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=232994957]
+
+[node name="ShopkeeperBubble" type="Sprite2D" parent="." unique_id=1434596040]
+z_index = 3
+material = SubResource("CanvasItemMaterial_m7ttk")
+position = Vector2(-200, -200)
+scale = Vector2(5.71, 5.641)
+texture = ExtResource("1_1cyt5")
 
 [node name="ShopMenu" type="Sprite2D" parent="." unique_id=121128836]
 scale = Vector2(5.7098217, 5.6406245)
@@ -188,6 +201,36 @@ theme_override_fonts/font = ExtResource("6_ow1eo")
 text = "Hero Lvl: "
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ability2ToolTip" type="Label" parent="characterStats/upgrades" unique_id=1580522812]
+z_index = 7
+custom_minimum_size = Vector2(234, 120)
+custom_maximum_size = Vector2(234, 120)
+layout_mode = 0
+offset_left = -675.0
+offset_top = 5.0
+offset_right = -441.0
+offset_bottom = 105.0
+theme_override_fonts/font = ExtResource("8_3568l")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ability1ToolTip" type="Label" parent="characterStats/upgrades" unique_id=397193660]
+z_index = 9
+custom_minimum_size = Vector2(234, 100)
+custom_maximum_size = Vector2(234, 120)
+layout_mode = 0
+offset_left = -675.0
+offset_top = 5.0
+offset_right = -441.0
+offset_bottom = 125.0
+theme_override_fonts/font = ExtResource("8_0vsm1")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="upgradeHero" type="Button" parent="characterStats" unique_id=407854011]
 layout_mode = 0
@@ -484,8 +527,11 @@ texture_scale = 1.5
 script = ExtResource("7_tyrku")
 
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade3" to="characterStats" method="_on_ability_upgrade_1_pressed"]
+[connection signal="mouse_entered" from="characterStats/upgrades/abilityUpgrade2" to="characterStats/upgrades" method="_on_ability_upgrade_2_mouse_entered"]
+[connection signal="mouse_exited" from="characterStats/upgrades/abilityUpgrade2" to="characterStats/upgrades" method="_on_ability_upgrade_2_mouse_exited"]
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade2" to="characterStats" method="_on_ability_upgrade_2_pressed"]
 [connection signal="mouse_entered" from="characterStats/upgrades/abilityUpgrade1" to="characterStats/upgrades" method="_on_ability_upgrade_1_mouse_entered"]
+[connection signal="mouse_exited" from="characterStats/upgrades/abilityUpgrade1" to="characterStats/upgrades" method="_on_ability_upgrade_1_mouse_exited"]
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade1" to="characterStats" method="_on_ability_upgrade_1_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/reroll" to="characterStats" method="_on_reroll_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/reroll" to="characterStats/upgrades" method="_on_reroll_pressed"]
