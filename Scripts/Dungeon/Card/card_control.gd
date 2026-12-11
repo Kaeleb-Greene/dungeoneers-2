@@ -30,11 +30,11 @@ var card_def: Dictionary = {
 	
 	### KNIGHT ###
 		"mighty_blow": ["attack", 1, "Strike a heavy blow to an enemy dealing 1.5x dmg, if target is below half hp deal 2x dmg.", "enemy", "knight", true],
-		"swordsmanship": ["buff", 1, "Parry the next attack towards you and deal 1x dmg to the Attacker, if the attackers dmg stat is higher than it fails.", "self", "knight", false],
+		"swordsmanship": ["buff", 1.5, "Parry the next attack towards you and deal 1x dmg to the Attacker, if the attackers dmg stat is higher than it fails.", "self", "knight", false],
 		"knights_defense": ["buff", 1, "Shield a party member absorbing the damage for them for 1 turn.", "other_ally", "knight", false],
 	
 	### DWARF ###
-		"explosive": ["curse", 2.0, "Build a bomb that does 2x dmg to the enemy on its next turn", "enemy", "dwarf", true],
+		"explosive": ["curse", 3.0, "Build a bomb that does 3x dmg to the enemy on its next turn", "enemy", "dwarf", true],
 		"dwarven_weaponry": ["buff", 1.3, "Increase a party members attack by 1.3x for 1 turn.", "ally", "dwarf", false],
 		"dwarven_plating": ["buff", .5, "Increase a party members defense by 50% for 1 turn", "ally", "dwarf", false],
 		
@@ -59,7 +59,7 @@ var card_def: Dictionary = {
 	
 	### ARCHER ###
 	"arrow_barrage": ["attack", .25, "Rain down arrows on the enemy with a 20% chance to deal 2x dmg on each enemy. Else: 1.25x damage", "all_enemies", "archer", true],
-	"longshot": ["attack", 2, "Draw your bow back for a heavy shot dealing 2x dmg", "enemy", "archer", false],
+	"longshot": ["attack", 3, "Draw your bow back for a heavy shot dealing 3x dmg", "enemy", "archer", false],
 	"freeze_arrow": ["attack", 1, "Does 1x dmg, 25% chance to freeze the enemy for their next turn", "enemy", "archer", false],
 	
 	### HUNTSMAN ###
