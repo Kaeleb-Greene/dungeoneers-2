@@ -186,7 +186,7 @@ texture = ExtResource("4_tr666")
 [node name="floorHUD" type="Sprite2D" parent="HUD" unique_id=540896484]
 z_index = 10
 material = SubResource("CanvasItemMaterial_ocu3a")
-position = Vector2(0, -280)
+position = Vector2(0, -274)
 scale = Vector2(4, 4)
 texture = ExtResource("4_ocu3a")
 
@@ -198,9 +198,9 @@ anchor_top = 0.4375
 anchor_right = 0.4375
 anchor_bottom = 0.4375
 offset_left = -91.0
-offset_top = -29.0
+offset_top = -24.9375
 offset_right = -27.0
-offset_bottom = -5.0
+offset_bottom = -1.25
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("6_oqkf0")
@@ -208,14 +208,13 @@ theme_override_font_sizes/font_size = 17
 text = "00"
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="biomeDisplay" type="Label" parent="HUD/floorHUD" unique_id=807635219]
 material = SubResource("CanvasItemMaterial_cyw20")
 offset_left = -60.0
-offset_top = -22.0
+offset_top = -20.5
 offset_right = 60.0
-offset_bottom = -4.0
+offset_bottom = -2.5
 theme_override_fonts/font = ExtResource("6_oqkf0")
 theme_override_font_sizes/font_size = 9
 text = "Enchanted Library"
