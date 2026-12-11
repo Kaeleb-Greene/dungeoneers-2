@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://j2js7qarqlqh"
-path="res://.godot/imported/Rogue_Character_Sheet.png-9dcd51da7efc63936163867631e822ae.ctex"
+path="res://.godot/imported/rogue_Character_Sheet.png-a2c28f99d59f5dd99058587086b02d6e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Characters/Rogue_Character_Sheet.png"
-dest_files=["res://.godot/imported/Rogue_Character_Sheet.png-9dcd51da7efc63936163867631e822ae.ctex"]
+source_file="res://Assets/Sprites/Characters/rogue_Character_Sheet.png"
+dest_files=["res://.godot/imported/rogue_Character_Sheet.png-a2c28f99d59f5dd99058587086b02d6e.ctex"]
 
 [params]
 

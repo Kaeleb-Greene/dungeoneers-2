@@ -3,6 +3,7 @@ const TRANSITIONS = preload("res://Scripts/Control/transition.gd")
 var transitions = TRANSITIONS.new()
 var charStats = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 
+@onready var SFX: Array = [get_node("../PlayCard"), get_node("../pauseUI/ButtonClick"), get_node("../EnterDungeon")]
 @onready var upgrade_Hero = $upgradeHero
 @onready var health_stat = $healthStat
 @onready var attackStat = $attackStat
@@ -59,6 +60,7 @@ func _process(_delta: float) -> void:
 		proceed.modulate = Color("414141")
 		
 func _on_hero_1_pressed() -> void:
+	SFX[0].play()
 	$healthStat.text = str(hero1Health)
 	$attackStat.text = str(hero1Attack)
 	$upgrades/heroLevel.text = "Hero Lvl: " + str(hero1Level)
@@ -71,10 +73,8 @@ func _on_hero_1_pressed() -> void:
 	health_stat.show()
 	attackStat.show()
 
-
-
-
 func _on_hero_2_pressed() -> void:
+	SFX[0].play()
 	$healthStat.text = str(hero2Health)
 	$attackStat.text = str(hero2Attack)
 	$upgrades/heroLevel.text = "Hero Lvl: " + str(hero2Level)
@@ -87,6 +87,7 @@ func _on_hero_2_pressed() -> void:
 	attackStat.show()
 
 func _on_hero_3_pressed() -> void:
+	SFX[0].play()
 	$healthStat.text = str(hero3Health)
 	$attackStat.text = str(hero3Attack)
 	$upgrades/heroLevel.text = "Hero Lvl: " + str(hero3Level)
@@ -98,11 +99,10 @@ func _on_hero_3_pressed() -> void:
 	health_stat.show()
 	attackStat.show()
 
-
-
 func _on_upgrade_hero_pressed() -> void:
 	if heroSelected == 0:
 		if currHero == 1 && upgradeToken >= 1 && hero1Level != levelLimit:
+			SFX[1].play()
 			hero1Health = snapped(hero1Health * 1.25, 0.1)
 			hero1Attack = snapped(hero1Attack * 1.25, 0.1)
 			hero1Stats[0] = snapped(hero1Stats[0] * 1.25, 0.1)
@@ -116,6 +116,7 @@ func _on_upgrade_hero_pressed() -> void:
 			$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 			hero1Upgrade = true
 		elif currHero == 2 && upgradeToken >= 1 && hero2Level != levelLimit:
+			SFX[1].play()
 			hero2Attack = snapped(hero2Attack * 1.25, 0.1)
 			hero2Health = snapped(hero2Health * 1.25, 0.1)
 			hero2Stats[0] = snapped(hero2Stats[0] * 1.25, 0.1)
@@ -129,6 +130,7 @@ func _on_upgrade_hero_pressed() -> void:
 			$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 			hero2Upgrade = true
 		elif currHero == 3 && upgradeToken >= 1 && hero3Level != levelLimit:
+			SFX[1].play()
 			hero3Attack = snapped(hero3Attack * 1.25, 0.1)
 			hero3Health = snapped(hero3Health * 1.25, 0.1)
 			hero3Stats[0] = snapped(hero3Stats[0] * 1.25, 0.1)
@@ -186,8 +188,6 @@ func _on_upgrade_hero_mouse_entered() -> void:
 		$attackStat.modulate = Color("00ff8c")
 		$healthStat.modulate = Color("00ff8c")
 		
-
-
 func _on_upgrade_hero_mouse_exited() -> void:
 	if currHero == 1:
 		$attackStat.text = str(hero1Attack)
@@ -208,16 +208,19 @@ func _on_upgrade_hero_mouse_exited() -> void:
 
 func _on_ability_upgrade_1_pressed() -> void:
 	if currHero == 1 && upgradeToken >= 1:
+		SFX[1].play()
 		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero1Ability1 = true
 		hero1AbilArray[0] = abilityText.text
 	elif currHero == 2 && upgradeToken >= 1:
+		SFX[1].play()
 		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero2Ability1 = true
 		hero2AbilArray[0] = abilityText.text
 	elif currHero == 3 && upgradeToken >= 1:
+		SFX[1].play()
 		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero3Ability1 = true
@@ -235,8 +238,42 @@ func _on_ability_upgrade_1_pressed() -> void:
 			$upgradeTokens.modulate = Color("ffff")
 			abilityText.modulate = Color("ffff")
 			abilityText.text =  str(abilitySave) + " "
-		
+
+func _on_ability_upgrade_2_pressed() -> void:
+	if currHero == 1 && upgradeToken >= 1:
+		SFX[1].play()
+		upgradeToken -= 1
+		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero1Ability2 = true
+		hero1AbilArray[0] = abilityText2.text
+	elif currHero == 2 && upgradeToken >= 1:
+		SFX[1].play()
+		upgradeToken -= 1
+		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero2Ability2 = true
+		hero2AbilArray[0] = abilityText2.text
+	elif currHero == 3 && upgradeToken >= 1:
+		SFX[1].play()
+		upgradeToken -= 1
+		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero3Ability2 = true
+		hero3AbilArray[0] = abilityText2.text
+	else:
+			var abilitySave = abilityText.text
+			abilityText.text = "No tokens left!"
+			$upgradeTokens.modulate = Color("c22200")
+			abilityText.modulate = Color("c22200")
+			await get_tree().create_timer(1.0).timeout 
+			$upgradeTokens.modulate = Color("ffff")
+			await get_tree().create_timer(1.0).timeout 
+			$upgradeTokens.modulate = Color("c22200")
+			await get_tree().create_timer(1.0).timeout 
+			$upgradeTokens.modulate = Color("ffff")
+			abilityText.modulate = Color("ffff")
+			abilityText.text =  str(abilitySave) + " "
+
 func _on_proceed_button_pressed() -> void:	
+	SFX[2].play()
 	print(upgradeToken)
 	GameState.available_room_types.erase(GameState.current_room_type)
 	var rooms: Array[String] = GameState.available_room_types
@@ -262,34 +299,3 @@ func _on_proceed_button_pressed() -> void:
 			transitions.start_dungeon(get_tree())
 	else:
 		push_error("No Available Room Types")
-
-
-func _on_ability_upgrade_2_pressed() -> void:
-	if currHero == 1 && upgradeToken >= 1:
-		upgradeToken -= 1
-		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
-		hero1Ability2 = true
-		hero1AbilArray[0] = abilityText2.text
-	elif currHero == 2 && upgradeToken >= 1:
-		upgradeToken -= 1
-		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
-		hero2Ability2 = true
-		hero2AbilArray[0] = abilityText2.text
-	elif currHero == 3 && upgradeToken >= 1:
-		upgradeToken -= 1
-		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
-		hero3Ability2 = true
-		hero3AbilArray[0] = abilityText2.text
-	else:
-			var abilitySave = abilityText.text
-			abilityText.text = "No tokens left!"
-			$upgradeTokens.modulate = Color("c22200")
-			abilityText.modulate = Color("c22200")
-			await get_tree().create_timer(1.0).timeout 
-			$upgradeTokens.modulate = Color("ffff")
-			await get_tree().create_timer(1.0).timeout 
-			$upgradeTokens.modulate = Color("c22200")
-			await get_tree().create_timer(1.0).timeout 
-			$upgradeTokens.modulate = Color("ffff")
-			abilityText.modulate = Color("ffff")
-			abilityText.text =  str(abilitySave) + " "

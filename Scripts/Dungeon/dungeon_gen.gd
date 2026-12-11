@@ -27,6 +27,8 @@ var room_type: String = GameState.current_room_type
 var party_mults: Array[float] = [2.0, 1.0, 1.0]
 var enemy_mults: Array[float] = [2.0, 1.0, 1.0]
 
+var is_mirage: bool = false
+
 func reset_enemy_slots():
 	enemy_slots = {
 		"slot_1": null,
@@ -52,6 +54,9 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 			push_error("Trying to spawn summon, but owner is not valid")
 			id.queue_free()
 			return null
+		
+		if (_summon_type == "mirage"):
+			is_mirage = true
 		
 		init_entity_instance(id, {_summon_type: -1}, _is_boss, owner)
 		return id
@@ -122,13 +127,13 @@ func get_entity_stats(_type: String) -> Array:
 		"barbarian":
 			return [18*party_mults[0], 3*party_mults[1], 0.1*party_mults[2], {"enrage": 1, "taunt": 1, "drunken_rage": 1}]
 		"necromancer":
-			return [16*party_mults[0], 7*party_mults[1], 0.1*party_mults[2], {"arise": 1, "soul_reaping": 1, "spirit_sacrifice": 1}]
+			return [20*party_mults[0], 4*party_mults[1], 0.1*party_mults[2], {"arise": 1, "soul_reaping": 1, "spirit_sacrifice": 1}]
 		"wizard":
 			return [8*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"vegas_fireball": 1, "fireball_maxima": 1, "magical_field": 1}]
 		"archer":
 			return [10*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"arrow_barrage": 1, "longshot": 1, "freeze_arrow": 1}]
 		"huntsman":
-			return [14*party_mults[0], 4*party_mults[1], 0*party_mults[2], {"mans_best_friend": 1, "buckshot": 1, "hunters_mark": 1}]
+			return [15*party_mults[0], 7*party_mults[1], 0*party_mults[2], {"mans_best_friend": 1, "buckshot": 1, "hunters_mark": 1}]
 		"rogue":
 			return [8*party_mults[0], 6*party_mults[1], 0*party_mults[2], {"shadow_step": 1, "pick_pocket": 1, "backstab": 1}]
 		"alchemist":
@@ -210,9 +215,9 @@ func get_entity_stats(_type: String) -> Array:
 		"mammoth":
 			return [30*enemy_mults[0], randi_range(2, 3)*enemy_mults[1], 0*enemy_mults[2], {"triumphate_cry": 2, "frozen_stomp": 4, "mobile_fortress": 1}]
 		"sabertooth_tiger":
-			return [12*enemy_mults[0], randi_range(3,4)*enemy_mults[1], 0*enemy_mults[2], {"mirage": 2, "cold_blooded": 2, "frozen_fangs": 4}]
+			return [12*enemy_mults[0], randi_range(3,4)*enemy_mults[1], 0*enemy_mults[2], {"mirage": 2, "cold_blooded": 0, "frozen_fangs": 0}] #2, 2, 4
 		"mirage":
-			return [1*enemy_mults[0], 0*enemy_mults[1], 0*enemy_mults[2], {"null": 1}]
+			return [1, 0, 0, {"null": 1}]
 		"yeti":
 			return [120*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"blizzard": 1, "mountain_guardian": 2, "inhuman_strike": 4}]
 		
@@ -264,15 +269,20 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool, _owner: No
 	
 	# assign stats based on monster type to the new isntance of enemy
 	var stats: Array 
+	stats = get_entity_stats(type)
 	if (_owner != null):
-		stats = get_entity_stats(type)
-		id.stats[0] = snapped(_owner.stats[0]/4, 0.1)
-		id.stats[1] = snapped(_owner.stats[1]/2, 0.1)
-		id.stats[2] = _owner.stats[2]
-		id.max_health = snapped(_owner.stats[0]/4, 0.1)
+		if (is_mirage):
+			print("Is Mirage")
+			id.stats[0] = stats[0]
+			id.stats[1] = stats[1]
+			id.stats[2] = stats[2]
+			id.max_health = stats[0]
+		else:
+			id.stats[0] = snapped(_owner.max_health/4, 0.1)
+			id.stats[1] = snapped(_owner.stats[1]/2, 0.1)
+			id.stats[2] = _owner.stats[2]
+			id.max_health = snapped(_owner.max_health/4, 0.1)
 	else:
-		stats = get_entity_stats(type)
-		print(type, ": ", stats, GameState.current_character_stats)
 		id.stats[0] = stats[0]
 		id.stats[1] = stats[1]
 		id.stats[2] = stats[2]

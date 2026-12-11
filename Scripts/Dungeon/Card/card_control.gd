@@ -6,7 +6,6 @@ var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
 @onready var CAMERA = get_node("../Camera2D")
 @onready var hand: Node = $Hand
 @onready var tooltip = get_node("../InfoToolTip")
-@onready var squeak: AudioStreamPlayer2D = get_node("../pauseUI/mouseHole/mouse")
 
 const card_scene = preload("res://Scenes/dungeon_card.tscn")
 const COLLISION_MASK_CARD = 1
@@ -597,14 +596,15 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 					"enrage":
 						base_damage = owner.stats[1] * effect_value
 						
-						if random <= 30:
-							var _damage_dealt: float = modifier_system.deal_damage(owner, target, base_damage, all_enemies+all_party)
-							if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
-								if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
-									CAMERA.shake(10.0, 25.0)
+						if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
+							if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
+								CAMERA.shake(10.0, 25.0)
 
-								COMBAT.hitstop(0.07)
-							target.take_damage(_damage_dealt, false)
+							COMBAT.hitstop(0.07)
+						
+						if random <= 45:
+							owner.process_enrage_damage(base_damage, target, all_enemies+all_party, CAMERA)
+							
 						damage_applied = true
 					
 					"spirit_sacrifice":
@@ -1167,6 +1167,3 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.add_modifier(&"draconic_trap", &"outgoing_damage", target.stats[1], 2, 2, owner)
 						applied = true
 	return applied
-
-func _on_mouse_hole_pressed() -> void:
-	squeak.play()

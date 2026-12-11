@@ -94,6 +94,9 @@ light_mode = 1
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cqf22"]
 light_mode = 1
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cyw20"]
+light_mode = 1
+
 [sub_resource type="GDScript" id="GDScript_t83ds"]
 script/source = "extends Node2D
 
@@ -120,6 +123,7 @@ fill_from = Vector2(0.5, 0.5)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyw20"]
 
 [node name="Dungeon" type="Node2D" unique_id=1683826129]
+y_sort_enabled = true
 script = ExtResource("1_oavya")
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=2041099238]
@@ -183,27 +187,40 @@ texture = ExtResource("4_tr666")
 [node name="floorHUD" type="Sprite2D" parent="HUD" unique_id=540896484]
 z_index = 10
 material = SubResource("CanvasItemMaterial_ocu3a")
-position = Vector2(0, -296)
+position = Vector2(0, -274)
 scale = Vector2(4, 4)
 texture = ExtResource("4_ocu3a")
 
 [node name="floorCounter" type="Label" parent="HUD/floorHUD" unique_id=170743794]
 material = SubResource("CanvasItemMaterial_cqf22")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -62.75
-offset_top = -32.0
-offset_right = 1.25
-offset_bottom = -2.0
+anchors_preset = -1
+anchor_left = 0.4375
+anchor_top = 0.4375
+anchor_right = 0.4375
+anchor_bottom = 0.4375
+offset_left = -87.0
+offset_top = -22.9375
+offset_right = -23.0
+offset_bottom = 0.75
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("6_oqkf0")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 17
 text = "00"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="biomeDisplay" type="Label" parent="HUD/floorHUD" unique_id=807635219]
+material = SubResource("CanvasItemMaterial_cyw20")
+offset_left = -60.0
+offset_top = -20.5
+offset_right = 60.0
+offset_bottom = -2.5
+theme_override_fonts/font = ExtResource("6_oqkf0")
+theme_override_font_sizes/font_size = 9
+text = "Enchanted Library"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Panel" type="Panel" parent="HUD" unique_id=645325669]
 self_modulate = Color(1, 1, 1, 0)
@@ -557,14 +574,15 @@ scale = Vector2(2, 2)
 theme_override_fonts/font = ExtResource("6_oqkf0")
 text = "SFX Volume"
 
-[node name="mouseHole" type="Button" parent="pauseUI" unique_id=1007423224]
+[node name="mouseHole" type="Button" parent="." unique_id=1007423224]
 offset_left = 10.0
 offset_top = -140.0
 offset_right = 26.0
 offset_bottom = -120.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_cyw20")
 
-[node name="mouse" type="AudioStreamPlayer2D" parent="pauseUI/mouseHole" unique_id=1491488983]
+[node name="mouse" type="AudioStreamPlayer2D" parent="." unique_id=1491488983]
+position = Vector2(10, -140)
 stream = ExtResource("22_cyw20")
 volume_db = 20.0
 
@@ -575,7 +593,7 @@ volume_db = 20.0
 [connection signal="pressed" from="pauseUI/optionsMenu/Panel/ResumeButton2" to="pauseUI" method="_on_resume_button_2_pressed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/musicSlider" to="pauseUI" method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/sfxSlider" to="pauseUI" method="_on_sfx_slider_value_changed"]
-[connection signal="pressed" from="pauseUI/mouseHole" to="HUD" method="_on_mouse_hole_pressed"]
+[connection signal="pressed" from="mouseHole" to="." method="_on_mouse_hole_pressed"]
 
 [editable path="InfoToolTip"]
 [editable path="HUD"]
