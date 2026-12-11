@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://sdwygerucufs" path="res://Assets/KeyArt/ShopMenu.png" id="7_s8dlv"]
 [ext_resource type="Script" uid="uid://kv7us8ps1fqg" path="res://Scripts/Dungeon/fire_light.gd" id="7_tyrku"]
 [ext_resource type="PackedScene" uid="uid://d044th6buajhx" path="res://Scenes/shopkeeper.tscn" id="7_ymrm4"]
+[ext_resource type="Texture2D" uid="uid://bniofsdohg7ci" path="res://Assets/Sprites/Dungeon/Environment/border Done.png" id="8_1sjcd"]
 [ext_resource type="Texture2D" uid="uid://c3uf7rkoqaje1" path="res://Assets/KeyArt/ShopMenuUI.png" id="8_s8dlv"]
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="9_5xp22"]
 [ext_resource type="AudioStream" uid="uid://dykdu8q03s34k" path="res://Assets/SFX/dragon-studio-armor-impact-from-sword-393843.mp3" id="9_k6pkm"]
@@ -251,6 +252,14 @@ offset_bottom = 199.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_0vsm1")
 expand_icon = true
 
+[node name="hero1Border" type="TextureRect" parent="heroes/hero1" unique_id=1243877676]
+visible = false
+layout_mode = 0
+offset_right = 161.0
+offset_bottom = 182.0
+texture = ExtResource("8_1sjcd")
+expand_mode = 1
+
 [node name="hero2" type="Button" parent="heroes" unique_id=1474747319]
 layout_mode = 0
 offset_left = 53.0
@@ -260,6 +269,15 @@ offset_bottom = 419.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_1cyt5")
 expand_icon = true
 
+[node name="hero2Border" type="TextureRect" parent="heroes/hero2" unique_id=1847041276]
+visible = false
+layout_mode = 0
+offset_top = 1.0
+offset_right = 161.0
+offset_bottom = 183.0
+texture = ExtResource("8_1sjcd")
+expand_mode = 1
+
 [node name="hero3" type="Button" parent="heroes" unique_id=1151627383]
 layout_mode = 0
 offset_left = 53.0
@@ -268,6 +286,15 @@ offset_right = 215.0
 offset_bottom = 650.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_3568l")
 expand_icon = true
+
+[node name="hero3Border" type="TextureRect" parent="heroes/hero3" unique_id=819482291]
+visible = false
+layout_mode = 0
+offset_top = 1.0
+offset_right = 161.0
+offset_bottom = 183.0
+texture = ExtResource("8_1sjcd")
+expand_mode = 1
 
 [node name="PlayCard" type="AudioStreamPlayer2D" parent="." unique_id=916174529]
 stream = ExtResource("9_tyrku")
@@ -461,6 +488,7 @@ script = ExtResource("7_tyrku")
 
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade3" to="characterStats" method="_on_ability_upgrade_1_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade2" to="characterStats" method="_on_ability_upgrade_2_pressed"]
+[connection signal="mouse_entered" from="characterStats/upgrades/abilityUpgrade1" to="characterStats/upgrades" method="_on_ability_upgrade_1_mouse_entered"]
 [connection signal="pressed" from="characterStats/upgrades/abilityUpgrade1" to="characterStats" method="_on_ability_upgrade_1_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/reroll" to="characterStats" method="_on_reroll_pressed"]
 [connection signal="pressed" from="characterStats/upgrades/reroll" to="characterStats/upgrades" method="_on_reroll_pressed"]
@@ -472,10 +500,13 @@ script = ExtResource("7_tyrku")
 [connection signal="mouse_entered" from="characterStats/healthStat" to="characterStats" method="_on_health_stat_mouse_entered"]
 [connection signal="pressed" from="heroes/hero1" to="characterStats" method="_on_hero_1_pressed"]
 [connection signal="pressed" from="heroes/hero1" to="characterStats/upgrades" method="_on_hero_1_pressed"]
+[connection signal="pressed" from="heroes/hero1" to="heroes" method="_on_hero_1_pressed"]
 [connection signal="pressed" from="heroes/hero2" to="characterStats" method="_on_hero_2_pressed"]
 [connection signal="pressed" from="heroes/hero2" to="characterStats/upgrades" method="_on_hero_2_pressed"]
+[connection signal="pressed" from="heroes/hero2" to="heroes" method="_on_hero_2_pressed"]
 [connection signal="pressed" from="heroes/hero3" to="characterStats" method="_on_hero_3_pressed"]
 [connection signal="pressed" from="heroes/hero3" to="characterStats/upgrades" method="_on_hero_3_pressed"]
+[connection signal="pressed" from="heroes/hero3" to="heroes" method="_on_hero_3_pressed"]
 [connection signal="pressed" from="pauseUI/optionsMenu/Panel/ResumeButton2" to="pauseUI" method="_on_resume_button_2_pressed"]
 [connection signal="pressed" from="pauseUI/optionsMenu/Panel/Exit" to="pauseUI" method="_on_exit_pressed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/musicSlider" to="pauseUI" method="_on_music_slider_value_changed"]

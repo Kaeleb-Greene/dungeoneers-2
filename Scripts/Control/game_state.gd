@@ -1,7 +1,7 @@
 extends Node
 
 var current_level: int = 1
-var current_room_type: String = "frozen_cavern"
+var current_room_type: String = "crypt"
 var available_room_types: Array[String] = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern"]
 var selected_party: Array[String] = ["", "", ""]
 var current_character_stats: Array = []
@@ -13,6 +13,19 @@ var music_slider_value: float = 1.5
 var sfx_slider_value: float = 1.5
 
 var current_party: Array[Node] = []
+
+func reset_stats() -> void:
+	current_level = 1
+	current_room_type = "crypt"
+	selected_party = ["", "", ""]
+	current_character_stats = []
+	current_character_levels = [1, 1, 1]
+	unlocked_cards = [[], [], []]	#Character 1, 2, 3
+	new_unlock_cards = []
+	new_stats  = []
+	current_party = []
+
+
 
 func apply_new_cards(character: Node, party_index: int) -> void:
 	if (!is_instance_valid(character)):

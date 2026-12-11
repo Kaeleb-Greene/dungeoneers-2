@@ -10,7 +10,7 @@ var background_Day: bool = false
 var backgroundDay: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground-Day.png")
 var backgroundNight: Texture2D = preload("res://Assets/KeyArt/MainMenuBackground.png")
 @onready var SFX = get_node("ButtonClick")
-@onready var SFXHonk: AudioStreamPlayer2D = %HonkButton
+@onready var SFXHonk: AudioStreamPlayer2D = $HonkButton
 
 func _ready() -> void:
 	print(music_slider.value, " | ", GameState.music_slider_value)
@@ -70,3 +70,9 @@ func _on_music_slider_value_changed(value: float) -> void:
 func _on_sfx_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(value))
 	GameState.sfx_slider_value = float(value)
+
+
+func _on_exit_2_pressed() -> void:
+	toggle_pause()
+	get_tree().change_scene_to_file("res://Scenes/startup_menu.tscn")
+	GameState.reset_stats()

@@ -74,6 +74,7 @@ func _on_hero_1_pressed() -> void:
 	attackStat.show()
 
 func _on_hero_2_pressed() -> void:
+	
 	SFX[0].play()
 	$healthStat.text = str(hero2Health)
 	$attackStat.text = str(hero2Attack)

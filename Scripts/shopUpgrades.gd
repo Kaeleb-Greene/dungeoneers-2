@@ -22,25 +22,31 @@ func _ready():
 	print(GameState.current_level)
 	print(GameState.selected_party)
 
-
+	
 
 func _on_hero_1_pressed() -> void:
 	ability_menu1.text = hero1Array[5]
 	ability_menu2.text = hero1Array[6]
-	
+
 
 func _on_hero_2_pressed() -> void:
 	ability_menu1.text = hero2Array[5]
 	ability_menu2.text = hero2Array[6]
 
 
+
 func _on_hero_3_pressed() -> void:
 	ability_menu1.text = hero3Array[5]
 	ability_menu2.text = hero3Array[6]
+
 
 func _on_reroll_pressed() -> void:
 	#for loop to identify character again
 	#if level = blah: ability_menu.text = pick from this characterArray[i].txt file
 	# reroll tokens = 0
 	
+	pass
+
+
+func _on_ability_upgrade_1_mouse_entered() -> void:
 	pass

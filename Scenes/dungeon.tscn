@@ -451,7 +451,7 @@ theme_override_fonts/font = ExtResource("6_oqkf0")
 text = "Options
 "
 
-[node name="Exit" type="Button" parent="pauseUI/pauseMenu/Panel" unique_id=779157031]
+[node name="Exit2" type="Button" parent="pauseUI/pauseMenu/Panel" unique_id=505289865]
 layout_mode = 0
 offset_left = 18.0
 offset_top = 529.0
@@ -459,7 +459,7 @@ offset_right = 158.0
 offset_bottom = 591.0
 scale = Vector2(2, 2)
 theme_override_fonts/font = ExtResource("6_oqkf0")
-text = "Exit
+text = "Exit Dungeon
 "
 
 [node name="ResumeButton" type="Button" parent="pauseUI/pauseMenu/Panel" unique_id=1028866459]
@@ -588,7 +588,7 @@ volume_db = 20.0
 
 [connection signal="timeout" from="HitStopTimer" to="." method="_on_hit_stop_timer_timeout"]
 [connection signal="pressed" from="pauseUI/pauseMenu/Panel/Options" to="pauseUI" method="_on_options_pressed"]
-[connection signal="pressed" from="pauseUI/pauseMenu/Panel/Exit" to="pauseUI" method="_on_exit_pressed"]
+[connection signal="pressed" from="pauseUI/pauseMenu/Panel/Exit2" to="pauseUI" method="_on_exit_2_pressed"]
 [connection signal="pressed" from="pauseUI/pauseMenu/Panel/ResumeButton" to="pauseUI" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="pauseUI/optionsMenu/Panel/ResumeButton2" to="pauseUI" method="_on_resume_button_2_pressed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/musicSlider" to="pauseUI" method="_on_music_slider_value_changed"]
