@@ -1133,7 +1133,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 							if empty_slot in current_used_slots:
 								continue
 							
-							var mirage = COMBAT.spawn_summon("mirage", "Enemy")
+							var mirage = COMBAT.spawn_summon("mirage", "Enemy", owner)
 							
 							if (is_instance_valid(mirage)):
 								mirage.is_mirage = true
