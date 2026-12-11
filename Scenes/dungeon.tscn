@@ -198,9 +198,9 @@ anchor_top = 0.4375
 anchor_right = 0.4375
 anchor_bottom = 0.4375
 offset_left = -87.0
-offset_top = -22.9375
+offset_top = -28.34375
 offset_right = -23.0
-offset_bottom = 0.75
+offset_bottom = -3.34375
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("6_oqkf0")
@@ -212,9 +212,9 @@ vertical_alignment = 1
 [node name="biomeDisplay" type="Label" parent="HUD/floorHUD" unique_id=807635219]
 material = SubResource("CanvasItemMaterial_cyw20")
 offset_left = -60.0
-offset_top = -20.5
+offset_top = -23.5
 offset_right = 60.0
-offset_bottom = -2.5
+offset_bottom = -5.5
 theme_override_fonts/font = ExtResource("6_oqkf0")
 theme_override_font_sizes/font_size = 9
 text = "Enchanted Library"
@@ -496,17 +496,21 @@ scale = Vector2(2, 2)
 theme_override_fonts/font = ExtResource("6_oqkf0")
 text = "SFX Volume"
 
-[node name="mouseHole" type="Button" parent="." unique_id=1007423224]
+[node name="mouseEasterEgg" type="CanvasLayer" parent="." unique_id=250064988]
+
+[node name="mouse" type="AudioStreamPlayer2D" parent="mouseEasterEgg" unique_id=1491488983]
+position = Vector2(10, -140)
+stream = ExtResource("22_cyw20")
+volume_db = 20.0
+
+[node name="mouseHole" type="Button" parent="mouseEasterEgg/mouse" unique_id=1007423224]
+top_level = true
+z_index = 15
 offset_left = 10.0
 offset_top = -140.0
 offset_right = 26.0
 offset_bottom = -120.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_cyw20")
-
-[node name="mouse" type="AudioStreamPlayer2D" parent="." unique_id=1491488983]
-position = Vector2(10, -140)
-stream = ExtResource("22_cyw20")
-volume_db = 20.0
 
 [connection signal="timeout" from="HitStopTimer" to="." method="_on_hit_stop_timer_timeout"]
 [connection signal="pressed" from="pauseUI/pauseMenu/Panel/Options" to="pauseUI" method="_on_options_pressed"]
@@ -515,7 +519,7 @@ volume_db = 20.0
 [connection signal="pressed" from="pauseUI/optionsMenu/Panel/ResumeButton2" to="pauseUI" method="_on_resume_button_2_pressed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/musicSlider" to="pauseUI" method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/sfxSlider" to="pauseUI" method="_on_sfx_slider_value_changed"]
-[connection signal="pressed" from="mouseHole" to="." method="_on_mouse_hole_pressed"]
+[connection signal="pressed" from="mouseEasterEgg/mouse/mouseHole" to="." method="_on_mouse_hole_pressed"]
 
 [editable path="InfoToolTip"]
 [editable path="HUD"]

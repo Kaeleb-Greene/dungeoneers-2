@@ -17,7 +17,7 @@ var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 
 #Get the SFX
 @onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard]
-@onready var squeak: AudioStreamPlayer2D = get_node("../mouse")
+@onready var squeak: AudioStreamPlayer2D = get_node("mouseEasterEgg/mouse")
 
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip
@@ -97,7 +97,14 @@ func init_new_room():
 	else:
 		floorCount.text = str(GameState.current_level)
 	var biomeDisplay: Label = $HUD/floorHUD/biomeDisplay
-	biomeDisplay.text = GameState.current_room_type
+	if (GameState.current_room_type == "enchanted_library"):
+		biomeDisplay.text = "enchanted library"
+	elif (GameState.current_room_type == "cursed_tomb"):
+		biomeDisplay.text = "cursed tomb"
+	elif (GameState.current_room_type == "frozen_cavern"):
+		biomeDisplay.text = "frozen cavern"
+	else:
+		biomeDisplay.text = GameState.current_room_type
 	
 	#get the level index
 	current_level_index = GameState.current_level % 5
@@ -885,3 +892,4 @@ func _process(_delta: float):
 
 func _on_mouse_hole_pressed() -> void:
 	squeak.play()
+	print("test")

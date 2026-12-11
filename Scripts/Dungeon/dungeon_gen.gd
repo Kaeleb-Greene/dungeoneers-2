@@ -131,7 +131,7 @@ func get_entity_stats(_type: String) -> Array:
 		"wizard":
 			return [8*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"vegas_fireball": 1, "fireball_maxima": 1, "magical_field": 1}]
 		"archer":
-			return [10*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"arrow_barrage": 1, "longshot": 1, "freeze_arrow": 1}]
+			return [100*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"arrow_barrage": 1, "longshot": 1, "freeze_arrow": 1}]
 		"huntsman":
 			return [15*party_mults[0], 7*party_mults[1], 0*party_mults[2], {"mans_best_friend": 1, "buckshot": 1, "hunters_mark": 1}]
 		"rogue":
