@@ -380,15 +380,13 @@ text = "Resume
 
 [node name="Label" type="Label" parent="pauseUI/pauseMenu/Panel" unique_id=329869414]
 layout_mode = 0
-offset_left = -55.99997
-offset_top = -21.0
-offset_right = 223.33337
-offset_bottom = 74.0
+offset_right = 212.66669
+offset_bottom = 81.0
 scale = Vector2(1.5, 1.5)
 theme_override_fonts/font = ExtResource("6_oqkf0")
 theme_override_font_sizes/font_size = 52
 text = "PAUSE"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="optionsMenu" type="Panel" parent="pauseUI" unique_id=773617723]
@@ -461,15 +459,15 @@ text = "Music Volume"
 
 [node name="optionsLabel" type="Label" parent="pauseUI/optionsMenu/Panel" unique_id=369329170]
 layout_mode = 0
-offset_left = -122.0
-offset_top = -17.0
-offset_right = 328.0
-offset_bottom = 55.0
+offset_left = 3.500023
+offset_right = 258.69998
+offset_bottom = 66.39998
 scale = Vector2(1.25, 1.25)
 theme_override_fonts/font = ExtResource("6_oqkf0")
-theme_override_font_sizes/font_size = 52
+theme_override_font_sizes/font_size = 45
 text = "OPTIONS"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="sfxVolumeLabel" type="Label" parent="pauseUI/optionsMenu/Panel" unique_id=1952813909]
 layout_mode = 0

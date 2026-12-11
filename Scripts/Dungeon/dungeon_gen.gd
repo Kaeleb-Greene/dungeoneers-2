@@ -269,22 +269,10 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool, _owner: No
 		id.max_health = snapped(_owner.stats[0]/4, 0.1)
 	else:
 		stats = get_entity_stats(type)
-		id.stats[0] = stats[0]*2
+		id.stats[0] = stats[0]
 		id.stats[1] = stats[1]
 		id.stats[2] = stats[2]
 		id.max_health = id.stats[0]
-		#if id.is_in_group("party"):
-		#	stats = get_entity_stats(type)
-		#	id.stats[0] = stats[0]*1.5
-		#	id.stats[1] = stats[1]
-		#	id.stats[2] = stats[2]
-		#	id.max_health = id.stats[0]
-		#else:
-		#	stats = get_entity_stats(type)
-		#	id.stats[0] = stats[0]*1.5
-		#	id.stats[1] = stats[1]
-		#	id.stats[2] = stats[2]
-		#	id.max_health = id.stats[0]
 	
 	id.type = type;
 	

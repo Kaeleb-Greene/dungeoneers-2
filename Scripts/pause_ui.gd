@@ -38,6 +38,7 @@ func _on_exit_pressed() -> void:
 	SFX.play()
 	await get_tree().create_timer(0.25).timeout
 	get_tree().quit()
+	#SceneTree"start"
 	
 func _on_options_pressed() -> void:
 	SFX.play()
