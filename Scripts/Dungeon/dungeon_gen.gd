@@ -24,6 +24,9 @@ var enemy_slots: Dictionary = {
 # holds the values that will determine what attribute the enemy will have
 var room_type: String = GameState.current_room_type
 
+var party_mults: Array[float] = [2.0, 1.0, 1.0]
+var enemy_mults: Array[float] = [2.0, 1.0, 1.0]
+
 func reset_enemy_slots():
 	enemy_slots = {
 		"slot_1": null,
@@ -113,29 +116,29 @@ func get_entity_stats(_type: String) -> Array:
 	match (_type):
 		#region PARTY
 		"knight":
-			return [20, 3, 0.2, {"mighty_blow": 1, "swordsmanship": 1, "knights_defense": 1}]
+			return [20*party_mults[0], 3*party_mults[1], 0.2*party_mults[2], {"mighty_blow": 1, "swordsmanship": 1, "knights_defense": 1}]
 		"dwarf":
-			return [14, 3, 0.3, {"explosive": 1, "dwarven_weaponry": 1, "dwarven_plating": 1}]
+			return [14*party_mults[0], 3*party_mults[1], 0.3*party_mults[2], {"explosive": 1, "dwarven_weaponry": 1, "dwarven_plating": 1}]
 		"barbarian":
-			return [18, 3, 0.1, {"enrage": 1, "taunt": 1, "drunken_rage": 1}]
+			return [18*party_mults[0], 3*party_mults[1], 0.1*party_mults[2], {"enrage": 1, "taunt": 1, "drunken_rage": 1}]
 		"necromancer":
-			return [16, 7, 0.1, {"arise": 1, "soul_reaping": 1, "spirit_sacrifice": 1}]
+			return [16*party_mults[0], 7*party_mults[1], 0.1*party_mults[2], {"arise": 1, "soul_reaping": 1, "spirit_sacrifice": 1}]
 		"wizard":
-			return [8, 5, 0, {"vegas_fireball": 1, "fireball_maxima": 1, "magical_field": 1}]
+			return [8*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"vegas_fireball": 1, "fireball_maxima": 1, "magical_field": 1}]
 		"archer":
-			return [10, 5, 0, {"arrow_barrage": 1, "longshot": 1, "freeze_arrow": 1}]
+			return [10*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"arrow_barrage": 1, "longshot": 1, "freeze_arrow": 1}]
 		"huntsman":
-			return [14, 4, 0, {"mans_best_friend": 1, "buckshot": 1, "hunters_mark": 1}]
+			return [14*party_mults[0], 4*party_mults[1], 0*party_mults[2], {"mans_best_friend": 1, "buckshot": 1, "hunters_mark": 1}]
 		"rogue":
-			return [8, 6, 0, {"shadow_step": 1, "pick_pocket": 1, "backstab": 1}]
+			return [8*party_mults[0], 6*party_mults[1], 0*party_mults[2], {"shadow_step": 1, "pick_pocket": 1, "backstab": 1}]
 		"alchemist":
-			return [12, 3, 0, {"hearty_potion": 1, "robust_potion": 1, "poison_potion": 1}]
+			return [12*party_mults[0], 3*party_mults[1], 0*party_mults[2], {"hearty_potion": 1, "robust_potion": 1, "poison_potion": 1}]
 		"cleric":
-			return [14, 2, 0, {"blessing": 1, "heavenly_blow": 1, "heavenly_blessing": 1}]
+			return [14*party_mults[0], 2*party_mults[1], 0*party_mults[2], {"blessing": 1, "heavenly_blow": 1, "heavenly_blessing": 1}]
 		"landon":
-			return [18, 5, 0.1, {"study_time": 1, "self_improvement": 1, "student_enrollment": 1}]
+			return [18*party_mults[0], 5*party_mults[1], 0.1*party_mults[2], {"study_time": 1, "self_improvement": 1, "student_enrollment": 1}]
 		"druid":
-			return [14, 2, 0.1, {"thorny_vines": 1, "petals_of_vitality": 1, "gaia_blessing": 1}]
+			return [14*party_mults[0], 2*party_mults[1], 0.1*party_mults[2], {"thorny_vines": 1, "petals_of_vitality": 1, "gaia_blessing": 1}]
 			
 		"skeleton_summon":
 			return [1, 1, 1, {"shoot_arrow": 1}]
@@ -147,79 +150,79 @@ func get_entity_stats(_type: String) -> Array:
 		
 		#CRYPT
 		"skeleton":
-			return [6, 2, 0, {"shoot_arrow": 1}]
+			return [6*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"shoot_arrow": 1}]
 		"zombie":
-			return [8, 2, 0, {"bite": 1}]
+			return [8*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"bite": 1}]
 		"raider":
-			return [12, randi_range(3, 4), 0, {"rally": 2, "raider_axe_throw": 3, "shoot_bolt": 4}]	
+			return [12*enemy_mults[0], randi_range(3, 4)*enemy_mults[1], 0*enemy_mults[2], {"rally": 2, "raider_axe_throw": 3, "shoot_bolt": 4}]	
 		"mega_knight": 
-			return [60, 3, 0, {"intermediate_strike": 6, "chivalry": 2, "mega_heal": 1}]
+			return [60*enemy_mults[0], 3*enemy_mults[1], 0*enemy_mults[2], {"intermediate_strike": 6, "chivalry": 2, "mega_heal": 1}]
 		
 		#SWAMP
 		"goblin":
-			return [9, 2, 0, {"dagger_throw": 4, "poison_strike": 3}]
+			return [9*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"dagger_throw": 4, "poison_strike": 3}]
 		"orc":
-			return [14, randi_range(3, 4), 0, {"hes_got_a_club": 4, "thick_hide": 2}]
+			return [14*enemy_mults[0], randi_range(3, 4)*enemy_mults[1], 0*enemy_mults[2], {"hes_got_a_club": 4, "thick_hide": 2}]
 		"troll":
-			return [18, randi_range(3, 4), 0, {"carnage": 2, "piercing_gaze": 1, "intermediate_strike": 4}]
+			return [18*enemy_mults[0], randi_range(3, 4)*enemy_mults[1], 0*enemy_mults[2], {"carnage": 2, "piercing_gaze": 1, "intermediate_strike": 4}]
 		"bog_beast": 
-			return [120, 4, 0.1, {"entangle": 3, "blunt_rage": 1, "heavy_strike": 3}]
+			return [120*enemy_mults[0], 4*enemy_mults[1], 0.1*enemy_mults[2], {"entangle": 3, "blunt_rage": 1, "heavy_strike": 3}]
 		
 		#CURSED TOMB
 		"pharaoh":
-			return [9, 2, 0, {"call_of_the_tomb": 3, "sacrificial_tomb": 1, "intermediate_strike": 3}]
+			return [9*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"call_of_the_tomb": 3, "sacrificial_tomb": 1, "intermediate_strike": 3}]
 		"mummy":
-			return [4, 2, 0, {"weak_strike": 1}]
+			return [4*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"weak_strike": 1}]
 		"scarab_beetle":
-			return [14, randi_range(3, 4), 0, {"burrow": 2, "rough_and_tumble": 2, "intermediate_strike": 4}]
+			return [14*enemy_mults[0], randi_range(3, 4)*enemy_mults[1], 0*enemy_mults[2], {"burrow": 2, "rough_and_tumble": 2, "intermediate_strike": 4}]
 		"cobra":
-			return [15, randi_range(3,4), 0, {"strangle": 2, "fang_strike": 2, "intermediate_strike": 4}]
+			return [15*enemy_mults[0], randi_range(3,4)*enemy_mults[1], 0*enemy_mults[2], {"strangle": 2, "fang_strike": 2, "intermediate_strike": 4}]
 		"anubis_acolyte": 
-			return [100, 3, 0, {"plague": 2, "bloody_slash": 4, "underworld_consumption": 3}]
+			return [100*enemy_mults[0], 3*enemy_mults[1], 0*enemy_mults[2], {"plague": 2, "bloody_slash": 4, "underworld_consumption": 3}]
 		
 		#ENCHANTED LIBRARY
 		"cursed_book":
-			return [4, 2, 0, {"weak_strike": 1}]
+			return [4*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"weak_strike": 1}]
 		"evil_librarian":
-			return [14, randi_range(3, 4), 0, {"dark_blessing": 3, "dark_restoration": 2, "intermediate_strike": 4}]
+			return [14*enemy_mults[0], randi_range(3, 4)*enemy_mults[1], 0*enemy_mults[2], {"dark_blessing": 3, "dark_restoration": 2, "intermediate_strike": 4}]
 		"cultist":
-			return [20, randi_range(3,4), 0, {"deluded_worship": 2, "bloody_sacrifice": 1, "intermediate_strike": 3}]
+			return [20*enemy_mults[0], randi_range(3,4)*enemy_mults[1], 0*enemy_mults[2], {"deluded_worship": 2, "bloody_sacrifice": 1, "intermediate_strike": 3}]
 		"golem":
-			return [35, 2, 0, {"rock_shield": 4, "diamond_crust": 3, "blood_stone": 2}]
+			return [35*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"rock_shield": 4, "diamond_crust": 3, "blood_stone": 2}]
 		"dark_wizard":
-			return [75, 5, 0, {"expanding_sources": 4, "cursed_knowledge": 2, "dark_fire_ball": 3}]
+			return [75*enemy_mults[0], 5*enemy_mults[1], 0*enemy_mults[2], {"expanding_sources": 4, "cursed_knowledge": 2, "dark_fire_ball": 3}]
 			
 		#HELLSCAPE
 		"flying_demon":
-			return [10, 2, 0, {"hot_rain": 2, "wimp": 4, "ashes": 1}]
+			return [10*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"hot_rain": 2, "wimp": 4, "ashes": 1}]
 		"fire_imp":
-			return [4, 2, 0, {"intermediate_strike": 1}]
+			return [4*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"intermediate_strike": 1}]
 		"lava_frog":
-			return [14, randi_range(2, 4), 0, {"lava_soup": 3, "lava_splash": 2, "intermediate_strike": 4}]
+			return [14*enemy_mults[0], randi_range(2, 4)*enemy_mults[1], 0*enemy_mults[2], {"lava_soup": 3, "lava_splash": 2, "intermediate_strike": 4}]
 		"fire_serpent":
-			return [18, randi_range(3,4), 0, {"red_flame": 2, "white_flame": 4, "green_flame": 2}]
+			return [18*enemy_mults[0], randi_range(3,4)*enemy_mults[1], 0*enemy_mults[2], {"red_flame": 2, "white_flame": 4, "green_flame": 2}]
 		"hellhound":
-			return [100, 2, 0, {"hellfire": 3, "death_omen": 1, "hells_guardian": 2}]
+			return [100*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"hellfire": 3, "death_omen": 1, "hells_guardian": 2}]
 		
 		#FROZEN CAVERN
 		"frost_troll":
-			return [18, 2, 0, {"even_temper": 2, "dominating_presence": 1, "frozen_fist": 4}]
+			return [18*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"even_temper": 2, "dominating_presence": 1, "frozen_fist": 4}]
 		"mammoth":
-			return [30, randi_range(2, 3), 0, {"triumphate_cry": 2, "frozen_stomp": 4, "mobile_fortress": 1}]
+			return [30*enemy_mults[0], randi_range(2, 3)*enemy_mults[1], 0*enemy_mults[2], {"triumphate_cry": 2, "frozen_stomp": 4, "mobile_fortress": 1}]
 		"sabertooth_tiger":
-			return [12, randi_range(3,4), 0, {"mirage": 2, "cold_blooded": 2, "frozen_fangs": 4}]
+			return [12*enemy_mults[0], randi_range(3,4)*enemy_mults[1], 0*enemy_mults[2], {"mirage": 2, "cold_blooded": 2, "frozen_fangs": 4}]
 		"mirage":
-			return [1, 0, 0, {"null": 1}]
+			return [1*enemy_mults[0], 0*enemy_mults[1], 0*enemy_mults[2], {"null": 1}]
 		"yeti":
-			return [120, 2, 0, {"blizzard": 1, "mountain_guardian": 2, "inhuman_strike": 4}]
+			return [120*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"blizzard": 1, "mountain_guardian": 2, "inhuman_strike": 4}]
 		
 		#DRAGONS DEN
 		"kobald":
-			return [10, randi_range(3,4), 0, {"group_sacrifice": 4, "draconic_trap": 3, "intermediate_strike": 1}]
+			return [10*enemy_mults[0], randi_range(3,4)*enemy_mults[1], 0*enemy_mults[2], {"group_sacrifice": 4, "draconic_trap": 3, "intermediate_strike": 1}]
 		"drake":
-			return [30, 2, 0, {"element_burst": 4, "lesser_draconic_aura": 3, "inhuman_strike": 2}]
+			return [30*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"element_burst": 4, "lesser_draconic_aura": 3, "inhuman_strike": 2}]
 		"dragon":
-			return [150, 6, .2, {"draconic_aura": 2, "dragon_breathe": 4, "dragon_heart": 2}]
+			return [150*enemy_mults[0], 6*enemy_mults[1], .2*enemy_mults[2], {"draconic_aura": 2, "dragon_breathe": 4, "dragon_heart": 2}]
 		
 		#endregion
 		
@@ -269,10 +272,11 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool, _owner: No
 		id.max_health = snapped(_owner.stats[0]/4, 0.1)
 	else:
 		stats = get_entity_stats(type)
+		print(type, ": ", stats, GameState.current_character_stats)
 		id.stats[0] = stats[0]
 		id.stats[1] = stats[1]
 		id.stats[2] = stats[2]
-		id.max_health = id.stats[0]
+		id.max_health = stats[0]
 	
 	id.type = type;
 	

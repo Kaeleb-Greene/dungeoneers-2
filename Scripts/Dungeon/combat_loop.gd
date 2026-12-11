@@ -127,8 +127,6 @@ func spawn_party() -> void:
 				character.stats[1],
 				character.stats[2]
 			])
-			
-		GameState.current_character_stats.append([character.max_health, character.stats[1], character.stats[2]])
 		
 		#connect clicked signal from character_controller
 		var inspect_area = character.get_node("Area2D")

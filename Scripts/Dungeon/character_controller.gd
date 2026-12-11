@@ -70,7 +70,9 @@ func _ready() -> void:
 	$Label.text = type
 
 func load_character_sprite() -> void:
-	var sprite_path: String = SPRITE_PATH + type.to_lower() + "_Character_Sheet.png"
+	var sprite_type: String = type.to_lower()
+	if sprite_type == "mirage": sprite_type = "sabertooth_tiger"
+	var sprite_path: String = SPRITE_PATH + sprite_type + "_Character_Sheet.png"
 	
 	if ResourceLoader.exists(sprite_path):
 		$Sprite2D.texture = load(sprite_path) as Texture2D

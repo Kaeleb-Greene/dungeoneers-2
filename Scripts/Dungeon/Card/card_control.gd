@@ -6,7 +6,7 @@ var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
 @onready var CAMERA = get_node("../Camera2D")
 @onready var hand: Node = $Hand
 @onready var tooltip = get_node("../InfoToolTip")
-@onready var squeak: AudioStreamPlayer2D = $"../mouseHole/mouse"
+@onready var squeak: AudioStreamPlayer2D = get_node("../pauseUI/mouseHole/mouse")
 
 const card_scene = preload("res://Scenes/dungeon_card.tscn")
 const COLLISION_MASK_CARD = 1
@@ -598,13 +598,13 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						base_damage = owner.stats[1] * effect_value
 						
 						if random <= 30:
-							var damage_dealt: float = modifier_system.deal_damage(owner, target, base_damage, all_enemies+all_party)
+							var _damage_dealt: float = modifier_system.deal_damage(owner, target, base_damage, all_enemies+all_party)
 							if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
 								if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
 									CAMERA.shake(10.0, 25.0)
 
 								COMBAT.hitstop(0.07)
-							target.take_damage(damage_dealt, false)
+							target.take_damage(_damage_dealt, false)
 						damage_applied = true
 					
 					"spirit_sacrifice":
@@ -1133,7 +1133,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 							if empty_slot in current_used_slots:
 								continue
 							
-							var mirage = COMBAT.spawn_summon("mirage", "Enemy")
+							var mirage = COMBAT.spawn_summon("mirage", "Enemy", owner)
 							
 							if (is_instance_valid(mirage)):
 								mirage.is_mirage = true
