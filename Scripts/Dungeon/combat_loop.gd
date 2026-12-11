@@ -89,6 +89,8 @@ func init_new_room():
 		floorCount.text = "0%s" % str(GameState.current_level) 
 	else:
 		floorCount.text = str(GameState.current_level)
+	var biomeDisplay: Label = $HUD/floorHUD/biomeDisplay
+	biomeDisplay.text = GameState.current_room_type
 	
 	#get the level index
 	current_level_index = GameState.current_level % 5
