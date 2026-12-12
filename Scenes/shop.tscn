@@ -41,16 +41,6 @@ bg_color = Color(0.6, 0.6, 0.6, 0.5882353)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ow1eo"]
 bg_color = Color(0.6, 0.6, 0.6, 0.5882353)
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8qnfq"]
-light_mode = 1
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_c5u0u"]
-light_mode = 1
-particles_animation = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ow1eo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vsm1"]
@@ -218,7 +208,6 @@ vertical_alignment = 1
 
 [node name="ability2ToolTip" type="Label" parent="characterStats/upgrades" unique_id=1580522812]
 z_index = 7
-material = SubResource("CanvasItemMaterial_8qnfq")
 custom_minimum_size = Vector2(234, 120)
 layout_mode = 0
 offset_left = -675.0
@@ -234,7 +223,6 @@ autowrap_mode = 2
 
 [node name="ability1ToolTip" type="Label" parent="characterStats/upgrades" unique_id=397193660]
 z_index = 9
-material = SubResource("CanvasItemMaterial_c5u0u")
 custom_minimum_size = Vector2(234, 100)
 layout_mode = 0
 offset_left = -675.0

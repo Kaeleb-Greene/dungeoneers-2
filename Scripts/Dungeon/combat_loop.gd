@@ -19,14 +19,6 @@ var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 @onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard]
 @onready var squeak: AudioStreamPlayer2D = get_node("mouseEasterEgg/mouse")
 
-#enemy text box array
-@onready var enemyMove = ""
-@onready var enemyText: Array = []
-@onready var enemyContainer = $HUD/Panel/ScrollContainer/GridContainer
-@onready var enemyScroll = $HUD/Panel/ScrollContainer
-
-
-
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip
 
@@ -83,7 +75,6 @@ func _ready() -> void:
 	add_child(enemy_turn_timer)
 	
 	enemy_turn_timer.timeout.connect(_on_enemy_turn_timer_timeout)
-
 	
 	#party spawning
 	spawn_party()
@@ -94,12 +85,10 @@ func _ready() -> void:
 	if turn_queue.is_empty():
 		combat_state = CombatState.IDLE
 		combat_loop = false
-	
 		return
 	
 	active_character = turn_queue[0]
 	start_current_turn()
-
 
 func init_new_room():
 	var floorCount: Label = $HUD/floorHUD/floorCounter
@@ -553,9 +542,13 @@ func _on_enemy_turn_timer_timeout():
 	#Check that we have selected a card
 	if (!card_key.is_empty()):
 		print(active_character.type, " played ", card_key)
-		
+		$HUD/Panel/ScrollContainer/GridContainer/Label.text = str(active_character.type) + " played " + card_key
+
+
+
+
 		var used_card = CONTROL.use_card(enemy, card_key, target, enemy_queue, party_queue)
-		#enemyTextBox()
+		
 		if used_card == true:
 			advance_turn()
 			return
@@ -905,21 +898,3 @@ func _process(_delta: float):
 func _on_mouse_hole_pressed() -> void:
 	squeak.play()
 	print("test")
-	
-func enemyTextBox():
-	enemyScroll.scroll_horizontal = 5000
-	enemyMove = str(active_character.type + " played " + card_key)
-	enemyText.append(enemyMove)
-	var textFont := load("res://Assets/Fonts/PixeloidSans-Bold.ttf")
-	for i in enemyText:
-		var label = Label.new()
-		label.text = str(active_character.type + " played " + card_key)
-		enemyContainer.add_child(label) 
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD
-		label.clip_text = true
-		label.custom_maximum_size = Vector2(250, 40)
-		label.custom_minimum_size = Vector2(250, 40)
-		label.add_theme_font_override("font", textFont)
-		label.add_theme_font_size_override("font_size", 13)
