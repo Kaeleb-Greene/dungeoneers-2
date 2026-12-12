@@ -209,12 +209,12 @@ vertical_alignment = 1
 [node name="ability2ToolTip" type="Label" parent="characterStats/upgrades" unique_id=1580522812]
 z_index = 7
 custom_minimum_size = Vector2(234, 120)
-custom_maximum_size = Vector2(234, 120)
 layout_mode = 0
 offset_left = -675.0
 offset_top = 5.0
 offset_right = -441.0
 offset_bottom = 105.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_3568l")
 theme_override_font_sizes/font_size = 25
 horizontal_alignment = 1
@@ -224,12 +224,12 @@ autowrap_mode = 2
 [node name="ability1ToolTip" type="Label" parent="characterStats/upgrades" unique_id=397193660]
 z_index = 9
 custom_minimum_size = Vector2(234, 100)
-custom_maximum_size = Vector2(234, 120)
 layout_mode = 0
 offset_left = -675.0
 offset_top = 5.0
 offset_right = -441.0
 offset_bottom = 125.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_0vsm1")
 theme_override_font_sizes/font_size = 25
 horizontal_alignment = 1
@@ -296,6 +296,7 @@ offset_bottom = -18.0
 script = ExtResource("6_s8dlv")
 
 [node name="hero1" type="Button" parent="heroes" unique_id=710269995]
+visible = false
 layout_mode = 0
 offset_left = 53.0
 offset_top = 18.0
@@ -305,10 +306,10 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_0vsm1")
 expand_icon = true
 
 [node name="hero1Border" type="TextureRect" parent="heroes/hero1" unique_id=1243877676]
-visible = false
 layout_mode = 0
+offset_top = 1.0
 offset_right = 161.0
-offset_bottom = 182.0
+offset_bottom = 180.0
 texture = ExtResource("8_1sjcd")
 expand_mode = 1
 
@@ -321,12 +322,12 @@ offset_bottom = 419.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_1cyt5")
 expand_icon = true
 
-[node name="hero2Border" type="TextureRect" parent="heroes/hero2" unique_id=1847041276]
+[node name="hero2Border" type="TextureRect" parent="heroes/hero2" unique_id=1701826916]
 visible = false
 layout_mode = 0
 offset_top = 1.0
 offset_right = 161.0
-offset_bottom = 183.0
+offset_bottom = 180.0
 texture = ExtResource("8_1sjcd")
 expand_mode = 1
 
@@ -339,12 +340,12 @@ offset_bottom = 650.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_3568l")
 expand_icon = true
 
-[node name="hero3Border" type="TextureRect" parent="heroes/hero3" unique_id=819482291]
+[node name="hero3Border" type="TextureRect" parent="heroes/hero3" unique_id=1652097700]
 visible = false
 layout_mode = 0
 offset_top = 1.0
 offset_right = 161.0
-offset_bottom = 183.0
+offset_bottom = 180.0
 texture = ExtResource("8_1sjcd")
 expand_mode = 1
 
