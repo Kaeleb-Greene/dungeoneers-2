@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nww1u2yojmqj"
-path="res://.godot/imported/drake_Character_Sheet.png-f39c07ede88b1e49f36045f7271ecfd3.ctex"
+uid="uid://d2fbsqvsoncdv"
+path="res://.godot/imported/drake_earth_Character_Sheet.png-7b3dd3e89900acc9d977fabc5712f070.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Characters/drake_Character_Sheet.png"
-dest_files=["res://.godot/imported/drake_Character_Sheet.png-f39c07ede88b1e49f36045f7271ecfd3.ctex"]
+source_file="res://Assets/Sprites/Characters/drake_earth_Character_Sheet.png"
+dest_files=["res://.godot/imported/drake_earth_Character_Sheet.png-7b3dd3e89900acc9d977fabc5712f070.ctex"]
 
 [params]
 
