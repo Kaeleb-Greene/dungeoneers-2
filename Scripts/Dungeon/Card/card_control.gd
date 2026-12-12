@@ -242,7 +242,7 @@ var card_def: Dictionary = {
 	"element_burst": ["attack", 0.5, "Attack for 1.75x damage, deal random curse to player(frozen, burn, slowness, vulnerable, petrified).", "enemy", "none", true],
 	"lesser_draconic_aura": ["curse", 1, "Apply weakness and vulnerable to all party members for 1 turn.", "all_enemies", "none", true],
 	
-	### KOBALD ###
+	### KOBOLD ###
 	"draconic_sacrifice": ["special", 1, "if no drakes are present in the room can take away half the health of every kobold to summon a drake. Else: kills all kobolds and doubles the drakes attack and health and adds a 0.25x defense modifier.", "ally", "none", true],
 	"draconic_trap": ["special", 1, "Apply a draconic trap curse to a player for 1 turn(If the cursed player attacks a draconic being they are attacked themselves instead).", "enemy", "none", true],
 	
@@ -585,7 +585,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						damage_applied = true
 						
 					"poison_potion":
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 3, -1, owner)
+						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 3, 3, owner)
 						applied = true
 					
 					"pick_pocket":
@@ -778,6 +778,9 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 					"dragon_breathe":
 						target.add_modifier(&"poison_next", &"start_of_turn", effect_value*2, 3, 3, owner)
 					
+					"lesser_dragon_breathe":
+						target.add_modifier(&"poison_next", &"start_of_turn", effect_value*2, 3, 3, owner)
+					
 				#endregion
 				
 				if (damage_applied == false):
@@ -851,17 +854,17 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 					
 					#Defense Type Buffs
 					"knights_defense":
-						target.add_modifier(&"block_next", &"incoming_damage", effect_value, 1, -1, owner)
+						target.add_modifier(&"block_next", &"incoming_damage", effect_value, 1, 1, owner)
 						applied = true
 						
 					"dwarven_plating":
-						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 1, -1, owner)
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value, 1, 1, owner)
 						check_modifier_application(target, &"defense_bonus")
 						applied = true
 					
 					"self_improvement":
-						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value-1.0, 1, -1, owner)
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, -1, owner)
+						target.add_modifier(&"defense_bonus", &"incoming_damage", effect_value-1.0, 1, 1, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, 1, owner)
 						applied = true
 						
 					"student_enrollment":
@@ -871,11 +874,11 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 					
 					#Attack Type Buffs
 					"dwarven_weaponry":
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, -1, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, 1, owner)
 						applied = true
 						
 					"robust_potion":
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, -1, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 2, 2, owner)
 						applied = true
 						
 					"backstab":
@@ -884,14 +887,14 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = true
 						
 					"gaia_blessing":
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, -1, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 2, 2, owner)
 						applied = true
 				
 				#endregion
 				
 					#region MONSTER
 					"rally":
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, -1, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, 1, owner)
 						applied = true
 					
 					"chivalry":
@@ -910,7 +913,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = true
 						
 					"blunt_rage":
-						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, -1, owner)
+						target.add_modifier(&"damage_multiplier", &"outgoing_damage", effect_value, 1, 1, owner)
 						applied = true
 						
 					"burrow":
@@ -966,7 +969,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = true
 					
 					"drunken_rage":
-						target.add_modifier(&"drunken_rage", &"outgoing_damage", effect_value, 2, -1, owner)
+						target.add_modifier(&"drunken_rage", &"outgoing_damage", effect_value, 2, 2, owner)
 						applied = true
 						
 					"taunt":
@@ -1002,8 +1005,8 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						target.add_modifier(&"vulnerable", &"incoming_damage", effect_value*1.5, 2, 2, owner)
 					
 					"lesser_draconic_aura":
-						target.add_modifier(&"weakness", &"outgoing_damage", effect_value*0.3, 1, -1, owner)
-						target.add_modifier(&"vulnerable", &"incoming_damage", effect_value*1.5, 1, -1, owner)
+						target.add_modifier(&"weakness", &"outgoing_damage", effect_value*0.3, 1, 1, owner)
+						target.add_modifier(&"vulnerable", &"incoming_damage", effect_value*1.5, 1, 1, owner)
 					
 					"draconic_aura":
 						for mod in target.modifiers:
@@ -1145,7 +1148,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 								push_error("Mirage is not valid instance!")
 						applied = true
 						
-					"group_sacrifice":
+					"draconic_sacrifice":
 						var summon: bool = true
 						
 						for enemy in all_enemies:

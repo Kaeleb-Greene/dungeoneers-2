@@ -171,7 +171,7 @@ func deal_damage(attacker: Node, target: Node, base_damage: float, all_character
 				
 				&"draconic_trap":
 					attacker.consume_modifier(i)
-					if (target.type == "drake"):
+					if (target.type == "drake") || (target.type == "wyvern"):
 						var reflected_damage: float = (
 							attacker.stats[1] * (modifier.get("value", 1.0))
 						)
