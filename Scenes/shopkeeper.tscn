@@ -6,13 +6,13 @@
 atlas = ExtResource("1_eno6s")
 region = Rect2(0, 0, 82, 72)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1e8i3"]
-atlas = ExtResource("1_eno6s")
-region = Rect2(0, 0, 82, 72)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_7scxg"]
 atlas = ExtResource("1_eno6s")
 region = Rect2(82, 0, 82, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e8i3"]
+atlas = ExtResource("1_eno6s")
+region = Rect2(0, 0, 82, 72)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rla2l"]
 animations = [{
@@ -20,18 +20,18 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eno6s")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1e8i3")
+"texture": SubResource("AtlasTexture_7scxg")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7scxg")
+"texture": SubResource("AtlasTexture_1e8i3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Speak",
 "speed": 5.0
 }]
@@ -41,4 +41,5 @@ animations = [{
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1921811397]
 sprite_frames = SubResource("SpriteFrames_rla2l")
 animation = &"Idle"
-frame_progress = 0.14752242
+autoplay = "Speak"
+frame_progress = 0.15030773
