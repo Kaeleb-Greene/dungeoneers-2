@@ -296,7 +296,6 @@ offset_bottom = -18.0
 script = ExtResource("6_s8dlv")
 
 [node name="hero1" type="Button" parent="heroes" unique_id=710269995]
-visible = false
 layout_mode = 0
 offset_left = 53.0
 offset_top = 18.0
@@ -306,6 +305,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_0vsm1")
 expand_icon = true
 
 [node name="hero1Border" type="TextureRect" parent="heroes/hero1" unique_id=1243877676]
+visible = false
 layout_mode = 0
 offset_top = 1.0
 offset_right = 161.0
