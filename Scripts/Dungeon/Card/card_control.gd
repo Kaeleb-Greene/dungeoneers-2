@@ -244,7 +244,10 @@ var card_def: Dictionary = {
 	
 	### KOBALD ###
 	"draconic_sacrifice": ["special", 1, "if no drakes are present in the room can take away half the health of every kobold to summon a drake. Else: kills all kobolds and doubles the drakes attack and health and adds a 0.25x defense modifier.", "ally", "none", true],
-	"draconic_trap": ["special", 1, "Apply a draconic trap curse to a player for 1 turn(If the cursed player attacks a draconic being they attacked themselves instead).", "enemy", "none", true],
+	"draconic_trap": ["special", 1, "Apply a draconic trap curse to a player for 1 turn(If the cursed player attacks a draconic being they are attacked themselves instead).", "enemy", "none", true],
+	
+	### WYVERN ###
+	"lesser_dragon_breathe": ["attack", 1.5, "Attack for 1.5x damage and apply burn for 3 turns.", "enemy", "none", true],
 	
 	### DRAGON ###
 	"draconic_aura": ["curse", 1, "Reduce defense modifier of all party members to 0, apply weakness and vulnerable for 1 turn.", "all_enemies", "none", true],

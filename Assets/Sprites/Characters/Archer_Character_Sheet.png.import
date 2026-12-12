@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://n4847v2lp1jd"
-path="res://.godot/imported/Archer_Character_Sheet.png-d92ff7334d3faf5398274977aea8bab3.ctex"
+path="res://.godot/imported/archer_Character_Sheet.png-96fa8cbf2813bf14379ebab3f976c9cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Characters/Archer_Character_Sheet.png"
-dest_files=["res://.godot/imported/Archer_Character_Sheet.png-d92ff7334d3faf5398274977aea8bab3.ctex"]
+source_file="res://Assets/Sprites/Characters/archer_Character_Sheet.png"
+dest_files=["res://.godot/imported/archer_Character_Sheet.png-96fa8cbf2813bf14379ebab3f976c9cd.ctex"]
 
 [params]
 

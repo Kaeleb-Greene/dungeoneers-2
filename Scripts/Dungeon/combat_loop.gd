@@ -103,6 +103,8 @@ func init_new_room():
 		biomeDisplay.text = "cursed tomb"
 	elif (GameState.current_room_type == "frozen_cavern"):
 		biomeDisplay.text = "frozen cavern"
+	elif (GameState.current_room_type == "dragons_den"):
+		biomeDisplay.text = "dragons den"
 	else:
 		biomeDisplay.text = GameState.current_room_type
 	

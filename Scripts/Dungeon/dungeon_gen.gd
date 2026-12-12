@@ -94,7 +94,7 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 				"frozen_cavern":
 					init_entity_instance(id, {"frost_troll": 4.5, "mammoth": 3.5, "sabertooth_tiger": 2}, _is_boss)
 				"dragons_den":
-					init_entity_instance(id, {"drake": 2.5, "kobald": 7.5}, _is_boss)
+					init_entity_instance(id, {"drake": 2.5, "kobald": 7.5, "wyvern": 1}, _is_boss)
 		elif (!_is_boss) && (_class_type != ""):
 			init_entity_instance(id, {_class_type: -1}, _is_boss)
 		else:
@@ -131,7 +131,7 @@ func get_entity_stats(_type: String) -> Array:
 		"wizard":
 			return [8*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"vegas_fireball": 1, "fireball_maxima": 1, "magical_field": 1}]
 		"archer":
-			return [10*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"arrow_barrage": 1, "longshot": 1, "freeze_arrow": 1}]
+			return [100*party_mults[0], 5*party_mults[1], 0*party_mults[2], {"arrow_barrage": 1, "longshot": 1, "freeze_arrow": 1}]
 		"huntsman":
 			return [15*party_mults[0], 7*party_mults[1], 0*party_mults[2], {"mans_best_friend": 1, "buckshot": 1, "hunters_mark": 1}]
 		"rogue":
@@ -225,7 +225,9 @@ func get_entity_stats(_type: String) -> Array:
 		"kobald":
 			return [10*enemy_mults[0], randi_range(3,4)*enemy_mults[1], 0*enemy_mults[2], {"group_sacrifice": 4, "draconic_trap": 3, "intermediate_strike": 1}]
 		"drake":
-			return [30*enemy_mults[0], 2*enemy_mults[1], 0*enemy_mults[2], {"element_burst": 4, "lesser_draconic_aura": 3, "inhuman_strike": 2}]
+			return [30*enemy_mults[0], 2*enemy_mults[1], 0.1*enemy_mults[2], {"element_burst": 4, "lesser_draconic_aura": 3, "inhuman_strike": 2}]
+		"wyvern":
+			return [35*enemy_mults[0], 3*enemy_mults[1], 0*enemy_mults[2], {"lesser_dragon_breathe": 3, "lesser_draconic_aura": 3, "inhuman_strike": 2}]
 		"dragon":
 			return [150*enemy_mults[0], 6*enemy_mults[1], .2*enemy_mults[2], {"draconic_aura": 2, "dragon_breathe": 4, "dragon_heart": 2}]
 		
