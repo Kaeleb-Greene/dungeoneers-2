@@ -16,15 +16,16 @@
 [ext_resource type="AudioStream" uid="uid://dnx3ggq4j1n0" path="res://Assets/SFX/ButtonClick.mp3" id="9_5xp22"]
 [ext_resource type="AudioStream" uid="uid://dykdu8q03s34k" path="res://Assets/SFX/dragon-studio-armor-impact-from-sword-393843.mp3" id="9_k6pkm"]
 [ext_resource type="AudioStream" uid="uid://6f33k5e7ryqa" path="res://Assets/SFX/PlayCard.mp3" id="9_tyrku"]
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m7ttk"]
-light_mode = 1
+[ext_resource type="AudioStream" uid="uid://cfdn1r2jpup3b" path="res://Assets/SFX/glubglub.mp3" id="10_mjtuy"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ow1eo"]
 light_mode = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k6pkm"]
 bg_color = Color(0.35, 0.35, 0.35, 0.5882353)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m7ttk"]
+light_mode = 1
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1sjcd"]
 
@@ -68,20 +69,10 @@ fill_from = Vector2(0.5, 0.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=232994957]
 
-[node name="ShopkeeperBubble" type="Sprite2D" parent="." unique_id=1434596040]
-z_index = 3
-material = SubResource("CanvasItemMaterial_m7ttk")
-position = Vector2(-200, -200)
-scale = Vector2(5.71, 5.641)
-texture = ExtResource("1_1cyt5")
-
 [node name="ShopMenu" type="Sprite2D" parent="." unique_id=121128836]
+z_index = -1
 scale = Vector2(5.7098217, 5.6406245)
 texture = ExtResource("7_s8dlv")
-
-[node name="Shopkeeper" parent="." unique_id=1372749085 instance=ExtResource("7_ymrm4")]
-position = Vector2(0, -28)
-scale = Vector2(5.71, 5.641)
 
 [node name="ShopMenuUi" type="Sprite2D" parent="." unique_id=1732132923]
 material = SubResource("CanvasItemMaterial_ow1eo")
@@ -117,6 +108,19 @@ offset_top = 16.0
 offset_right = -33.0
 offset_bottom = 405.0
 script = ExtResource("1_k6jq0")
+
+[node name="Shopkeeper" parent="characterStats/upgrades" unique_id=1372749085 instance=ExtResource("7_ymrm4")]
+z_index = -1
+position = Vector2(-362, 256)
+scale = Vector2(5.71, 5.641)
+
+[node name="ShopkeeperBubble" type="Sprite2D" parent="characterStats/upgrades" unique_id=1434596040]
+visible = false
+z_index = 3
+material = SubResource("CanvasItemMaterial_m7ttk")
+position = Vector2(-562, 84)
+scale = Vector2(5.71, 5.641)
+texture = ExtResource("1_1cyt5")
 
 [node name="abilityUpgrade3" type="Button" parent="characterStats/upgrades" unique_id=418779002]
 visible = false
@@ -231,6 +235,11 @@ theme_override_font_sizes/font_size = 25
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="glubglub" type="AudioStreamPlayer2D" parent="characterStats/upgrades" unique_id=406887858]
+stream = ExtResource("10_mjtuy")
+pitch_scale = 0.85
+bus = &"SFX"
 
 [node name="upgradeHero" type="Button" parent="characterStats" unique_id=407854011]
 layout_mode = 0
