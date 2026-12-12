@@ -126,6 +126,7 @@ offset_bottom = -68.0
 position = Vector2(0, -32)
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=599037712]
+visible = false
 scale = Vector2(0.5, 0.5)
 occluder = SubResource("OccluderPolygon2D_5wdr1")
 
