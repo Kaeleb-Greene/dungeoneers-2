@@ -442,14 +442,9 @@ func _on_inspectable_mouse_entered(character: Node) -> void:
 		info_tooltip.show_info(character.get_inspection_data())
 	
 func _on_inspectable_mouse_exited(character: Node) -> void:
-	if currently_hovered != character:
+	if currently_hovered == character:
 		info_tooltip.hide_info()
-		currently_hovered = character
-		info_tooltip.show_info(character.get_inspection_data())
-		return
-		
-	currently_hovered = null
-	info_tooltip.hide_info()
+		currently_hovered = null
 
 func execute_selected_card(targets: Array[Node]) -> void:
 	
@@ -475,9 +470,11 @@ func execute_selected_card(targets: Array[Node]) -> void:
 	else:
 		#clear selection information
 		selected_card_key = ""
+		selected_card_node = null
+		card_key = ""
 		valid_targets.clear()
 		
-		start_current_turn()
+		combat_state = CombatState.PLAYER_INPUT
 
 func get_enemy_card_chances(card_types: Dictionary) -> String:
 	var total_weight: float = 0.0
@@ -545,9 +542,6 @@ func _on_enemy_turn_timer_timeout():
 	if (!card_key.is_empty()):
 		print(active_character.type, " played ", card_key)
 		$HUD/Panel/ScrollContainer/GridContainer/Label.text = str(active_character.type) + " played " + card_key
-
-
-
 
 		var used_card = CONTROL.use_card(enemy, card_key, target, enemy_queue, party_queue)
 		
@@ -767,7 +761,10 @@ func _on_character_died(character: Node) -> void:
 	
 	# Only finish the room when the last enemy dies.
 	if was_enemy and enemy_queue.is_empty():
-		level_finish()
+		if character.type == "dragon":
+			level_finish(true)
+		else:
+			level_finish(false)
 		return
 	
 	#Stop the enemy from continuing turn if they are dead
@@ -825,7 +822,7 @@ func clear_room():
 	active_character = null
 	card_key = ""
 
-func level_finish() -> void:
+func level_finish(final_level: bool) -> void:
 	print_rich("[color=green]level_finish is being run")
 	#check to make sure we aren't running code outside of the tree
 	if (!is_inside_tree()):
@@ -837,14 +834,27 @@ func level_finish() -> void:
 		return
 		
 	room_transitioning = true;
-	
 	var viewport = get_viewport_rect().size
-	$FloorCleared/FloorClearedVisual.position = Vector2(viewport.x/2, viewport.y/2)
-	$FloorCleared/AnimationPlayer.play("floor_cleared_fade_in")
-	await get_tree().create_timer(1.5).timeout
-	$FloorCleared/AnimationPlayer.play("floor_cleared_fade_out")
-	
 	clear_room()
+	
+	if (!final_level):
+		$FloorCleared/FloorClearedVisual.position = Vector2(viewport.x/2, viewport.y/2)
+		$FloorCleared/AnimationPlayer.play("floor_cleared_fade_in")
+		await get_tree().create_timer(1.5).timeout
+		$FloorCleared/AnimationPlayer.play("floor_cleared_fade_out")
+	else:
+		$Victory/VictoryVisual.position = Vector2(viewport.x/2, viewport.y/2)
+		$Victory/AnimationPlayer.play("victory_fade_in")
+		await get_tree().create_timer(1.5).timeout
+		transitions.go_to_main_menu(get_tree())
+		GameState.current_room_type = "crypt"
+		GameState.available_room_types = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern"]
+		GameState.selected_party = ["", "", ""]
+		GameState.current_character_stats = []
+		GameState.unlocked_cards = [[], [], []]
+		GameState.current_level = 1
+		GameState.current_character_levels = [1, 1, 1]
+		return
 	
 	#increment the current_level by 1
 	GameState.current_level += 1;

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://babgk1uv7l72w" path="res://Scenes/dungeon_HUD.tscn" id="2_5v1xs"]
 [ext_resource type="Texture2D" uid="uid://dhb4nqxuws2ee" path="res://Assets/KeyArt/DefeatScreen.png" id="2_7qtdt"]
 [ext_resource type="Texture2D" uid="uid://dtbjuieb5h6ip" path="res://Assets/KeyArt/FloorClearedScreen.png" id="3_3e5al"]
+[ext_resource type="Texture2D" uid="uid://ddhg18t5j3ppl" path="res://Assets/KeyArt/VictoryScreen.png" id="4_8w6hi"]
 [ext_resource type="Script" uid="uid://b03urwkf6y7ui" path="res://Scripts/Dungeon/camera_handling.gd" id="4_dcl0p"]
 [ext_resource type="Texture2D" uid="uid://bck5fxp0oa21w" path="res://Assets/KeyArt/crypt_background_test_1.png" id="4_l3tba"]
 [ext_resource type="Texture2D" uid="uid://jmmg0x3l4wiq" path="res://Assets/KeyArt/FloorCounter.png" id="4_ocu3a"]
@@ -156,6 +157,67 @@ _data = {
 &"game_over_fade_in": SubResource("Animation_cqf22")
 }
 
+[sub_resource type="Animation" id="Animation_4pjem"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VictoryVisual:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_umkyv"]
+resource_name = "victory_fade_in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 0.4509804)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VictoryVisual:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8yak2"]
+_data = {
+&"RESET": SubResource("Animation_4pjem"),
+&"victory_fade_in": SubResource("Animation_umkyv")
+}
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oqkf0"]
 light_mode = 1
 
@@ -243,6 +305,27 @@ texture = ExtResource("3_3e5al")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="FloorCleared" unique_id=2067342475]
 libraries/ = SubResource("AnimationLibrary_aqmfk")
+
+[node name="Victory" type="CanvasLayer" parent="." unique_id=1162338809]
+
+[node name="ColorRect" type="ColorRect" parent="Victory" unique_id=1282986949]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VictoryVisual" type="Sprite2D" parent="Victory" unique_id=1923232788]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(12, -58)
+scale = Vector2(4, 4)
+texture = ExtResource("4_8w6hi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Victory" unique_id=1231673304]
+libraries/ = SubResource("AnimationLibrary_8yak2")
 
 [node name="InfoToolTip" parent="." unique_id=180719780 instance=ExtResource("6_5v1xs")]
 
@@ -521,9 +604,9 @@ position = Vector2(352.14545, -238.05634)
 [node name="torchRightLight" type="PointLight2D" parent="LightController/torchRight" unique_id=2117355028]
 position = Vector2(-0.14544678, 0.05633545)
 color = Color(1, 0.49803922, 0.30588236, 1)
+energy = 0.1
 shadow_enabled = true
 shadow_filter = 1
-shadow_filter_smooth = 0.5
 shadow_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_ixqhf")
 texture_scale = 1.75
@@ -544,7 +627,6 @@ position = Vector2(-352, -238)
 color = Color(1, 0.49803922, 0.30588236, 1)
 shadow_enabled = true
 shadow_filter = 1
-shadow_filter_smooth = 2.5
 shadow_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_ixqhf")
 texture_scale = 1.75

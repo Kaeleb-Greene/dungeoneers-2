@@ -9,6 +9,7 @@ signal clicked(card: Node)
 var card_key: String = ""
 
 func _ready() -> void:
+	print("CARD INIT")
 	z_index = 3
 
 func set_title_text(new_text: String) -> void:

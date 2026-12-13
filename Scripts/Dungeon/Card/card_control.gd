@@ -290,15 +290,17 @@ func on_hovered_over_card(card: Node) -> void:
 func on_hovered_off_card(card: Node) -> void:
 	highlight_card(card, false)
 	
+	is_hovering_on_card = false
+	
 	var new_card_hovered = raycast_check_for_event()
 
 	if new_card_hovered && new_card_hovered.is_in_group("Card"):
 		tooltip.description_visual.text = ""
 		tooltip.show_info(get_inspection_data(new_card_hovered.card_key))
 		highlight_card(new_card_hovered, true)
+		is_hovering_on_card = true
 	else:
 		tooltip.hide_info()
-		is_hovering_on_card = false
 	
 func highlight_card(card: Node, hovered: bool) -> void:
 	if hovered:

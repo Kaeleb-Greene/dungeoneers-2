@@ -56,6 +56,8 @@ func _ready() -> void:
 	load_character_sprite()
 	position_character_sprite()
 	
+	$Sprite2D.get_occluder_from_sprite()
+	
 	var new_rect = RectangleShape2D.new()
 	new_rect.size = $Sprite2D.texture.get_size() * $Sprite2D.scale
 	$Area2D/CollisionShape2D.shape = new_rect

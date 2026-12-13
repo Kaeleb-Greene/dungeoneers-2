@@ -3,10 +3,16 @@
 [ext_resource type="Script" uid="uid://b83ifremfhkea" path="res://Scripts/Dungeon/healthbar.gd" id="1_k4tqu"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="2_1v5t1"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_bngtt"]
+light_mode = 1
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3tba"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqbxe"]
 bg_color = Color(0.97578365, 0.36458057, 0.37011904, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lv041"]
+light_mode = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ixqhf"]
 bg_color = Color(0.07839279, 0.07839279, 0.07839279, 1)
@@ -21,8 +27,12 @@ shadow_offset = Vector2(0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkps8"]
 bg_color = Color(11.708403, 11.708403, 11.708403, 1)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1v5t1"]
+light_mode = 1
+
 [node name="Healthbar" type="ProgressBar" unique_id=1520229966]
 z_index = 2
+material = SubResource("CanvasItemMaterial_bngtt")
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -40,6 +50,7 @@ script = ExtResource("1_k4tqu")
 z_index = 1
 z_as_relative = false
 y_sort_enabled = true
+material = SubResource("CanvasItemMaterial_lv041")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,6 +67,7 @@ wait_time = 0.4
 one_shot = true
 
 [node name="Label" type="Label" parent="." unique_id=785288521]
+material = SubResource("CanvasItemMaterial_1v5t1")
 layout_mode = 0
 offset_top = -4.0
 offset_right = 120.0

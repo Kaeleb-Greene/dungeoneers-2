@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dpwe75oo0aklk" path="res://Scenes/healthbar.tscn" id="3_4frha"]
 [ext_resource type="Texture2D" uid="uid://n4847v2lp1jd" path="res://Assets/Sprites/Characters/archer_Character_Sheet.png" id="3_5wdr1"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="3_6x04s"]
+[ext_resource type="Script" uid="uid://s45js4q4x1oi" path="res://Scripts/Dungeon/bitmask_light_occluder.gd" id="4_m2fy5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jgrui"]
 resource_local_to_scene = true
@@ -84,6 +85,9 @@ _data = {
 &"hitflash": SubResource("Animation_l5neg")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ilck6"]
+light_mode = 1
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_5wdr1"]
 polygon = PackedVector2Array(20, -42, -24, -42, -44, 12, -28, 120, 34, 122, 40, 80, 48, 32, 40, -20)
 
@@ -96,6 +100,7 @@ material = SubResource("ShaderMaterial_jgrui")
 position = Vector2(1, -1.0000038)
 scale = Vector2(4, 4)
 texture = ExtResource("3_5wdr1")
+script = ExtResource("4_m2fy5")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=996653031]
 
@@ -109,6 +114,7 @@ libraries/ = SubResource("AnimationLibrary_l5neg")
 
 [node name="Label" type="Label" parent="." unique_id=95070399]
 z_index = 1
+material = SubResource("CanvasItemMaterial_ilck6")
 offset_left = -60.0
 offset_top = -102.0
 offset_right = -20.0
@@ -126,7 +132,6 @@ offset_bottom = -68.0
 position = Vector2(0, -32)
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=599037712]
-visible = false
 scale = Vector2(0.5, 0.5)
 occluder = SubResource("OccluderPolygon2D_5wdr1")
 
