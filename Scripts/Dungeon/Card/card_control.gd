@@ -239,8 +239,11 @@ var card_def: Dictionary = {
 	#region DRAGON DEN
 	
 	### DRAKE ###
-	"element_burst": ["attack", 0.5, "Attack for 1.75x damage, deal random curse to player(frozen, burn, slowness, vulnerable, petrified).", "enemy", "none", true],
-	"lesser_draconic_aura": ["curse", 1, "Apply weakness and vulnerable to all party members for 1 turn.", "all_enemies", "none", true],
+	"air_burst": ["attack", 1.75, "Attack for 1.75x damage, apply vulnerable to all enemies for 1 turn.", "enemy", "none", true],
+	"earth_burst": ["attack", 1.25, "Attack for 1.25x damage, apply defense bonus to self for 1 turn.", "enemy", "none", true],
+	"water_burst": ["attack", 1.5, "Attack for 1.5x damage, chance to apply weakness to all enemies for 1 turn.", "all_enemies", "none", true],
+	"fire_burst": ["attack", 2, "Attack for 2x damage, apply burn to all enemies for 1 turn.", "enemy", "none", true],
+	"lesser_draconic_aura": ["curse", 1, "Apply weakness and vulnerable to party member for 1 turn.", "all_enemies", "none", true],
 	
 	### KOBOLD ###
 	"draconic_sacrifice": ["special", 1, "if no drakes are present in the room can take away half the health of every kobold to summon a drake. Else: kills all kobolds and doubles the drakes attack and health and adds a 0.25x defense modifier.", "ally", "none", true],
@@ -765,15 +768,17 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						if random <= 80:
 							target.add_modifier(&"freeze_next", &"start_of_turn", effect_value, 1, 1, owner)
 					
-					"element_burst":
-						base_damage = owner.stats[1] * (effect_value+1.25)
-						var curse: String = [&"weakness", &"petrify_next", &"poison_next", &"vulnerable", &"slowness"].pick_random()
+					"air_burst":
+						target.add_modifier(&"vulnerable", &"incoming_damage", 1.5, 1, 1, owner)
+					
+					"earth_burst":
+						owner.add_modifier(&"defense_bonus", &"incoming_damage", 0.75, 1, 1, owner)
 						
-						if (curse == &"weakness" || curse == &"slowness"):
-							target.add_modifier(curse, &"start_of_turn", effect_value, 1, 1, owner)
-						else:
-							target.add_modifier(curse, &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
-						damage_applied = true
+					"water_burst":
+						target.add_modifier(&"weakness", &"outgoing_damage", 0.85, 1, 1, owner)
+					
+					"fire_burst":
+						target.add_modifier(&"poison_next", &"start_of_turn", effect_value*2, 1, 1, owner)
 					
 					"dragon_breathe":
 						target.add_modifier(&"poison_next", &"start_of_turn", effect_value*2, 3, 3, owner)
@@ -1152,13 +1157,13 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						var summon: bool = true
 						
 						for enemy in all_enemies:
-							if (enemy.type == "drake"):
+							if (enemy.type in ["drake_air", "drake_water", "drake_earth", "drake_fire", "wyvern"]):
 								summon = false
 						
 						if (summon == true):
 							for enemy in all_enemies:
 								modifier_system.deal_damage(owner, enemy, enemy.max_health/2, all_enemies+all_party)
-							COMBAT.spawn_enemies("drake", 1)
+							COMBAT.spawn_enemies(["drake_air", "drake_water", "drake_earth", "drake_fire", "wyvern"].pick_random(), 1)
 						else:
 							for enemy in all_enemies:
 								if (enemy.type != "drake"):
