@@ -119,7 +119,7 @@ func init_new_room():
 		spawn_enemies()
 	else:
 		spawn_boss()
-
+	
 func spawn_party() -> void:
 	GameState.current_party.clear()
 	
@@ -821,6 +821,7 @@ func clear_room():
 				turn_queue.append(character)
 				
 	#reset interactive values
+	active_turn_index = 0
 	active_character = null
 	card_key = ""
 
@@ -836,6 +837,12 @@ func level_finish() -> void:
 		return
 		
 	room_transitioning = true;
+	
+	var viewport = get_viewport_rect().size
+	$FloorCleared/FloorClearedVisual.position = Vector2(viewport.x/2, viewport.y/2)
+	$FloorCleared/AnimationPlayer.play("floor_cleared_fade_in")
+	await get_tree().create_timer(1.5).timeout
+	$FloorCleared/AnimationPlayer.play("floor_cleared_fade_out")
 	
 	clear_room()
 	
@@ -859,7 +866,8 @@ func level_finish() -> void:
 		push_error("No characters available to start the next room")
 		return
 	
-	active_character = turn_queue[0]
+	active_turn_index = 0
+	active_character = null
 	start_current_turn()
 
 func game_over() -> void:

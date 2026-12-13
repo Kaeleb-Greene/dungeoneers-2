@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bap2s1muyvax7" path="res://Scripts/Dungeon/combat_loop.gd" id="1_oavya"]
 [ext_resource type="PackedScene" uid="uid://babgk1uv7l72w" path="res://Scenes/dungeon_HUD.tscn" id="2_5v1xs"]
 [ext_resource type="Texture2D" uid="uid://dhb4nqxuws2ee" path="res://Assets/KeyArt/DefeatScreen.png" id="2_7qtdt"]
+[ext_resource type="Texture2D" uid="uid://dtbjuieb5h6ip" path="res://Assets/KeyArt/FloorClearedScreen.png" id="3_3e5al"]
 [ext_resource type="Script" uid="uid://b03urwkf6y7ui" path="res://Scripts/Dungeon/camera_handling.gd" id="4_dcl0p"]
 [ext_resource type="Texture2D" uid="uid://bck5fxp0oa21w" path="res://Assets/KeyArt/crypt_background_test_1.png" id="4_l3tba"]
 [ext_resource type="Texture2D" uid="uid://jmmg0x3l4wiq" path="res://Assets/KeyArt/FloorCounter.png" id="4_ocu3a"]
@@ -29,7 +30,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GameOverVisual:modulate")
+tracks/0/path = NodePath("FloorClearedVisual:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -50,21 +51,33 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GameOverVisual:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
-[sub_resource type="Animation" id="Animation_cqf22"]
-resource_name = "game_over_fade_in"
+[sub_resource type="Animation" id="Animation_8w6hi"]
+resource_name = "floor_cleared_fade_in"
 length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GameOverVisual:modulate")
+tracks/0/path = NodePath("FloorClearedVisual:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0), Color(0.97, 0.97, 0.97, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -79,9 +92,67 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 0), Color(0, 0, 0, 0.4509804)]
 }
 
+[sub_resource type="Animation" id="Animation_3e5al"]
+resource_name = "floor_cleared_fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0.4509804), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FloorClearedVisual:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cqf22"]
+resource_name = "game_over_fade_in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 0.4509804)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GameOverVisual:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aqmfk"]
 _data = {
 &"RESET": SubResource("Animation_7qtdt"),
+&"floor_cleared_fade_in": SubResource("Animation_8w6hi"),
+&"floor_cleared_fade_out": SubResource("Animation_3e5al"),
 &"game_over_fade_in": SubResource("Animation_cqf22")
 }
 
@@ -149,6 +220,28 @@ scale = Vector2(4, 4)
 texture = ExtResource("2_7qtdt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="GameOver" unique_id=787062037]
+libraries/ = SubResource("AnimationLibrary_aqmfk")
+
+[node name="FloorCleared" type="CanvasLayer" parent="." unique_id=1481767957]
+
+[node name="ColorRect" type="ColorRect" parent="FloorCleared" unique_id=315130068]
+modulate = Color(1, 1, 1, 0)
+top_level = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="FloorClearedVisual" type="Sprite2D" parent="FloorCleared" unique_id=1186532165]
+modulate = Color(1, 1, 1, 0)
+top_level = true
+position = Vector2(12, -58)
+scale = Vector2(4, 4)
+texture = ExtResource("3_3e5al")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FloorCleared" unique_id=2067342475]
 libraries/ = SubResource("AnimationLibrary_aqmfk")
 
 [node name="InfoToolTip" parent="." unique_id=180719780 instance=ExtResource("6_5v1xs")]

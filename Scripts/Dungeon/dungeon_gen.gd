@@ -94,7 +94,7 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 				"frozen_cavern":
 					init_entity_instance(id, {"frost_troll": 4.5, "mammoth": 3.5, "sabertooth_tiger": 2}, _is_boss)
 				"dragons_den":
-					init_entity_instance(id, {"drake": 2.5, "kobold": 7.5, "wyvern": 1}, _is_boss)
+					init_entity_instance(id, {["drake_air", "drake_water", "drake_earth", "drake_fire"].pick_random(): 2.5, "kobold": 7.5, "wyvern": 1}, _is_boss)
 		elif (!_is_boss) && (_class_type != ""):
 			init_entity_instance(id, {_class_type: -1}, _is_boss)
 		else:
@@ -224,10 +224,16 @@ func get_entity_stats(_type: String) -> Array:
 		#DRAGONS DEN
 		"kobold":
 			return [10*enemy_mults[0], randi_range(3,4)*enemy_mults[1], 0*enemy_mults[2], {"draconic_sacrifice": 4, "draconic_trap": 3, "intermediate_strike": 1}]
-		"drake":
-			return [30*enemy_mults[0], 2*enemy_mults[1], 0.1*enemy_mults[2], {"element_burst": 4, "lesser_draconic_aura": 3, "inhuman_strike": 2}]
+		"drake_air":
+			return [20*enemy_mults[0], 4*enemy_mults[1], 0.1*enemy_mults[2], {"air_burst": 2, "lesser_draconic_aura": 1, "inhuman_strike": 3}]
+		"drake_earth":
+			return [35*enemy_mults[0], 2*enemy_mults[1], 0.2*enemy_mults[2], {"earth_burst": 2, "lesser_draconic_aura": 1, "inhuman_strike": 3}]
+		"drake_water":
+			return [25*enemy_mults[0], 3*enemy_mults[1], 0.1*enemy_mults[2], {"water_burst": 2, "lesser_draconic_aura": 1, "inhuman_strike": 4}]
+		"drake_fire":
+			return [20*enemy_mults[0], 4*enemy_mults[1], 0.1*enemy_mults[2], {"fire_burst": 2, "lesser_draconic_aura": 1, "inhuman_strike": 3}]
 		"wyvern":
-			return [35*enemy_mults[0], 4*enemy_mults[1], 0.1*enemy_mults[2], {"lesser_dragon_breathe": 2, "lesser_draconic_aura": 2, "inhuman_strike": 3}]
+			return [35*enemy_mults[0], 4*enemy_mults[1], 0.1*enemy_mults[2], {"lesser_dragon_breathe": 2, "lesser_draconic_aura": 1, "inhuman_strike": 3}]
 		"dragon":
 			return [150*enemy_mults[0], 6*enemy_mults[1], 0.2*enemy_mults[2], {"draconic_aura": 2, "dragon_breathe": 4, "dragon_heart": 2}]
 		

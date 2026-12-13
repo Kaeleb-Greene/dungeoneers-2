@@ -273,29 +273,30 @@ func _on_ability_upgrade_2_pressed() -> void:
 			abilityText.text =  str(abilitySave) + " "
 
 func _on_proceed_button_pressed() -> void:	
-	SFX[2].play()
-	print(upgradeToken)
-	GameState.available_room_types.erase(GameState.current_room_type)
-	var rooms: Array[String] = GameState.available_room_types
-	
-	if rooms.size() > 0:
-		if GameState.current_level < 25:
-			GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
+	if (upgradeToken <= 0):
+		SFX[2].play()
+		print(upgradeToken)
+		GameState.available_room_types.erase(GameState.current_room_type)
+		var rooms: Array[String] = GameState.available_room_types
+		
+		if rooms.size() > 0:
+			if GameState.current_level < 25:
+				GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
+			else:
+				GameState.current_room_type = "dragons_den"
+			
+			GameState.current_character_levels = [hero1Level, hero2Level, hero3Level]
+			GameState.current_character_stats[0] = [hero1Health, hero1Attack, hero1Defense]
+			GameState.current_character_stats[1] = [hero2Health, hero2Attack, hero2Defense]
+			GameState.current_character_stats[2] = [hero3Health, hero3Attack, hero3Defense]
+			
+			if(hero1Ability1 == true || hero1Ability2 == true):
+				GameState.new_unlock_cards.append(hero1AbilArray)
+			if(hero2Ability1 == true || hero2Ability2 == true):
+				GameState.new_unlock_cards.append(hero2AbilArray)
+			if(hero3Ability1 == true || hero3Ability2 == true):
+				GameState.new_unlock_cards.append(hero3AbilArray)
+			if(upgradeToken == 0):
+				transitions.start_dungeon(get_tree())
 		else:
-			GameState.current_room_type = "dragons_den"
-		
-		GameState.current_character_levels = [hero1Level, hero2Level, hero3Level]
-		GameState.current_character_stats[0] = [hero1Health, hero1Attack, hero1Defense]
-		GameState.current_character_stats[1] = [hero2Health, hero2Attack, hero2Defense]
-		GameState.current_character_stats[2] = [hero3Health, hero3Attack, hero3Defense]
-		
-		if(hero1Ability1 == true || hero1Ability2 == true):
-			GameState.new_unlock_cards.append(hero1AbilArray)
-		if(hero2Ability1 == true || hero2Ability2 == true):
-			GameState.new_unlock_cards.append(hero2AbilArray)
-		if(hero3Ability1 == true || hero3Ability2 == true):
-			GameState.new_unlock_cards.append(hero3AbilArray)
-		if(upgradeToken == 0):
-			transitions.start_dungeon(get_tree())
-	else:
-		push_error("No Available Room Types")
+			push_error("No Available Room Types")
