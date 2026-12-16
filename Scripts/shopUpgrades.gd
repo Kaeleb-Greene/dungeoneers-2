@@ -14,6 +14,9 @@ var toolTipReady = 0
 var hero1Array: Array = charAbilities.get_cards_for_class(GameState.selected_party[0])
 var hero2Array: Array = charAbilities.get_cards_for_class(GameState.selected_party[1])
 var hero3Array: Array = charAbilities.get_cards_for_class(GameState.selected_party[2])
+
+
+
 # 4 5 6 for the 3 abilities. 
 #4 is base ability for each character
 
