@@ -106,10 +106,12 @@ func init_new_room():
 	var biomeDisplay: Label = $HUD/floorHUD/biomeDisplay
 	if (GameState.current_room_type == "enchanted_library"):
 		biomeDisplay.text = "enchanted library"
+	elif (GameState.current_room_type == "hellscape"):
+		biomeDisplay.text = "hades depth"
 	elif (GameState.current_room_type == "cursed_tomb"):
 		biomeDisplay.text = "cursed tomb"
 	elif (GameState.current_room_type == "frozen_cavern"):
-		biomeDisplay.text = "frozen cavern"
+		biomeDisplay.text = "frostbit tundra"
 	elif (GameState.current_room_type == "dragons_den"):
 		biomeDisplay.text = "dragons den"
 	else:
