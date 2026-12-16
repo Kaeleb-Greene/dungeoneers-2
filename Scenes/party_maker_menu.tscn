@@ -148,6 +148,7 @@ icon = ExtResource("12_li5hr")
 expand_icon = true
 
 [node name="knightInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/knight" unique_id=1970291156]
+visible = false
 layout_mode = 0
 offset_left = 10.0
 offset_top = 4.0

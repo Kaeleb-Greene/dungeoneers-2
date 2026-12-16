@@ -77,7 +77,7 @@ var card_def: Dictionary = {
 
 	### CLERIC ###
 	"blessing": ["heal", 1.3, "Heal a party member for 30% of their max hp", "ally", "cleric", true, "Blessing"],
-	"heavenly_blow": ["attack", 1, "Strike the enemy dealing Nx damage (n equals the number of party members above half health not including summons)", "enemy", "cleric", false, "Heavenly Blow"],
+	"heavenly_blow": ["attack", 1, "Strike the enemy dealing a multiple of damage based on total party members above half health", "enemy", "cleric", false, "Heavenly Blow"],
 	"heavenly_blessing": ["heal", 1.2, "Heal your whole party for 20% of each max health", "all_allies", "cleric", false, "Heavenly Blessing"],
 	
 	### ALCHEMIST ###
