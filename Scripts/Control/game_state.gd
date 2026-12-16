@@ -1,7 +1,7 @@
 extends Node
 
 var current_level: int = 1
-var current_room_type: String = "frozen_cavern"
+var current_room_type: String = "crypt"
 var available_basic_room_types: Array[String] = ["crypt", "swamp", "cursed_tomb"]
 var available_advanced_room_types: Array[String] = ["enchanted_library", "frozen_cavern", "hellscape"]
 var selected_party: Array[String] = ["", "", ""]

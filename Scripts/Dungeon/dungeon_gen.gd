@@ -367,7 +367,7 @@ func init_entity_instance(id: Node, _type: Dictionary, is_boss: bool, _owner: No
 			starting_cards = [available_cards.keys()[0]]
 		else:
 			if slot <= 3:
-				starting_cards = ["basic_attack", available_cards.keys()[0], available_cards.keys()[1], available_cards.keys()[2]]
+				starting_cards = ["basic_attack", available_cards.keys()[0]]
 				for card in GameState.unlocked_cards[slot-1]:
 					if !starting_cards.has(card):
 						starting_cards.append(card)
