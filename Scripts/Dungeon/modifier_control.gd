@@ -41,9 +41,8 @@ func process_owner_start_of_turn_trigger(owner: Node, party_list: Array[Node], e
 				&"explosive":
 					#Save the values before consuming
 					var trap_damage: float = float(modifier.get("value", 0.0))
-					
-					var damage: float = deal_damage(owner, character, trap_damage, party_list+enemy_list)
-					character.take_damage(damage)
+				
+					character.process_explosive_effect(trap_damage, character, party_list+enemy_list)
 					
 					#Consume the trap
 					character.consume_modifier(i)
