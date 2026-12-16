@@ -28,7 +28,7 @@ var card_def: Dictionary = {
 	#region TANK
 	
 	### KNIGHT ###
-		"mighty_blow": ["attack", 1, "Strike a heavy blow to an enemy dealing 1.5x dmg, if target is below half hp deal 2x dmg.", "enemy", "knight", true, "Mighty Blow"],
+		"decisive_blow": ["attack", 1, "Strike a heavy blow to an enemy dealing 1x dmg, if target is below half hp deal 3x dmg.", "enemy", "knight", true, "Decisive Blow"],
 		"swordsmanship": ["buff", 1.5, "Parry the next attack towards you and deal 1x dmg to the Attacker, if the attackers dmg stat is higher than it fails.", "self", "knight", false, "Noble Swordsman"],
 		"knights_defense": ["buff", 1, "Shield a party member absorbing the damage for them for 1 turn.", "other_ally", "knight", false, "Knights Defense"],
 	
@@ -43,7 +43,7 @@ var card_def: Dictionary = {
 		"drunken_rage": ["curse", 2, "Go berserk dealing 2x dmg for the next 2 attacks, but become petrified afterwards", "self", "barbarian", false, "Drunken Rage"],
 		
 	### NECROMANCER ###
-		"arise": ["special", .5, "Summon a skeleton .5x dmg on your turn that attacks for 1x damage (cannot exceed 6 total party members)", "self", "necromancer", true, "Arise"],
+		"arise": ["special", .5, "Summon a skeleton with .5x your dmg on your turn that attacks for 1x damage (cannot exceed 6 total party members)", "self", "necromancer", true, "Arise"],
 		"soul_reaping": ["attack", .5, "Deal .5x dmg to an enemy stealing health for yourself", "enemy", "necromancer", false, "Soul Reaping"],
 		"spirit_sacrifice": ["attack", 1, "Destroy all active skeletons attacking for 1x damage + 1.5x dmg per skeleton", "enemy", "necromancer", false, "Spirit Sacrifice"],
 	
@@ -547,11 +547,11 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 				
 				#Unique Card Calculations
 				match card_key:
-					"mighty_blow":
+					"decisive_blow":
 						if target.stats[0] < (target.max_health * 0.5):
-							base_damage = owner.stats[1] * (effect_value+1.0)
+							base_damage = owner.stats[1] * (effect_value+2.0)
 						else:
-							base_damage = owner.stats[1] * (effect_value+.5)
+							base_damage = owner.stats[1]
 						damage_applied = true
 					
 					"vegas_fireball":
