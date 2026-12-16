@@ -43,7 +43,7 @@ var card_def: Dictionary = {
 		"drunken_rage": ["curse", 2, "Go berserk dealing 2x dmg for the next 2 attacks, but become petrified afterwards", "self", "barbarian", false, "Drunken Rage"],
 		
 	### NECROMANCER ###
-		"arise": ["special", .5, "Summon a skeleton .5x dmg on your turn that attacks for 1x damage (cannot exceed 6 total party members)", "self", "necromancer", true, "Arise"],
+		"arise": ["special", .5, "Summon a skeleton with .5x your dmg on your turn that attacks for 1x damage (cannot exceed 6 total party members)", "self", "necromancer", true, "Arise"],
 		"soul_reaping": ["attack", .5, "Deal .5x dmg to an enemy stealing health for yourself", "enemy", "necromancer", false, "Soul Reaping"],
 		"spirit_sacrifice": ["attack", 1, "Destroy all active skeletons attacking for 1x damage + 1.5x dmg per skeleton", "enemy", "necromancer", false, "Spirit Sacrifice"],
 	
