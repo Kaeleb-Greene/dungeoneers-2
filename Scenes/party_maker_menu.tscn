@@ -10,8 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://bhnebrfifdxk1" path="res://Assets/Sprites/Characters/barbarian_Character_Sheet.png" id="5_f0ljd"]
 [ext_resource type="Texture2D" uid="uid://dvob1e5euo6lb" path="res://Assets/Sprites/Characters/druid_Character_Sheet.png" id="6_y2m31"]
 [ext_resource type="Texture2D" uid="uid://b8cijywp16tyq" path="res://Assets/Sprites/Characters/cleric_Character_Sheet.png" id="7_6qfc2"]
-[ext_resource type="Texture2D" uid="uid://bi2sx7qnvtoyb" path="res://Assets/Sprites/Characters/dwarf_Character_Sheet.png" id="7_cppft"]
+[ext_resource type="Texture2D" uid="uid://bi2sx7qnvtoyb" path="res://Assets/Sprites/Characters/Dwarf_Character_Sheet.png" id="7_cppft"]
 [ext_resource type="Texture2D" uid="uid://dosaykar0d5pq" path="res://Assets/Sprites/Characters/Necromancer_Character_Sheet.png" id="8_li5hr"]
+[ext_resource type="Texture2D" uid="uid://b5mjs88g0ileq" path="res://Assets/KeyArt/heroDescription.png" id="8_ykx2r"]
 [ext_resource type="Texture2D" uid="uid://ckkgpskmioka" path="res://Assets/Sprites/Characters/Rogue_Character_Sheet.png" id="9_hp2vl"]
 [ext_resource type="Texture2D" uid="uid://b4d45in3smes1" path="res://Assets/Sprites/Characters/alchemist_Character_Sheet.png" id="10_4l62t"]
 [ext_resource type="Texture2D" uid="uid://drt4msnya3xj4" path="res://Assets/Sprites/Characters/wizard_Character_Sheet.png" id="10_6qfc2"]
@@ -34,6 +35,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(4, 4)
 script = ExtResource("1_wyj0u")
 
 [node name="EnterDungeon" type="AudioStreamPlayer2D" parent="." unique_id=1029230167]
@@ -56,7 +58,7 @@ color = Color(0, 0, 0, 1)
 texture = ExtResource("1_13gvv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=183609359]
-zoom = Vector2(5.6, 5.6)
+zoom = Vector2(1.4, 1.4)
 
 [node name="readyButtonLabel" type="Label" parent="." unique_id=493599771]
 layout_mode = 0
@@ -75,10 +77,10 @@ modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0.25565878, 0.25565878, 0.25565878, 1)
 top_level = true
 layout_mode = 0
-offset_left = -34.0
-offset_top = -59.0
-offset_right = 90.0
-offset_bottom = -45.0
+offset_left = -151.0
+offset_top = -253.0
+offset_right = 375.0
+offset_bottom = -178.0
 theme_override_font_sizes/font_size = 7
 
 [node name="charSelectPanel" type="Panel" parent="." unique_id=1543271516]
@@ -137,6 +139,7 @@ columns = 3
 layout_mode = 2
 
 [node name="knightButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/knight" unique_id=186055737]
+custom_maximum_size = Vector2(40, 40)
 layout_mode = 0
 offset_left = 11.0
 offset_top = 5.0
@@ -144,6 +147,53 @@ offset_right = 51.0
 offset_bottom = 45.0
 icon = ExtResource("12_li5hr")
 expand_icon = true
+
+[node name="knightInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/knight" unique_id=1970291156]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+mouse_behavior_recursive = 2
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="knightTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/knight/knightInfo" unique_id=64256030]
+layout_mode = 0
+offset_left = -24.5
+offset_top = -8.5
+offset_right = 67.5
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 18
+text = "Knight"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="knightHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/knight/knightInfo" unique_id=1282446081]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="knightAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/knight/knightInfo" unique_id=1668838065]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
 
 [node name="wizard" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1900826818]
 layout_mode = 2
@@ -157,6 +207,52 @@ offset_bottom = 45.0
 icon = ExtResource("10_6qfc2")
 expand_icon = true
 
+[node name="wizardInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/wizard" unique_id=862968578]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 47.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="wizardTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardInfo" unique_id=487365608]
+layout_mode = 0
+offset_left = -24.5
+offset_top = -8.5
+offset_right = 67.5
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 18
+text = "Wizard"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="wizardHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardInfo" unique_id=500676034]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="wizardAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardInfo" unique_id=1013782640]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
+
 [node name="cleric" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1581088423]
 layout_mode = 2
 
@@ -169,6 +265,52 @@ offset_bottom = 45.0
 icon = ExtResource("7_6qfc2")
 expand_icon = true
 
+[node name="clericInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/cleric" unique_id=246004895]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="clericTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/cleric/clericInfo" unique_id=114334332]
+layout_mode = 0
+offset_left = -24.5
+offset_top = -8.5
+offset_right = 67.5
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 18
+text = "Cleric"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="clericHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/cleric/clericInfo" unique_id=692579482]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="clericAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/cleric/clericInfo" unique_id=208608076]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
+
 [node name="barbarian" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=357865857]
 layout_mode = 2
 
@@ -180,6 +322,52 @@ offset_right = 51.0
 offset_bottom = 45.0
 icon = ExtResource("5_f0ljd")
 expand_icon = true
+
+[node name="barbarianInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/barbarian" unique_id=1568166035]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="barbarianTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianInfo" unique_id=110862042]
+layout_mode = 0
+offset_left = -28.75
+offset_top = -8.25
+offset_right = 72.25
+offset_bottom = 20.75
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 16
+text = "Barbarian"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="barbarianHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianInfo" unique_id=2032001242]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="barbarianAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianInfo" unique_id=1051226262]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
 
 [node name="archer" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=149613214]
 layout_mode = 2
@@ -195,6 +383,52 @@ text = "
 icon = ExtResource("4_1filq")
 expand_icon = true
 
+[node name="archerInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/archer" unique_id=1582683944]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="archerTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/archer/archerInfo" unique_id=1182251397]
+layout_mode = 0
+offset_left = -24.5
+offset_top = -8.5
+offset_right = 67.5
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 19
+text = "Archer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="archerHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/archer/archerInfo" unique_id=1596501832]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="archerAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/archer/archerInfo" unique_id=1085263557]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
+
 [node name="alchemist" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=464009700]
 layout_mode = 2
 
@@ -206,6 +440,52 @@ offset_right = 51.0
 offset_bottom = 45.0
 icon = ExtResource("10_4l62t")
 expand_icon = true
+
+[node name="alchemistInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/alchemist" unique_id=1653100406]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="alchemistTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/alchemist/alchemistInfo" unique_id=1584518188]
+layout_mode = 0
+offset_left = -27.0
+offset_top = -8.25
+offset_right = 71.0
+offset_bottom = 20.75
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 16
+text = "Alchemist"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="alchemistHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/alchemist/alchemistInfo" unique_id=30646090]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="alchemistAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/alchemist/alchemistInfo" unique_id=1834517486]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
 
 [node name="necromancer" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=842791158]
 layout_mode = 2
@@ -219,6 +499,52 @@ offset_bottom = 45.0
 icon = ExtResource("8_li5hr")
 expand_icon = true
 
+[node name="necromancerInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/necromancer" unique_id=1879408890]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="necromancerTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerInfo" unique_id=206650079]
+layout_mode = 0
+offset_left = -37.75
+offset_top = -8.5
+offset_right = 83.25
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 13
+text = "Necromancer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="necromancerHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerInfo" unique_id=1698567456]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="necromancerAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerInfo" unique_id=1516224172]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
+
 [node name="huntsman" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=956773861]
 layout_mode = 2
 
@@ -230,6 +556,52 @@ offset_right = 52.0
 offset_bottom = 45.0
 icon = ExtResource("13_hp2vl")
 expand_icon = true
+
+[node name="huntsmanInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/huntsman" unique_id=43229406]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="huntsmanTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/huntsman/huntsmanInfo" unique_id=1652492388]
+layout_mode = 0
+offset_left = -28.5
+offset_top = -8.5
+offset_right = 71.5
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 16
+text = "Huntsman"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="huntsmanHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/huntsman/huntsmanInfo" unique_id=1277916285]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="huntsmanAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/huntsman/huntsmanInfo" unique_id=1020520121]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
 
 [node name="druid" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=998925173]
 layout_mode = 2
@@ -243,6 +615,52 @@ offset_bottom = 45.0
 icon = ExtResource("6_y2m31")
 expand_icon = true
 
+[node name="druidInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/druid" unique_id=921027092]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="druidTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/druid/druidInfo" unique_id=490277383]
+layout_mode = 0
+offset_left = -24.5
+offset_top = -8.5
+offset_right = 67.5
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 18
+text = "Druid"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="druidHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/druid/druidInfo" unique_id=168189832]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="druidAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/druid/druidInfo" unique_id=1962803805]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
+
 [node name="dwarf" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1585861556]
 layout_mode = 2
 
@@ -254,6 +672,52 @@ offset_right = 52.0
 offset_bottom = 45.0
 icon = ExtResource("7_cppft")
 expand_icon = true
+
+[node name="dwarfInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/dwarf" unique_id=1271099852]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="dwarfTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfInfo" unique_id=1358660695]
+layout_mode = 0
+offset_left = -24.5
+offset_top = -8.5
+offset_right = 67.5
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 18
+text = "Dwarf"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="dwarfHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfInfo" unique_id=1699018285]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="dwarfAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfInfo" unique_id=485754661]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
 
 [node name="rogue" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1312161119]
 layout_mode = 2
@@ -267,6 +731,52 @@ offset_bottom = 45.0
 icon = ExtResource("9_hp2vl")
 expand_icon = true
 
+[node name="rogueInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/rogue" unique_id=1577846849]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="rogueTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueInfo" unique_id=1666282815]
+layout_mode = 0
+offset_left = -24.5
+offset_top = -8.5
+offset_right = 67.5
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 18
+text = "Rogue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="rogueHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueInfo" unique_id=90275219]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="rogueAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueInfo" unique_id=2129235034]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
+
 [node name="landon" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=2028871175]
 layout_mode = 2
 
@@ -278,6 +788,52 @@ offset_right = 52.0
 offset_bottom = 45.0
 icon = ExtResource("11_cppft")
 expand_icon = true
+
+[node name="landonInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/landon" unique_id=1542249702]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 46.0
+texture = ExtResource("8_ykx2r")
+expand_mode = 4
+
+[node name="landonTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/landon/landonInfo" unique_id=414556081]
+layout_mode = 0
+offset_left = -24.5
+offset_top = -8.5
+offset_right = 67.5
+offset_bottom = 20.5
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 18
+text = "Landon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="landonHealth" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/landon/landonInfo" unique_id=546281249]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 17.75
+offset_right = 46.5
+offset_bottom = 36.75
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "11"
+
+[node name="landonAttack" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/landon/landonInfo" unique_id=2008808236]
+layout_mode = 0
+offset_left = 19.25
+offset_top = 27.25
+offset_right = 59.25
+offset_bottom = 50.25
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_4l62t")
+theme_override_font_sizes/font_size = 15
+text = "25"
 
 [node name="button6" type="Panel" parent="charSelectPanel/ScrollContainer/GridContainer" unique_id=1354287998]
 layout_mode = 2
@@ -294,22 +850,59 @@ expand_icon = true
 [connection signal="pressed" from="charSelectPanel/character1Button" to="charSelectPanel" method="_on_character_1_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/character2Button" to="charSelectPanel" method="_on_character_2_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/character3Button" to="charSelectPanel" method="_on_character_3_button_pressed"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/knight/knightButton" to="charSelectPanel" method="_on_knight_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/knight/knightButton" to="charSelectPanel" method="_on_knight_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/knight/knightInfo" to="charSelectPanel" method="_on_knight_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/knight/knightInfo" to="charSelectPanel" method="_on_knight_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardButton" to="charSelectPanel" method="_on_wizard_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardButton" to="charSelectPanel" method="_on_wizard_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardButton" to="charSelectPanel/ScrollContainer" method="_on_wizard_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardInfo" to="charSelectPanel" method="_on_wizard_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/wizard/wizardInfo" to="charSelectPanel" method="_on_wizard_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/cleric/clericButton" to="charSelectPanel" method="_on_cleric_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/cleric/clericButton" to="charSelectPanel" method="_on_cleric_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/cleric/clericInfo" to="charSelectPanel" method="_on_cleric_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/cleric/clericInfo" to="charSelectPanel" method="_on_cleric_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="charSelectPanel" method="_on_barbarian_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="charSelectPanel" method="_on_barbarian_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianButton" to="charSelectPanel/ScrollContainer" method="_on_barbarian_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianInfo" to="charSelectPanel" method="_on_barbarian_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/barbarian/barbarianInfo" to="charSelectPanel" method="_on_barbarian_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/archer/archerButton" to="charSelectPanel" method="_on_archer_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/archer/archerButton" to="charSelectPanel" method="_on_archer_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/archer/archerButton" to="charSelectPanel/ScrollContainer" method="_on_archer_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/archer/archerInfo" to="charSelectPanel" method="_on_archer_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/archer/archerInfo" to="charSelectPanel" method="_on_archer_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/alchemist/alchemistButton" to="charSelectPanel" method="_on_alchemist_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/alchemist/alchemistButton" to="charSelectPanel" method="_on_alchemist_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/alchemist/alchemistInfo" to="charSelectPanel" method="_on_alchemist_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/alchemist/alchemistInfo" to="charSelectPanel" method="_on_alchemist_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="charSelectPanel" method="_on_necromancer_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="charSelectPanel" method="_on_necromancer_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerButton" to="charSelectPanel/ScrollContainer" method="_on_necromancer_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerInfo" to="charSelectPanel" method="_on_necromancer_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerInfo" to="charSelectPanel" method="_on_necro_info_mouse_exited"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/necromancer/necromancerInfo" to="charSelectPanel" method="_on_necromancer_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/huntsman/huntsmanButton" to="charSelectPanel" method="_on_huntsman_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/huntsman/huntsmanButton" to="charSelectPanel" method="_on_huntsman_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/huntsman/huntsmanInfo" to="charSelectPanel" method="_on_huntsman_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/huntsman/huntsmanInfo" to="charSelectPanel" method="_on_huntsman_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/druid/druidButton" to="charSelectPanel" method="_on_druid_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/druid/druidButton" to="charSelectPanel" method="_on_druid_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/druid/druidButton" to="charSelectPanel/ScrollContainer" method="_on_druid_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/druid/druidInfo" to="charSelectPanel" method="_on_druid_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/druid/druidInfo" to="charSelectPanel" method="_on_druid_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="charSelectPanel" method="_on_dwarf_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="charSelectPanel" method="_on_dwarf_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfButton" to="charSelectPanel/ScrollContainer" method="_on_dwarf_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfInfo" to="charSelectPanel" method="_on_dwarf_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/dwarf/dwarfInfo" to="charSelectPanel" method="_on_dwarf_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueButton" to="charSelectPanel" method="_on_rogue_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueButton" to="charSelectPanel" method="_on_rogue_button_pressed"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueButton" to="charSelectPanel/ScrollContainer" method="_on_rogue_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueInfo" to="charSelectPanel" method="_on_rogue_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/rogue/rogueInfo" to="charSelectPanel" method="_on_rogue_info_mouse_exited"]
+[connection signal="mouse_entered" from="charSelectPanel/ScrollContainer/GridContainer/landon/landonButton" to="charSelectPanel" method="_on_landon_button_mouse_entered"]
 [connection signal="pressed" from="charSelectPanel/ScrollContainer/GridContainer/landon/landonButton" to="charSelectPanel" method="_on_landon_button_pressed"]
+[connection signal="gui_input" from="charSelectPanel/ScrollContainer/GridContainer/landon/landonInfo" to="charSelectPanel" method="_on_landon_info_gui_input"]
+[connection signal="mouse_exited" from="charSelectPanel/ScrollContainer/GridContainer/landon/landonInfo" to="charSelectPanel" method="_on_landon_info_mouse_exited"]
