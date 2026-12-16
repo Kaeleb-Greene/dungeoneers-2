@@ -2,10 +2,17 @@
 
 [ext_resource type="Script" uid="uid://mn7xr4fygdlv" path="res://Scripts/Dungeon/character_controller.gd" id="1_d86u4"]
 [ext_resource type="Shader" uid="uid://cnf45ndekc14c" path="res://Assets/Shaders/hit_flash.gdshader" id="2_5wdr1"]
+[ext_resource type="Shader" uid="uid://bdxshqm1atrp8" path="res://Assets/Shaders/outline.gdshader" id="2_l5neg"]
 [ext_resource type="PackedScene" uid="uid://dpwe75oo0aklk" path="res://Scenes/healthbar.tscn" id="3_4frha"]
 [ext_resource type="Texture2D" uid="uid://n4847v2lp1jd" path="res://Assets/Sprites/Characters/archer_Character_Sheet.png" id="3_5wdr1"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="3_6x04s"]
 [ext_resource type="Script" uid="uid://s45js4q4x1oi" path="res://Scripts/Dungeon/bitmask_light_occluder.gd" id="4_m2fy5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m2fy5"]
+resource_local_to_scene = true
+shader = ExtResource("2_l5neg")
+shader_parameter/outline_color = Color(0.52156866, 0.87058824, 0, 0)
+shader_parameter/outline_width = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jgrui"]
 resource_local_to_scene = true
@@ -95,9 +102,13 @@ polygon = PackedVector2Array(20, -42, -24, -42, -44, 12, -28, 120, 34, 122, 40, 
 y_sort_enabled = true
 script = ExtResource("1_d86u4")
 
+[node name="Outline" type="Sprite2D" parent="." unique_id=1224084209]
+material = SubResource("ShaderMaterial_m2fy5")
+scale = Vector2(4, 4)
+texture = ExtResource("3_5wdr1")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600599721]
 material = SubResource("ShaderMaterial_jgrui")
-position = Vector2(1, -1.0000038)
 scale = Vector2(4, 4)
 texture = ExtResource("3_5wdr1")
 script = ExtResource("4_m2fy5")
@@ -123,10 +134,10 @@ theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("3_6x04s")
 
 [node name="Healthbar" parent="." unique_id=1520229966 instance=ExtResource("3_4frha")]
-offset_left = -59.0
-offset_top = -80.0
-offset_right = 61.0
-offset_bottom = -68.0
+offset_left = -57.0
+offset_top = -82.0
+offset_right = 63.0
+offset_bottom = -70.0
 
 [node name="DamageNumbersOrigin" type="Node2D" parent="." unique_id=48449403]
 position = Vector2(0, -32)

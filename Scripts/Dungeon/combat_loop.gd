@@ -3,6 +3,15 @@ extends Node2D
 # preload the scenes
 const CHARACTER_SCENE = preload("res://Scenes/dungeon_character.tscn")
 const COLLISION_MASK_CHARACTER = 1
+const OUTLINE_NONE = Color(1.0, 1.0, 1.0, 0.0)
+const OUTLINE_ACTIVE = Color.WHITE
+const OUTLINE_HOVER = Color.YELLOW
+
+const OUTLINE_VALID = Color(0.0, 0.67, 0.179, 1.0)
+const OUTLINE_INVALID = Color(0.7, 0.0, 0.0, 1.0)
+
+const OUTLINE_VALID_HOVER = Color(0.0, 1.0, 0.2, 1.0)
+const OUTLINE_INVALID_HOVER = Color(1.0, 0.0, 0.0, 1.0)
 
 # preload the script for generation
 var transitions = preload("res://Scripts/Control/transition.gd").new()
@@ -48,8 +57,6 @@ var selected_card_node: Node
 var valid_targets: Array[Node] = []
 
 #Stores original character colors to be restored
-var target_original_modulates: Dictionary = {}
-
 var combat_state: CombatState = CombatState.IDLE
 var combat_loop = true;
 
@@ -319,7 +326,9 @@ func start_current_turn():
 	else:
 		combat_state = CombatState.IDLE
 		push_error("Character belongs to neither Party or Enemy combat group")
-
+	
+	update_character_outlines()
+	
 func get_valid_active_character() -> Node:
 	#check if the active_character is valid, is not queued for deletion, and that it is in turn_queue
 	if (is_instance_valid(active_character)):
@@ -395,20 +404,23 @@ func on_card_clicked(card: Node) -> void:
 			valid_targets.clear()
 
 func cancel_card_selection() -> void:
-	clear_target_highlights()
-	
 	selected_card_key = ""
 	selected_card_node = null
 	card_key = ""
 	valid_targets.clear()
 	
 	combat_state = CombatState.PLAYER_INPUT
+	
+	update_character_outlines()
 
 func _on_character_clicked(character: Node) -> void:
 	
 	#Only accept clicks while selecting a target
 	if combat_state != CombatState.SELECTING_TARGET:
 		return
+	
+	#Use highlighted character
+	character = currently_hovered
 	
 	#Verify the character is valid
 	if !is_valid_target(character):
@@ -420,6 +432,7 @@ func _on_character_clicked(character: Node) -> void:
 	
 	#Execute the card against the selected character
 	execute_selected_card([character])
+	update_character_outlines()
 
 func execute_selected_card(targets: Array[Node]) -> void:
 	
@@ -428,10 +441,11 @@ func execute_selected_card(targets: Array[Node]) -> void:
 		
 	card_key = selected_card_key
 	
-	print(active_character.type, " played ", card_key)
-	
 	#restore character visuals
-	clear_target_highlights()
+	combat_state = CombatState.PLAYER_INPUT
+	update_character_outlines()
+	
+	print(active_character.type, " played ", card_key)
 	
 	#Execute the card
 	var successful_card = CONTROL.use_card(active_character, card_key, targets, enemy_queue, party_queue)
@@ -450,6 +464,7 @@ func execute_selected_card(targets: Array[Node]) -> void:
 		valid_targets.clear()
 		
 		combat_state = CombatState.PLAYER_INPUT
+		update_character_outlines()
 
 func get_enemy_card_chances(card_types: Dictionary) -> String:
 	var total_weight: float = 0.0
@@ -660,40 +675,9 @@ func is_valid_target(character: Node) -> bool:
 	return true
 
 func begin_target_selection() -> void:
-	clear_target_highlights()
-	
 	combat_state = CombatState.SELECTING_TARGET
 	
-	target_original_modulates.clear()
-	
-	for character in party_queue + enemy_queue:
-		if (!is_valid_target(character)):
-			continue
-			
-		#Remember the original color
-		target_original_modulates[character] = character.modulate
-		
-		if valid_targets.has(character):
-			
-			#highlight
-			character.modulate = Color(0.65, 1.0, 0.65, 1.0)
-			
-		else:
-			
-			#Invalid targets are greyed out
-			character.modulate = Color(0.35, 0.35, 0.35, 0.65)
-
-func clear_target_highlights() -> void:
-	for character in target_original_modulates.keys():
-		if (!is_valid_target(character)):
-			continue
-		
-		if character.is_queued_for_deletion():
-			continue
-			
-		character.modulate = target_original_modulates[character]
-			
-	target_original_modulates.clear()
+	update_character_outlines()
 
 func hitstop(duration: float = 0.05) -> void:
 	if !is_inside_tree():
@@ -712,6 +696,43 @@ func hitstop(duration: float = 0.05) -> void:
 	get_tree().paused = true
 	HITSTOP.start(final_duration)
 
+func update_character_outlines() -> void:
+	for character in party_queue + enemy_queue:
+		if !is_instance_valid(character):
+			continue
+		
+		var outline_color: Color = OUTLINE_NONE
+		
+		#Target selection takes priority over normal hovering
+		if combat_state == CombatState.SELECTING_TARGET:
+			
+			#Keep the active player's turn indicator white
+			if character == active_character:
+				outline_color = OUTLINE_ACTIVE
+			
+			#Valid card targets are green
+			elif valid_targets.has(character):
+				if character == currently_hovered:
+					outline_color = OUTLINE_VALID_HOVER
+				else:
+					outline_color = OUTLINE_VALID
+			
+			#Everything else is an invalid target
+			else:
+				if character == currently_hovered:
+					outline_color = OUTLINE_INVALID_HOVER
+				else:
+					outline_color = OUTLINE_INVALID
+				
+		else:
+			#The active player's turn indicator
+			if character == active_character:
+				outline_color = OUTLINE_ACTIVE
+			elif character == currently_hovered:
+				outline_color = OUTLINE_HOVER
+				
+		character.set_outline(outline_color)
+
 func _on_hit_stop_timer_timeout() -> void:
 	get_tree().paused = false
 
@@ -729,6 +750,8 @@ func _on_character_died(character: Node) -> void:
 	enemy_queue.erase(character)
 	party_queue.erase(character)
 	GameState.current_party.erase(character)
+	
+	update_character_outlines()
 	
 	for mirage in enemy_queue.duplicate():
 		if is_instance_valid(mirage) && mirage.mirage_owner == character:
@@ -954,6 +977,9 @@ func _process(_delta: float):
 		
 	#Update the currently hovered character
 	currently_hovered = new_hovered
+	
+	#Update Outlines
+	update_character_outlines()
 	
 	#No character underneath the mouse
 	if currently_hovered == null:

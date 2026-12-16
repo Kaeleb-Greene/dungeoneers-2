@@ -74,9 +74,10 @@ func _ready() -> void:
 	
 	healthbar.init_health(stats[0])
 	update_position()
-	#debug_messages()
+	position_character_sprite()
 	$Label.text = type.replace("_", " ").capitalize()
-
+	print(type, " | ", slot)
+	
 func load_character_sprite() -> void:
 	var sprite_type: String = type.to_lower()
 	if sprite_type == "mirage": sprite_type = "sabertooth_tiger"
@@ -84,23 +85,145 @@ func load_character_sprite() -> void:
 	
 	if ResourceLoader.exists(sprite_path):
 		$Sprite2D.texture = load(sprite_path) as Texture2D
+		$Outline.texture = load(sprite_path) as Texture2D
 	else:
 		var fallback_path: String = SPRITE_PATH + DEFAULT_SPRITE
 		$Sprite2D.texture = load(fallback_path) as Texture2D
+		$Outline.texture = load(fallback_path) as Texture2D
 		push_warning("Missing sprite for ", type, ". Using default sprite.")
 	
 	if (is_in_group("Enemy")):
 		if (is_in_group("Party")):
 			$Sprite2D.flip_h = false
+			$Outline.flip_h = false
 		else:
 			$Sprite2D.flip_h = true
+			$Outline.flip_h = true
 	else:
 		$Sprite2D.flip_h = false
+		$Outline.flip_h = false
 		
 func position_character_sprite() -> void:
 	match type:
 		"zombie":
-			$Sprite2D.position += Vector2(-32, 0)
+			$Sprite2D.position += Vector2(-8, 0)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(32, 116)
+			$Healthbar.position = $Sprite2D.position-Vector2(32, 96)
+		"mega_knight":
+			position += Vector2(128, 0)
+			$Sprite2D.position += Vector2(-48, -32)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(64, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(64, 72)
+		
+		"orc":
+			$Sprite2D.position += Vector2(0, -16)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(48, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(48, 72)
+		"troll":
+			$Sprite2D.position += Vector2(0, -16)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(72, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(72, 72)
+		"bog_beast":
+			position += Vector2(128, 32)
+			$Sprite2D.position += Vector2(-48, -32)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(48, 108)
+			$Healthbar.position = $Sprite2D.position-Vector2(48, 84)
+		
+		"cobra":
+			$Sprite2D.position += Vector2(32, 0)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(112, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
+		"anubis_acolyte":
+			position += Vector2(128, -32)
+			$Sprite2D.position += Vector2(-48, -32)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(64, 108)
+			$Healthbar.position = $Sprite2D.position-Vector2(64, 84)
+		
+		"dark_wizard":
+			position += Vector2(128, 0)
+			$Sprite2D.position += Vector2(-48, -32)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(64, 108)
+			$Healthbar.position = $Sprite2D.position-Vector2(64, 84)
+		
+		"mammoth":
+			$Sprite2D.position += Vector2(-16, -32)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(64, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(64, 72)
+		"frost_troll":
+			$Sprite2D.position += Vector2(0, -32)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(72, 118)
+			$Healthbar.position = $Sprite2D.position-Vector2(72, 96)
+		"yeti":
+			position += Vector2(128, 0)
+			$Sprite2D.position += Vector2(-48, -32)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(64, 108)
+			$Healthbar.position = $Sprite2D.position-Vector2(64, 84)
+		
+		"fire_imp":
+			$Sprite2D.position += Vector2(32, 0)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(72, 80)
+			$Healthbar.position = $Sprite2D.position-Vector2(72, 60)
+		"fire_serpent":
+			$Sprite2D.position += Vector2(32, 0)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(112, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
+		"hellhound":
+			position += Vector2(128, 0)
+			$Sprite2D.position += Vector2(-48, -32)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(64, 64)
+			$Healthbar.position = $Sprite2D.position-Vector2(64, 44)
+		
+		"drake_air":
+			$Sprite2D.position += Vector2(32, 0)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(112, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
+		"drake_water":
+			$Sprite2D.position += Vector2(32, 0)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(112, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
+		"drake_earth":
+			$Sprite2D.position += Vector2(32, 0)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(112, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
+		"drake_fire":
+			$Sprite2D.position += Vector2(32, 0)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(112, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
+		"wyvern":
+			$Sprite2D.position += Vector2(32, 0)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(112, 96)
+			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
+		"dragon":
+			position += Vector2(128, 0)
+			$Sprite2D.position += Vector2(-48, -32)
+			$Outline.position = $Sprite2D.position
+			$Label.position = $Sprite2D.position-Vector2(64, 64)
+			$Healthbar.position = $Sprite2D.position-Vector2(64, 44)
+		
+func set_outline(color: Color) -> void:
+	var material = $Outline.material as ShaderMaterial
+	
+	material.set_shader_parameter("outline_color", color)
+	material.set_shader_parameter("outline_width", 1)
 
 func get_unlocked_cards(_unlocked_cards: Array) -> Array:
 	return _unlocked_cards
@@ -454,3 +577,6 @@ func add_card_to_character(new_card: String):
 func _process(_delta) -> void:
 	if is_mirage == true:
 		self.modulate = Color(1, 1, 1, 0.25)
+	
+	if Input.is_action_just_pressed("Debug_Increase_current_Room"):
+		position_character_sprite()
