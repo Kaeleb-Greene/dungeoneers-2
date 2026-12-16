@@ -16,8 +16,7 @@ var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 @onready var HITSTOP: Timer = $HitStopTimer
 
 #Get the SFX
-@onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard]
-@onready var squeak: AudioStreamPlayer2D = get_node("mouseEasterEgg/mouse")
+@onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard, $mouse]
 
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip
@@ -178,7 +177,6 @@ func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 		
 		#Add the character to the active queues
 		party_queue.append(character)
-		turn_queue.append(character)
 		
 	elif (group == "Enemy"):
 		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, summon_type, false, summon_type, _owner)
@@ -189,9 +187,10 @@ func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 		
 		#Add the character to the active queues
 		enemy_queue.append(character)
-		if summon_type != "mirage":
-			turn_queue.append(character)
 		
+	if (summon_type != "mirage"):
+		turn_queue.append(character)
+	
 	#connect clicked signal from character_controller
 	var inspect_area = character.get_node("Area2D")
 	
@@ -520,39 +519,40 @@ func _on_enemy_turn_timer_timeout():
 	#Set active_character to a local variable
 	var enemy: Node = active_character
 	print(active_character.enemy_card_dict)
-		
-	var applied_enemy_card: bool = false
-		
-	while applied_enemy_card == false:
-		#Choose enemy card based on weighted randomizer
-		card_key = get_enemy_card_chances(active_character.enemy_card_dict)
-		
-		if card_key == "":
-			push_error("Enemy Card Key is Invalid")
-			advance_turn()
-			return
-		
-		#Find a valid target
-		var target: Array[Node] = get_enemy_target()
-		
-		#Exit if the target is not a valid Node
-		if (target.is_empty()):
-			push_error("No valid targets.")
-			advance_turn()
-			return
-		
-		#Check that we have selected a card
-		if (!card_key.is_empty()):
-			print(active_character.type, " played ", card_key)
-		
+	
+	#Choose enemy card based on weighted randomizer
+	card_key = get_enemy_card_chances(active_character.enemy_card_dict)
+	
+	if card_key == "":
+		push_error("Enemy Card Key is Invalid")
+		advance_turn()
+		return
+	
+	#Find a valid target
+	var target: Array[Node] = get_enemy_target()
+	
+	#Exit if the target is not a valid Node
+	if (target.is_empty()):
+		push_error("No valid targets.")
+		advance_turn()
+		return
+	
+	#Check that we have selected a card
+	if (!card_key.is_empty()):
+		print(active_character.type, " played ", card_key)
+		$HUD/Panel/ScrollContainer/GridContainer/Label.text = str(active_character.type) + " played " + card_key
+
 		var used_card = CONTROL.use_card(enemy, card_key, target, enemy_queue, party_queue)
 		
 		if used_card == true:
-			enemy.process_modifier_duration()
-			applied_enemy_card = true
-		push_error("Card has not correctly applied itself!")
-		
-	advance_turn()
+			advance_turn()
+			return
+		else:
+			push_error("Card has not correctly applied itself!")
+			advance_turn()
+			return
+	else:
+		push_error("Enemy has no card assigned")
 
 func advance_turn():
 	#Cancel any currently active enemy action
@@ -754,36 +754,10 @@ func _on_character_died(character: Node) -> void:
 	party_queue.erase(character)
 	GameState.current_party.erase(character)
 	
-	if !character.is_in_group("Mirage"):
-		for mirage in enemy_queue.duplicate():
-			if !is_instance_valid(mirage):
-				continue
-			
-			if mirage.is_queued_for_deletion():
-				continue
-			
-			if mirage.mirage_owner == character:
-				mirage.queue_free()
-			
-	if character.is_in_group("Mirage"):
-		var mirage_owner: Node = character.mirage_owner
-		
-		if is_instance_valid(mirage_owner):
-			var remaining_mirages: int = 0
-		
-			for mirage in enemy_queue:
-				if !is_instance_valid(mirage):
-					continue
-					
-				if mirage.is_queued_for_deletion():
-					continue
-				
-				if mirage.is_in_group("Mirage") && mirage.mirage_owner == mirage_owner:
-					remaining_mirages += 1
-			
-			if remaining_mirages == 0 && is_instance_valid(mirage_owner):
-				mirage_owner.remove_modifier(&"mirage_guard")
-		
+	for mirage in enemy_queue.duplicate():
+		if is_instance_valid(mirage) && mirage.mirage_owner == character:
+			mirage.queue_free()
+	
 	# Only finish the room when the last enemy dies.
 	if was_enemy and enemy_queue.is_empty():
 		if character.type == "dragon":
@@ -874,7 +848,7 @@ func level_finish(final_level: bool) -> void:
 		transitions.go_to_main_menu(get_tree())
 		GameState.current_room_type = "crypt"
 		GameState.available_basic_room_types = ["crypt", "swamp", "cursed_tomb"]
-		GameState.available_advanced_room_types = ["enchanted_library", "hellscape", "frozen_cavern"]
+		GameState.available_advanced_room_types = ["enchanted_library", "frozen_cavern", "hellscape"]
 		GameState.selected_party = ["", "", ""]
 		GameState.current_character_stats = []
 		GameState.unlocked_cards = [[], [], []]
@@ -918,7 +892,7 @@ func game_over() -> void:
 	
 	GameState.current_room_type = "crypt"
 	GameState.available_basic_room_types = ["crypt", "swamp", "cursed_tomb"]
-	GameState.available_advanced_room_types = ["enchanted_library", "hellscape", "frozen_cavern"]
+	GameState.available_advanced_room_types = ["enchanted_library", "frozen_cavern", "hellscape"]
 	GameState.selected_party = ["", "", ""]
 	GameState.current_character_stats = []
 	GameState.unlocked_cards = [[], [], []]
@@ -942,6 +916,7 @@ func _process(_delta: float):
 		info_tooltip.hide_info()
 		return
 
-func _on_mouse_hole_pressed() -> void:
-	squeak.play()
-	print("test")
+func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			SFX[7].play()
