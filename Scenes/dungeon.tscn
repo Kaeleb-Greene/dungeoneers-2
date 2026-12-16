@@ -256,7 +256,7 @@ height = 512
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyw20"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w6hi"]
 
 [node name="Dungeon" type="Node2D" unique_id=1683826129]
 y_sort_enabled = true
@@ -604,7 +604,6 @@ position = Vector2(352.14545, -238.05634)
 [node name="torchRightLight" type="PointLight2D" parent="LightController/torchRight" unique_id=2117355028]
 position = Vector2(-0.14544678, 0.05633545)
 color = Color(1, 0.49803922, 0.30588236, 1)
-energy = 0.1
 shadow_enabled = true
 shadow_filter = 1
 shadow_item_cull_mask = 3
@@ -662,6 +661,12 @@ stream = ExtResource("12_oqkf0")
 [node name="PlayCard" type="AudioStreamPlayer2D" parent="." unique_id=455133758]
 process_mode = 3
 stream = ExtResource("13_7qtdt")
+
+[node name="mouse" type="AudioStreamPlayer2D" parent="." unique_id=1491488983]
+position = Vector2(10, -140)
+stream = ExtResource("22_cyw20")
+volume_db = 0.1
+pitch_scale = 0.8
 
 [node name="pauseUI" type="CanvasLayer" parent="." unique_id=1063293984]
 process_mode = 3
@@ -825,21 +830,13 @@ scale = Vector2(2, 2)
 theme_override_fonts/font = ExtResource("6_oqkf0")
 text = "SFX Volume"
 
-[node name="mouseEasterEgg" type="CanvasLayer" parent="." unique_id=250064988]
+[node name="mouseHole" type="Node2D" parent="." unique_id=310709134]
 
-[node name="mouse" type="AudioStreamPlayer2D" parent="mouseEasterEgg" unique_id=1491488983]
-position = Vector2(10, -140)
-stream = ExtResource("22_cyw20")
-volume_db = 20.0
+[node name="Area2D" type="Area2D" parent="mouseHole" unique_id=909571638]
 
-[node name="mouseHole" type="Button" parent="mouseEasterEgg/mouse" unique_id=1007423224]
-top_level = true
-z_index = 15
-offset_left = 10.0
-offset_top = -140.0
-offset_right = 26.0
-offset_bottom = -120.0
-theme_override_styles/normal = SubResource("StyleBoxEmpty_cyw20")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mouseHole/Area2D" unique_id=1384945307]
+position = Vector2(20, -130)
+shape = SubResource("RectangleShape2D_8w6hi")
 
 [connection signal="timeout" from="HitStopTimer" to="." method="_on_hit_stop_timer_timeout"]
 [connection signal="pressed" from="pauseUI/pauseMenu/Panel/Options" to="pauseUI" method="_on_options_pressed"]
@@ -848,7 +845,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_cyw20")
 [connection signal="pressed" from="pauseUI/optionsMenu/Panel/ResumeButton2" to="pauseUI" method="_on_resume_button_2_pressed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/musicSlider" to="pauseUI" method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="pauseUI/optionsMenu/Panel/sfxSlider" to="pauseUI" method="_on_sfx_slider_value_changed"]
-[connection signal="pressed" from="mouseEasterEgg/mouse/mouseHole" to="." method="_on_mouse_hole_pressed"]
+[connection signal="input_event" from="mouseHole/Area2D" to="." method="_on_area_2d_input_event"]
 
 [editable path="InfoToolTip"]
 [editable path="HUD"]

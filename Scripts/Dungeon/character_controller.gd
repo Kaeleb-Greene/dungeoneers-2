@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var damage_numbers = $DamageNumbersOrigin
 @onready var card_controller = get_node("../HUD")
 @onready var COMBAT = get_parent()
+@onready var CAMERA = get_node("../Camera2D")
 @onready var inspect_area = $Area2D
 @onready var SFX: Array = [get_node("../WeakStrike")]
 
@@ -359,7 +360,7 @@ func process_modifier_duration() -> void:
 			else:
 				modifiers[i]["duration"] = duration
 
-func process_enrage_damage(damage: float, target: Node, entity_list: Array, CAMERA: Node):
+func process_enrage_damage(damage: float, target: Node, entity_list: Array) -> void:
 	await get_tree().create_timer(0.25).timeout
 	if (!is_instance_valid(target)):
 		return
@@ -373,7 +374,20 @@ func process_enrage_damage(damage: float, target: Node, entity_list: Array, CAME
 
 		COMBAT.hitstop(0.07)
 	SFX[0].play()
-	
+
+func process_explosive_effect(damage: float, target: Node, character_list: Array) -> void:
+	await get_tree().create_timer(0.25).timeout
+	modifier_system.deal_damage(self, target, damage, character_list)
+	if (!is_instance_valid(target)):
+		return
+	target.take_damage(damage, false)
+	if is_instance_valid(COMBAT) and COMBAT.is_inside_tree():
+		if is_instance_valid(CAMERA) and CAMERA.is_inside_tree():
+			CAMERA.shake(10.0, 25.0)
+
+		COMBAT.hitstop(0.07)
+	SFX[0].play()
+
 func take_damage(damage: float, critical_value: bool = false) -> void:
 	$HitFlashAnim.play("hitflash")
 	DamageNumbers.display_value(float(damage), damage_numbers.global_position, float(critical_value))

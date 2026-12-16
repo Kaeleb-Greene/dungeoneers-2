@@ -19,6 +19,25 @@ func set_title_text(new_text: String, color: Color) -> void:
 	title.text = new_text
 	title.modulate = color
 
+func set_card_sprite(type: String) -> void:
+	var new_sprite: String = "res://Assets/Sprites/Dungeon/Cards/card_Attack.png"
+	
+	match type:
+		"attack":
+			new_sprite = "res://Assets/Sprites/Dungeon/Cards/card_Attack.png"
+		"heal":
+			new_sprite = "res://Assets/Sprites/Dungeon/Cards/card_Heal.png"
+		"buff":
+			new_sprite = "res://Assets/Sprites/Dungeon/Cards/card_Buff.png"
+		"curse":
+			new_sprite = "res://Assets/Sprites/Dungeon/Cards/card_Debuff.png"
+		"special":
+			new_sprite = "res://Assets/Sprites/Dungeon/Cards/card_Special.png"
+		_:
+			new_sprite = "res://Assets/Sprites/Dungeon/Cards/card_Attack.png"
+	
+	$Sprite2D.texture = load(new_sprite)
+
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_index: int) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
 		clicked.emit(self)

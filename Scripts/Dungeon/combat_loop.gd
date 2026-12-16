@@ -2,6 +2,7 @@ extends Node2D
 
 # preload the scenes
 const CHARACTER_SCENE = preload("res://Scenes/dungeon_character.tscn")
+const COLLISION_MASK_CHARACTER = 1
 
 # preload the script for generation
 var transitions = preload("res://Scripts/Control/transition.gd").new()
@@ -16,8 +17,7 @@ var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 @onready var HITSTOP: Timer = $HitStopTimer
 
 #Get the SFX
-@onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard]
-@onready var squeak: AudioStreamPlayer2D = get_node("mouseEasterEgg/mouse")
+@onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard, $mouse]
 
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip
@@ -150,8 +150,6 @@ func spawn_party() -> void:
 		var inspect_area = character.get_node("Area2D")
 		
 		inspect_area.input_pickable = true
-		inspect_area.mouse_entered.connect(_on_inspectable_mouse_entered.bind(character))
-		inspect_area.mouse_exited.connect(_on_inspectable_mouse_exited.bind(character))
 		
 		character.character_clicked.connect(_on_character_clicked)
 		
@@ -178,7 +176,6 @@ func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 		
 		#Add the character to the active queues
 		party_queue.append(character)
-		turn_queue.append(character)
 		
 	elif (group == "Enemy"):
 		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, summon_type, false, summon_type, _owner)
@@ -189,15 +186,14 @@ func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 		
 		#Add the character to the active queues
 		enemy_queue.append(character)
-		if summon_type != "mirage":
-			turn_queue.append(character)
 		
+	if (summon_type != "mirage"):
+		turn_queue.append(character)
+	
 	#connect clicked signal from character_controller
 	var inspect_area = character.get_node("Area2D")
 	
 	inspect_area.input_pickable = true
-	inspect_area.mouse_entered.connect(_on_inspectable_mouse_entered.bind(character))
-	inspect_area.mouse_exited.connect(_on_inspectable_mouse_exited.bind(character))
 	
 	character.character_clicked.connect(_on_character_clicked)
 	
@@ -212,8 +208,6 @@ func spawn_enemies(_type: String = "", num: int = 3) -> void:
 		var inspect_area = enemy.get_node("Area2D")
 		
 		inspect_area.input_pickable = true
-		inspect_area.mouse_entered.connect(_on_inspectable_mouse_entered.bind(enemy))
-		inspect_area.mouse_exited.connect(_on_inspectable_mouse_exited.bind(enemy))
 		
 		enemy.character_clicked.connect(_on_character_clicked)
 		
@@ -233,8 +227,6 @@ func spawn_boss() -> void:
 	var inspect_area = enemy.get_node("Area2D")
 		
 	inspect_area.input_pickable = true
-	inspect_area.mouse_entered.connect(_on_inspectable_mouse_entered.bind(enemy))
-	inspect_area.mouse_exited.connect(_on_inspectable_mouse_exited.bind(enemy))
 	
 	enemy.character_clicked.connect(_on_character_clicked)
 	
@@ -429,23 +421,6 @@ func _on_character_clicked(character: Node) -> void:
 	#Execute the card against the selected character
 	execute_selected_card([character])
 
-func _on_inspectable_mouse_entered(character: Node) -> void:
-	if !is_instance_valid(character):
-		return
-	
-	if (currently_hovered):
-		return
-	
-	currently_hovered = character
-	
-	if character.has_method("get_inspection_data"):
-		info_tooltip.show_info(character.get_inspection_data())
-	
-func _on_inspectable_mouse_exited(character: Node) -> void:
-	if currently_hovered == character:
-		info_tooltip.hide_info()
-		currently_hovered = null
-
 func execute_selected_card(targets: Array[Node]) -> void:
 	
 	if selected_card_key.is_empty():
@@ -520,39 +495,40 @@ func _on_enemy_turn_timer_timeout():
 	#Set active_character to a local variable
 	var enemy: Node = active_character
 	print(active_character.enemy_card_dict)
-		
-	var applied_enemy_card: bool = false
-		
-	while applied_enemy_card == false:
-		#Choose enemy card based on weighted randomizer
-		card_key = get_enemy_card_chances(active_character.enemy_card_dict)
-		
-		if card_key == "":
-			push_error("Enemy Card Key is Invalid")
-			advance_turn()
-			return
-		
-		#Find a valid target
-		var target: Array[Node] = get_enemy_target()
-		
-		#Exit if the target is not a valid Node
-		if (target.is_empty()):
-			push_error("No valid targets.")
-			advance_turn()
-			return
-		
-		#Check that we have selected a card
-		if (!card_key.is_empty()):
-			print(active_character.type, " played ", card_key)
-		
+	
+	#Choose enemy card based on weighted randomizer
+	card_key = get_enemy_card_chances(active_character.enemy_card_dict)
+	
+	if card_key == "":
+		push_error("Enemy Card Key is Invalid")
+		advance_turn()
+		return
+	
+	#Find a valid target
+	var target: Array[Node] = get_enemy_target()
+	
+	#Exit if the target is not a valid Node
+	if (target.is_empty()):
+		push_error("No valid targets.")
+		advance_turn()
+		return
+	
+	#Check that we have selected a card
+	if (!card_key.is_empty()):
+		print(active_character.type, " played ", card_key)
+		$HUD/Panel/ScrollContainer/GridContainer/Label.text = str(active_character.type) + " played " + card_key
+
 		var used_card = CONTROL.use_card(enemy, card_key, target, enemy_queue, party_queue)
 		
 		if used_card == true:
-			enemy.process_modifier_duration()
-			applied_enemy_card = true
-		push_error("Card has not correctly applied itself!")
-		
-	advance_turn()
+			advance_turn()
+			return
+		else:
+			push_error("Card has not correctly applied itself!")
+			advance_turn()
+			return
+	else:
+		push_error("Enemy has no card assigned")
 
 func advance_turn():
 	#Cancel any currently active enemy action
@@ -754,36 +730,10 @@ func _on_character_died(character: Node) -> void:
 	party_queue.erase(character)
 	GameState.current_party.erase(character)
 	
-	if !character.is_in_group("Mirage"):
-		for mirage in enemy_queue.duplicate():
-			if !is_instance_valid(mirage):
-				continue
-			
-			if mirage.is_queued_for_deletion():
-				continue
-			
-			if mirage.mirage_owner == character:
-				mirage.queue_free()
-			
-	if character.is_in_group("Mirage"):
-		var mirage_owner: Node = character.mirage_owner
-		
-		if is_instance_valid(mirage_owner):
-			var remaining_mirages: int = 0
-		
-			for mirage in enemy_queue:
-				if !is_instance_valid(mirage):
-					continue
-					
-				if mirage.is_queued_for_deletion():
-					continue
-				
-				if mirage.is_in_group("Mirage") && mirage.mirage_owner == mirage_owner:
-					remaining_mirages += 1
-			
-			if remaining_mirages == 0 && is_instance_valid(mirage_owner):
-				mirage_owner.remove_modifier(&"mirage_guard")
-		
+	for mirage in enemy_queue.duplicate():
+		if is_instance_valid(mirage) && mirage.mirage_owner == character:
+			mirage.queue_free()
+	
 	# Only finish the room when the last enemy dies.
 	if was_enemy and enemy_queue.is_empty():
 		if character.type == "dragon":
@@ -874,7 +824,7 @@ func level_finish(final_level: bool) -> void:
 		transitions.go_to_main_menu(get_tree())
 		GameState.current_room_type = "crypt"
 		GameState.available_basic_room_types = ["crypt", "swamp", "cursed_tomb"]
-		GameState.available_advanced_room_types = ["enchanted_library", "hellscape", "frozen_cavern"]
+		GameState.available_advanced_room_types = ["enchanted_library", "frozen_cavern", "hellscape"]
 		GameState.selected_party = ["", "", ""]
 		GameState.current_character_stats = []
 		GameState.unlocked_cards = [[], [], []]
@@ -918,7 +868,7 @@ func game_over() -> void:
 	
 	GameState.current_room_type = "crypt"
 	GameState.available_basic_room_types = ["crypt", "swamp", "cursed_tomb"]
-	GameState.available_advanced_room_types = ["enchanted_library", "hellscape", "frozen_cavern"]
+	GameState.available_advanced_room_types = ["enchanted_library", "frozen_cavern", "hellscape"]
 	GameState.selected_party = ["", "", ""]
 	GameState.current_character_stats = []
 	GameState.unlocked_cards = [[], [], []]
@@ -933,15 +883,88 @@ func game_over() -> void:
 	await get_tree().create_timer(2.5).timeout
 	transitions.go_to_main_menu(get_tree())
 
-func _process(_delta: float):
-	if currently_hovered == null:
-		return
+func get_character_under_mouse() -> Node:
 	
-	if !is_instance_valid(currently_hovered):
-		currently_hovered = null
+	var space_state = get_world_2d().direct_space_state
+	
+	var parameters = PhysicsPointQueryParameters2D.new()
+	parameters.position = get_global_mouse_position()
+	parameters.collide_with_areas = true
+	parameters.collide_with_bodies = false
+	parameters.collision_mask = COLLISION_MASK_CHARACTER
+	
+	var results = space_state.intersect_point(parameters)
+	
+	if results.is_empty():
+		return null
+	
+	var characters: Array[Node] = []
+	for result in results:
+		var collider = result.collider
+		if !is_instance_valid(collider):
+			continue
+		
+		var character = collider.get_parent()
+		
+		if !is_instance_valid(character):
+			continue
+		
+		#Ignore anything that isn't an active character
+		if !party_queue.has(character) && !enemy_queue.has(character):
+			continue
+		
+		if !is_valid_target(character):
+			continue
+		
+		characters.append(character)
+	
+	if characters.is_empty():
+		return null
+	
+	return get_character_with_highest_priority(characters)
+
+func get_character_with_highest_priority(characters: Array[Node]) -> Node:
+	var mouse_position = get_global_mouse_position()
+	var selected_character: Node = characters[0]
+	var highest_z_index: int = selected_character.z_index
+	var closest_distance: float = selected_character.global_position.distance_squared_to(mouse_position)
+	
+	for i in range(1, characters.size()):
+		var character = characters[i]
+		var current_z_index = character.z_index
+		var current_distance = character.global_position.distance_squared_to(mouse_position)
+		
+		if current_z_index > highest_z_index:
+			selected_character = character
+			highest_z_index = current_z_index
+			closest_distance = current_distance
+		elif current_z_index == highest_z_index && current_distance < closest_distance:
+			selected_character = character
+			highest_z_index = current_z_index
+			closest_distance = current_distance
+			
+	return selected_character
+
+func _process(_delta: float):
+	var new_hovered: Node = get_character_under_mouse()
+	
+	#Nothing has Changed
+	if new_hovered == currently_hovered:
+		return
+		
+	#Update the currently hovered character
+	currently_hovered = new_hovered
+	
+	#No character underneath the mouse
+	if currently_hovered == null:
 		info_tooltip.hide_info()
 		return
+		
+	#Display the newly selected character's information
+	if currently_hovered.has_method("get_inspection_data"):
+		info_tooltip.show_info(currently_hovered.get_inspection_data())
 
-func _on_mouse_hole_pressed() -> void:
-	squeak.play()
-	print("test")
+func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			SFX[7].play()

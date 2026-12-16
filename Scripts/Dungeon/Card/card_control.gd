@@ -33,8 +33,8 @@ var card_def: Dictionary = {
 		"knights_defense": ["buff", 1, "Shield a party member absorbing the damage for them for 1 turn.", "other_ally", "knight", false, "Knights Defense"],
 	
 	### DWARF ###
-		"explosive": ["curse", 3.0, "Build a bomb that does 3x dmg to the enemy on its next turn", "enemy", "dwarf", true, "Explosive"],
-		"dwarven_weaponry": ["buff", 1.3, "Increase a party members attack by 1.3x for 1 turn.", "ally", "dwarf", false, "Dwarven Weaponry"],
+		"explosive": ["curse", 3.0, "Build a bomb that does 3x dmg to the enemy at the end of its next turn", "enemy", "dwarf", true, "Explosive"],
+		"dwarven_weaponry": ["buff", 1.3, "Increase a party members attack by 30% for 1 turn.", "ally", "dwarf", false, "Dwarven Weaponry"],
 		"dwarven_plating": ["buff", .5, "Increase a party members defense by 50% for 1 turn", "ally", "dwarf", false, "Dwarven Plating"],
 		
 	### BARBARIAN ###
@@ -348,6 +348,7 @@ func add_card_to_hand(card_key: String) -> Node:
 	var card_text: String = card_def[card_key][6]
 	var color: Color = get_card_color(get_card_type(card_key))
 	card.set_title_text(str(card_text), color)
+	card.set_card_sprite(get_card_type(card_key))
 	
 	connect_card_signals(card)
 	update_hand_layout()
@@ -612,7 +613,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 							COMBAT.hitstop(0.07)
 						
 						if random <= 45:
-							owner.process_enrage_damage(base_damage, target, all_enemies+all_party, CAMERA)
+							owner.process_enrage_damage(base_damage, target, all_enemies+all_party)
 							
 						damage_applied = true
 					
