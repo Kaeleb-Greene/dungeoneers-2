@@ -178,6 +178,7 @@ func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 		
 		#Add the character to the active queues
 		party_queue.append(character)
+		turn_queue.append(character)
 		
 	elif (group == "Enemy"):
 		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, summon_type, false, summon_type, _owner)
@@ -188,10 +189,9 @@ func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 		
 		#Add the character to the active queues
 		enemy_queue.append(character)
+		if summon_type != "mirage":
+			turn_queue.append(character)
 		
-	if (summon_type != "mirage"):
-		turn_queue.append(character)
-	
 	#connect clicked signal from character_controller
 	var inspect_area = character.get_node("Area2D")
 	
@@ -520,40 +520,39 @@ func _on_enemy_turn_timer_timeout():
 	#Set active_character to a local variable
 	var enemy: Node = active_character
 	print(active_character.enemy_card_dict)
-	
-	#Choose enemy card based on weighted randomizer
-	card_key = get_enemy_card_chances(active_character.enemy_card_dict)
-	
-	if card_key == "":
-		push_error("Enemy Card Key is Invalid")
-		advance_turn()
-		return
-	
-	#Find a valid target
-	var target: Array[Node] = get_enemy_target()
-	
-	#Exit if the target is not a valid Node
-	if (target.is_empty()):
-		push_error("No valid targets.")
-		advance_turn()
-		return
-	
-	#Check that we have selected a card
-	if (!card_key.is_empty()):
-		print(active_character.type, " played ", card_key)
-		$HUD/Panel/ScrollContainer/GridContainer/Label.text = str(active_character.type) + " played " + card_key
-
+		
+	var applied_enemy_card: bool = false
+		
+	while applied_enemy_card == false:
+		#Choose enemy card based on weighted randomizer
+		card_key = get_enemy_card_chances(active_character.enemy_card_dict)
+		
+		if card_key == "":
+			push_error("Enemy Card Key is Invalid")
+			advance_turn()
+			return
+		
+		#Find a valid target
+		var target: Array[Node] = get_enemy_target()
+		
+		#Exit if the target is not a valid Node
+		if (target.is_empty()):
+			push_error("No valid targets.")
+			advance_turn()
+			return
+		
+		#Check that we have selected a card
+		if (!card_key.is_empty()):
+			print(active_character.type, " played ", card_key)
+		
 		var used_card = CONTROL.use_card(enemy, card_key, target, enemy_queue, party_queue)
 		
 		if used_card == true:
-			advance_turn()
-			return
-		else:
-			push_error("Card has not correctly applied itself!")
-			advance_turn()
-			return
-	else:
-		push_error("Enemy has no card assigned")
+			enemy.process_modifier_duration()
+			applied_enemy_card = true
+		push_error("Card has not correctly applied itself!")
+		
+	advance_turn()
 
 func advance_turn():
 	#Cancel any currently active enemy action
@@ -755,10 +754,36 @@ func _on_character_died(character: Node) -> void:
 	party_queue.erase(character)
 	GameState.current_party.erase(character)
 	
-	for mirage in enemy_queue.duplicate():
-		if is_instance_valid(mirage) && mirage.mirage_owner == character:
-			mirage.queue_free()
-	
+	if !character.is_in_group("Mirage"):
+		for mirage in enemy_queue.duplicate():
+			if !is_instance_valid(mirage):
+				continue
+			
+			if mirage.is_queued_for_deletion():
+				continue
+			
+			if mirage.mirage_owner == character:
+				mirage.queue_free()
+			
+	if character.is_in_group("Mirage"):
+		var mirage_owner: Node = character.mirage_owner
+		
+		if is_instance_valid(mirage_owner):
+			var remaining_mirages: int = 0
+		
+			for mirage in enemy_queue:
+				if !is_instance_valid(mirage):
+					continue
+					
+				if mirage.is_queued_for_deletion():
+					continue
+				
+				if mirage.is_in_group("Mirage") && mirage.mirage_owner == mirage_owner:
+					remaining_mirages += 1
+			
+			if remaining_mirages == 0 && is_instance_valid(mirage_owner):
+				mirage_owner.remove_modifier(&"mirage_guard")
+		
 	# Only finish the room when the last enemy dies.
 	if was_enemy and enemy_queue.is_empty():
 		if character.type == "dragon":
@@ -848,7 +873,8 @@ func level_finish(final_level: bool) -> void:
 		await get_tree().create_timer(1.5).timeout
 		transitions.go_to_main_menu(get_tree())
 		GameState.current_room_type = "crypt"
-		GameState.available_room_types = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern"]
+		GameState.available_basic_room_types = ["crypt", "swamp", "cursed_tomb"]
+		GameState.available_advanced_room_types = ["enchanted_library", "hellscape", "frozen_cavern"]
 		GameState.selected_party = ["", "", ""]
 		GameState.current_character_stats = []
 		GameState.unlocked_cards = [[], [], []]
@@ -891,7 +917,8 @@ func game_over() -> void:
 	room_transitioning = true
 	
 	GameState.current_room_type = "crypt"
-	GameState.available_room_types = ["crypt", "swamp", "cursed_tomb", "enchanted_library", "hellscape", "frozen_cavern"]
+	GameState.available_basic_room_types = ["crypt", "swamp", "cursed_tomb"]
+	GameState.available_advanced_room_types = ["enchanted_library", "hellscape", "frozen_cavern"]
 	GameState.selected_party = ["", "", ""]
 	GameState.current_character_stats = []
 	GameState.unlocked_cards = [[], [], []]

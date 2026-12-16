@@ -166,7 +166,7 @@ func deal_damage(attacker: Node, target: Node, base_damage: float, all_character
 					attacker.consume_modifier(i)
 					
 				&"weakness":
-					weakness = modifier.get("value", 1.0)
+					weakness *= modifier.get("value", 1.0)
 					attacker.consume_modifier(i)
 				
 				&"draconic_trap":
@@ -245,12 +245,12 @@ func deal_damage(attacker: Node, target: Node, base_damage: float, all_character
 					target.consume_modifier(i)
 				
 				&"vulnerable":
-					vulnerable = snapped(float(modifier.get("value", 1.0)), 0.1)
+					vulnerable *= snapped(float(modifier.get("value", 1.0)), 0.1)
 					target.consume_modifier(i)
 				
 				&"huntersmark":
 					if attacker.type == "dog_summon":
-						vulnerable = snapped(float(modifier.get("value", 1.0)), 0.1)
+						vulnerable *= snapped(float(modifier.get("value", 1.0)), 0.1)
 						
 		# ================================================================= #
 		# 					 FINAL DAMAGE CALCULATION

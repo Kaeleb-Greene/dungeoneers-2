@@ -46,6 +46,7 @@ project/assembly_name="Dungeoneers2"
 Enemy=""
 Party=""
 Card=""
+Mirage=""
 
 [input]
 

@@ -31,6 +31,7 @@ layout_mode = 0
 offset_right = 400.0
 offset_bottom = 23.0
 theme_override_fonts/font = ExtResource("2_sdkcd")
+horizontal_alignment = 1
 
 [node name="StatusEffects" type="HBoxContainer" parent="Overlay" unique_id=779296081]
 layout_mode = 0
@@ -40,7 +41,12 @@ offset_bottom = 40.0
 [node name="StatusEffectVisuals" type="RichTextLabel" parent="Overlay/StatusEffects" unique_id=1942426042]
 custom_minimum_size = Vector2(300, 160)
 layout_mode = 2
+theme_override_constants/outline_size = 12
 theme_override_fonts/normal_font = ExtResource("2_sdkcd")
+theme_override_fonts/bold_font = ExtResource("2_sdkcd")
+theme_override_fonts/bold_italics_font = ExtResource("2_sdkcd")
+theme_override_fonts/italics_font = ExtResource("2_sdkcd")
+theme_override_fonts/mono_font = ExtResource("2_sdkcd")
 fit_content = true
 scroll_active = false
 
