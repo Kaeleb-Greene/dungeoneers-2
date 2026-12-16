@@ -24,8 +24,8 @@ var hero2Abil2Array :Array = ["", 1]
 var hero2AbilArray :Array = ["", 1]
 var hero3AbilArray :Array = ["", 2]
 var hero3Abil2Array :Array = ["", 2]
-
-
+var abilText = ""
+var abilText2 = ""
 var hero1alreadyBought1 = 0
 var hero1alreadyBought2 = 0
 var hero2alreadyBought1 = 0
@@ -60,6 +60,8 @@ var hero3StatArray :Array = [hero3Health, hero3Attack, hero3Defense, 2]
 var heroSelected :float = 0
 
 func _process(_delta: float) -> void:
+	alreadyBought()
+	abilityChecker()
 	$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 	if(upgradeToken == 0):
 		blur.visible = true
@@ -69,7 +71,66 @@ func _process(_delta: float) -> void:
 		blur.visible = false
 		proceed.modulate = Color("414141")
 
-		
+
+func alreadyBought() -> void:
+	if(currHero == 1 && hero1alreadyBought1 == 1):
+		$upgrades/abilityUpgrade1.disabled = true
+	elif(currHero == 1 && hero1alreadyBought1 == 0):
+		$upgrades/abilityUpgrade1.disabled = false
+	if(currHero == 1 && hero1alreadyBought2 == 1):
+		$upgrades/abilityUpgrade2.disabled = true	
+	elif(currHero == 1 && hero1alreadyBought2 == 0):
+		$upgrades/abilityUpgrade2.disabled = false
+	if(currHero == 2 && hero2alreadyBought1 == 1):
+		$upgrades/abilityUpgrade1.disabled = true
+	elif(currHero == 2 && hero2alreadyBought1 == 0):
+		$upgrades/abilityUpgrade1.disabled = false
+	if(currHero == 2 && hero2alreadyBought2 == 1):
+		$upgrades/abilityUpgrade2.disabled = true
+	elif(currHero == 2 && hero2alreadyBought2 == 0):
+		$upgrades/abilityUpgrade2.disabled = false
+	if(currHero == 3 && hero3alreadyBought1 == 1):
+		$upgrades/abilityUpgrade1.disabled = true
+	elif(currHero == 3 && hero3alreadyBought1 == 0):
+		$upgrades/abilityUpgrade1.disabled = false
+	if(currHero == 3 && hero3alreadyBought2 == 1):
+		$upgrades/abilityUpgrade2.disabled = true
+	elif(currHero == 3 && hero3alreadyBought2 == 0):
+		$upgrades/abilityUpgrade2.disabled = false
+
+
+func abilityChecker() -> void:
+	if(currHero == 1):
+		if(GameState.unlocked_cards[0].size() > 0):
+			var hero1CardCheck = GameState.unlocked_cards[0][0]
+			var hero1CardCheck2 = GameState.unlocked_cards[0][1]
+			abilText = $upgrades/abilityUpgrade1.text
+			abilText2 = $upgrades/abilityUpgrade2.text
+			if(hero1CardCheck == abilText|| hero1CardCheck2 == abilText):
+				$upgrades/abilityUpgrade1.disabled = true
+			if(hero1CardCheck == abilText2|| hero1CardCheck2 == abilText2):
+				$upgrades/abilityUpgrade2.disabled = true
+	if(currHero == 2):
+		if(GameState.unlocked_cards[1].size() > 0):
+			var hero2CardCheck = GameState.unlocked_cards[1][0]
+			var hero2CardCheck2 = GameState.unlocked_cards[1][1]
+			abilText = $upgrades/abilityUpgrade1.text
+			abilText2 = $upgrades/abilityUpgrade2.text
+			print(hero2CardCheck + " " + hero2CardCheck2)
+			if(hero2CardCheck == abilText || hero2CardCheck2 == abilText):
+				$upgrades/abilityUpgrade1.disabled = true
+			if(hero2CardCheck == abilText2|| hero2CardCheck2 == abilText2):
+				$upgrades/abilityUpgrade2.disabled = true
+	if(currHero == 3):
+		if(GameState.unlocked_cards[2].size() > 0):
+			var hero3CardCheck = GameState.unlocked_cards[2][0]
+			var hero3CardCheck2 = GameState.unlocked_cards[2][1]
+			abilText = $upgrades/abilityUpgrade1.text
+			abilText2 = $upgrades/abilityUpgrade2.text
+			if(hero3CardCheck == abilText|| hero3CardCheck2 == abilText):
+				$upgrades/abilityUpgrade1.disabled = true
+			if(hero3CardCheck == abilText2|| hero3CardCheck2 == abilText2):
+				$upgrades/abilityUpgrade2.disabled = true
 		
 func _on_hero_1_pressed() -> void:
 	SFX[0].play()
@@ -81,18 +142,14 @@ func _on_hero_1_pressed() -> void:
 	else:
 		$upgradeHero.text = "Upgrade hero"
 	currHero = 1
-	if hero1alreadyBought1 == 1:
-		$upgrades/abilityUpgrade1.disabled = true
-	else: 
-		$upgrades/abilityUpgrade1.disabled = false
-	if hero1alreadyBought2 == 1:
-		$upgrades/abilityUpgrade2.disabled = true
-	else: 
-		$upgrades/abilityUpgrade2.disabled = false
 	health_stat.show()
 	attackStat.show()
 
 func _on_hero_2_pressed() -> void:
+	print()
+	$upgrades/abilityUpgrade1.disabled = false
+	$upgrades/abilityUpgrade2.disabled = false
+
 	SFX[0].play()
 	$healthStat.text = str(hero2Health)
 	$attackStat.text = str(hero2Attack)
@@ -102,14 +159,6 @@ func _on_hero_2_pressed() -> void:
 		$upgradeHero.text = "Max Level"
 	else:
 		$upgradeHero.text = "Upgrade hero"
-	if hero2alreadyBought1 == 1:
-		$upgrades/abilityUpgrade1.disabled = true
-	else: 
-		$upgrades/abilityUpgrade1.disabled = false
-	if hero2alreadyBought2 == 1:
-		$upgrades/abilityUpgrade2.disabled = true
-	else: 
-		$upgrades/abilityUpgrade2.disabled = false
 	health_stat.show()
 	attackStat.show()
 
@@ -123,14 +172,6 @@ func _on_hero_3_pressed() -> void:
 		$upgradeHero.text = "Max Level"
 	else:
 		$upgradeHero.text = "Upgrade hero"
-	if hero3alreadyBought1 == 1:
-		$upgrades/abilityUpgrade1.disabled = true
-	else: 
-		$upgrades/abilityUpgrade1.disabled = false
-	if hero3alreadyBought2 == 1:
-		$upgrades/abilityUpgrade2.disabled = true
-	else: 
-		$upgrades/abilityUpgrade2.disabled = false
 	health_stat.show()
 	attackStat.show()
 
@@ -295,7 +336,7 @@ func _on_ability_upgrade_2_pressed() -> void:
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero2Ability2 = true
 		hero2Abil2Array[0] = abilityText2.text
-		hero2alreadyBought2 == 1	
+		hero2alreadyBought2 = 1	
 		$upgrades/abilityUpgrade2.disabled = true
 	elif currHero == 3 && upgradeToken >= 1 && hero3alreadyBought2 == 0:
 		SFX[1].play()
@@ -303,7 +344,7 @@ func _on_ability_upgrade_2_pressed() -> void:
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero3Abil2Array[0] = abilityText2.text
 		hero3Ability2 = true
-		hero3alreadyBought2 == 1
+		hero3alreadyBought2 = 1
 		$upgrades/abilityUpgrade2.disabled = true
 	else:
 			var abilitySave = abilityText.text
