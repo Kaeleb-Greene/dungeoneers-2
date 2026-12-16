@@ -375,7 +375,7 @@ func _on_proceed_button_pressed() -> void:
 			rooms = GameState.available_advanced_room_types
 			
 		
-		if rooms.size() > 0:
+		if rooms.size() >= 0:
 			if GameState.current_level <= 25:
 				GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
 			else:
