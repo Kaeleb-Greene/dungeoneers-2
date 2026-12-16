@@ -577,6 +577,3 @@ func add_card_to_character(new_card: String):
 func _process(_delta) -> void:
 	if is_mirage == true:
 		self.modulate = Color(1, 1, 1, 0.25)
-	
-	if Input.is_action_just_pressed("Debug_Increase_current_Room"):
-		position_character_sprite()
