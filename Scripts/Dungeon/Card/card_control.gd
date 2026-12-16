@@ -34,7 +34,7 @@ var card_def: Dictionary = {
 	
 	### DWARF ###
 		"explosive": ["curse", 3.0, "Build a bomb that does 3x dmg to the enemy at the end of its next turn", "enemy", "dwarf", true, "Explosive"],
-		"dwarven_weaponry": ["buff", 1.3, "Increase a party members attack by 1.3x for 1 turn.", "ally", "dwarf", false, "Dwarven Weaponry"],
+		"dwarven_weaponry": ["buff", 1.3, "Increase a party members attack by 30% for 1 turn.", "ally", "dwarf", false, "Dwarven Weaponry"],
 		"dwarven_plating": ["buff", .5, "Increase a party members defense by 50% for 1 turn", "ally", "dwarf", false, "Dwarven Plating"],
 		
 	### BARBARIAN ###

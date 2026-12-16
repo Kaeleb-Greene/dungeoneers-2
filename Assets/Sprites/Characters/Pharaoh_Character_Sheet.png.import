@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvvy8lymf5qfq"
-path="res://.godot/imported/Pharaoh_Character_Sheet.png-d2453a09c2bd7c48f4f401f524b28d1d.ctex"
+path="res://.godot/imported/pharaoh_Character_Sheet.png-3c4aed67d025991dd910715ef7a1bc0e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Characters/Pharaoh_Character_Sheet.png"
-dest_files=["res://.godot/imported/Pharaoh_Character_Sheet.png-d2453a09c2bd7c48f4f401f524b28d1d.ctex"]
+source_file="res://Assets/Sprites/Characters/pharaoh_Character_Sheet.png"
+dest_files=["res://.godot/imported/pharaoh_Character_Sheet.png-3c4aed67d025991dd910715ef7a1bc0e.ctex"]
 
 [params]
 
