@@ -19,8 +19,13 @@ var hero2Ability2 = false
 var hero3Ability1 = false
 var hero3Ability2 = false
 var hero1AbilArray :Array = ["", 0]
+var hero1Abil2Array :Array = ["", 0]
+var hero2Abil2Array :Array = ["", 1]
 var hero2AbilArray :Array = ["", 1]
 var hero3AbilArray :Array = ["", 2]
+var hero3Abil2Array :Array = ["", 2]
+
+
 var hero1alreadyBought1 = 0
 var hero1alreadyBought2 = 0
 var hero2alreadyBought1 = 0
@@ -281,7 +286,7 @@ func _on_ability_upgrade_2_pressed() -> void:
 		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero1Ability1 = true
-		hero1AbilArray[0] = abilityText.text
+		hero1Abil2Array[0] = abilityText2.text
 		hero1alreadyBought2	 = 1
 		$upgrades/abilityUpgrade2.disabled = true
 	elif currHero == 2 && upgradeToken >= 1 && hero2alreadyBought2 == 0:
@@ -289,15 +294,15 @@ func _on_ability_upgrade_2_pressed() -> void:
 		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
 		hero2Ability2 = true
-		hero2AbilArray[0] = abilityText2.text
+		hero2Abil2Array[0] = abilityText2.text
 		hero2alreadyBought2 == 1	
 		$upgrades/abilityUpgrade2.disabled = true
 	elif currHero == 3 && upgradeToken >= 1 && hero3alreadyBought2 == 0:
 		SFX[1].play()
 		upgradeToken -= 1
 		$upgradeTokens.text = str(upgradeToken) + " upgrade tokens"
+		hero3Abil2Array[0] = abilityText2.text
 		hero3Ability2 = true
-		hero3AbilArray[0] = abilityText2.text
 		hero3alreadyBought2 == 1
 		$upgrades/abilityUpgrade2.disabled = true
 	else:
@@ -342,10 +347,13 @@ func _on_proceed_button_pressed() -> void:
 			
 			if(hero1Ability1 == true || hero1Ability2 == true):
 				GameState.new_unlock_cards.append(hero1AbilArray)
+				GameState.new_unlock_cards.append(hero1Abil2Array)
 			if(hero2Ability1 == true || hero2Ability2 == true):
 				GameState.new_unlock_cards.append(hero2AbilArray)
+				GameState.new_unlock_cards.append(hero2Abil2Array)
 			if(hero3Ability1 == true || hero3Ability2 == true):
 				GameState.new_unlock_cards.append(hero3AbilArray)
+				GameState.new_unlock_cards.append(hero3Abil2Array)
 			if(upgradeToken == 0):
 				transitions.start_dungeon(get_tree())
 		else:

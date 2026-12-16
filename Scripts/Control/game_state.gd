@@ -37,7 +37,9 @@ func apply_new_cards(character: Node, party_index: int) -> void:
 		return
 		
 	for i in range(new_unlock_cards.size() -1, -1, -1):
+		print(new_unlock_cards[i][1])
 		if new_unlock_cards[i][1] == party_index:
+		
 			var card_key = new_unlock_cards[i][0]
 			
 			if !unlocked_cards[party_index].has(card_key):
