@@ -276,11 +276,19 @@ func _on_proceed_button_pressed() -> void:
 	if (upgradeToken <= 0):
 		SFX[2].play()
 		print(upgradeToken)
-		GameState.available_room_types.erase(GameState.current_room_type)
-		var rooms: Array[String] = GameState.available_room_types
+		if GameState.current_room_type in GameState.available_basic_room_types:
+			GameState.available_basic_room_types.erase(GameState.current_room_type)
+		else:
+			GameState.available_advanced_room_types.erase(GameState.current_room_type)
+		var rooms: Array[String]
+		if GameState.current_level < 10:
+			rooms = GameState.available_basic_room_types
+		else:
+			rooms = GameState.available_advanced_room_types
+			
 		
 		if rooms.size() > 0:
-			if GameState.current_level < 25:
+			if GameState.current_level <= 25:
 				GameState.current_room_type = rooms[randi_range(0, rooms.size()-1)]
 			else:
 				GameState.current_room_type = "dragons_den"
@@ -300,3 +308,5 @@ func _on_proceed_button_pressed() -> void:
 				transitions.start_dungeon(get_tree())
 		else:
 			push_error("No Available Room Types")
+	else:
+		push_error("Cannot Proceed Invalid Token Amount")

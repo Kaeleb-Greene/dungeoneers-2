@@ -15,12 +15,14 @@ const IDLE_POSITION_PARTY = [Vector2(-480, -96),
 						Vector2(-224, -96),
 						Vector2(-96, 0), 
 						Vector2(-224, 96)]
+						
 const IDLE_POSITION_ENEMY = [Vector2(480, -96), 
 						Vector2(352, 0), 
 						Vector2(480, 96),
 						Vector2(224, -96), 
 						Vector2(96, 0), 
 						Vector2(224, 96)]
+						
 const SPRITE_PATH = "res://Assets/Sprites/Characters/"
 const DEFAULT_SPRITE = "skeleton_Larger.png"
 
@@ -72,7 +74,7 @@ func _ready() -> void:
 	healthbar.init_health(stats[0])
 	update_position()
 	#debug_messages()
-	$Label.text = type
+	$Label.text = type.replace("_", " ").capitalize()
 
 func load_character_sprite() -> void:
 	var sprite_type: String = type.to_lower()
@@ -180,7 +182,7 @@ func debug_messages() -> void:
 	print("Slot: "+str(slot)+"\n")
 
 #Add a modifier
-func add_modifier(id: StringName, trigger: StringName, value: float = 0.0, remaining_uses: int = 1, duration: int = 0, source: Node = null, additional_conditions: Dictionary = {}) -> void:
+func add_modifier(id: StringName, trigger: StringName, value: float = 0.0, remaining_uses: int = 1, duration: int = 0, source: Node = null, additional_conditions: Dictionary = {}) -> bool:
 	var new_modifier: Dictionary = {
 		"id": id,
 		"trigger": trigger,
@@ -188,18 +190,133 @@ func add_modifier(id: StringName, trigger: StringName, value: float = 0.0, remai
 		"remaining_uses": remaining_uses,
 		"duration": duration,
 		"source": source,
-		"additional_conditions": additional_conditions
+		"additional_conditions": additional_conditions,
+		"fresh": true
 	}
+	
+	for mod in modifiers:
+		#checks if the id of the modifier is already active in the character
+		if mod.get("id") == new_modifier.get("id"):
+			match new_modifier.get("id"):
+				#Outgoing Attack Modifiers
+				&"damage_multiplier":
+					if new_modifier.get("value") > mod.get("value"):
+						modifiers.erase(mod)
+						modifiers.append(new_modifier)
+						return true
+					else:
+						mod["value"] += (new_modifier.get("value")-1)
+						mod["remaining_uses"] += 1
+						mod["duration"] += 1
+						mod["fresh"] = true
+						return true
+				&"drunken_rage":
+					return false
+				&"taunt":
+					mod["remaining_uses"] += 1
+					mod["duration"] += 1
+					mod["fresh"] = true
+					return true
+				&"weakness":
+					if new_modifier.get("value") < mod.get("value"):
+						modifiers.erase(mod)
+						modifiers.append(new_modifier)
+						return true
+					else:
+						mod["value"] = maxf(0.5, mod["value"]-0.1)
+						mod["remaining_uses"] += 1
+						mod["duration"] += 1
+						mod["fresh"] = true
+						return true
+				&"draconic_trap":
+					mod["remaining_uses"] += 1
+					mod["duration"] += 1
+					mod["fresh"] = true
+					return true
+				
+				#Incoming Attack Modifiers
+				&"vulnerable":
+					if new_modifier.get("value") > mod.get("value"):
+						modifiers.erase(mod)
+						modifiers.append(new_modifier)
+						return true
+					else:
+						mod["value"] += (new_modifier.get("value")-1)
+						mod["remaining_uses"] += 1
+						mod["duration"] += 1
+						mod["fresh"] = true
+						return true
+				&"underworld_curse":
+					return false
+				&"defense_bonus":
+					if new_modifier.get("value") > mod.get("value"):
+						modifiers.erase(mod)
+						modifiers.append(new_modifier)
+						return true
+					else:
+						mod["value"] = minf(mod["value"]+0.1, 0.8)
+						mod["remaining_uses"] += 1
+						mod["duration"] += 1
+						mod["fresh"] = true
+						return true
+				&"block_next":
+					if mod["fresh"] == false:
+						mod["fresh"] = true
+						return true
+					return false
+				&"parry_next":
+					if mod["fresh"] == false:
+						mod["fresh"] = true
+						return true
+					return false
+
+				#Turn Start Modifiers
+				&"explosive":
+					mod["value"] = minf(mod["value"]+new_modifier["value"], 75.0)
+					
+					return true
+				&"freeze_next":
+					mod["remaining_uses"] += 1
+					mod["duration"] += 1
+					mod["fresh"] = true
+					return true
+				&"confuse_next":
+					mod["remaining_uses"] += 1
+					mod["duration"] += 1
+					mod["fresh"] = true
+					return true
+				&"petrify_next":
+					mod["remaining_uses"] += 1
+					mod["duration"] += 1
+					mod["fresh"] = true
+					return true
+				&"slowness":
+					mod["remaining_uses"] += 1
+					mod["duration"] += 1
+					mod["fresh"] = true
+					return true
+				&"poison_next":
+					mod["value"] = minf(mod["value"]+new_modifier["value"], 25.0)
+					mod["remaining_uses"] += 1
+					mod["duration"] += 1
+					mod["fresh"] = true
+					return true
+				&"mirage_guard":
+					return false
+				&"huntersmark":
+					return false
 	
 	modifiers.append(new_modifier)
 	print_rich("[color=orange]Added Modifier: ", id, " to ", type)
+	return true
 
 #Remove or decrease a modifier after activation
 func consume_modifier(index: int) -> void:
-	var id = modifiers[index].get("id")
 	if index < 0 or index >= modifiers.size():
 		return
-		
+	
+	var id = modifiers[index].get("id")
+	
 	var remaining: int = int(
 		modifiers[index].get("remaining_uses", -1)
 	)
@@ -223,6 +340,12 @@ func remove_modifier(id: StringName) -> void:
 
 func process_modifier_duration() -> void:
 	for i in range(modifiers.size() -1, -1, -1):
+		
+		#new modifiers do not lose duration immediately
+		if modifiers[i].get("fresh", false):
+			modifiers[i]["fresh"] = false
+			continue
+		
 		var duration: int = int(modifiers[i].get("duration", 0))
 		
 		if duration < 0:
@@ -259,38 +382,14 @@ func get_inspection_data() -> Dictionary:
 	var lines: Array[String] = []
 	
 	lines.append("Health: %s / %s" % [stats[0], max_health])
-	
 	lines.append("Attack: %s" % stats[1])
 	lines.append("Defense: %s" % stats[2])
-
-	lines.append("Active Modifiers:")
-	
-	if (modifiers.is_empty()):
-		lines.append("None")
-	else:
-		for modifier in modifiers:
-			var modifier_name: String = str(modifier.get("id", "Unknown"))
-			var uses: int = int(modifier.get("remaining_uses", -1))
-			var duration: int = int(modifier.get("duration", 0))
-			
-			var modifier_text: String = modifier_name
-			
-			if uses == -1:
-				modifier_text += " (Unlimited)"
-			else:
-				modifier_text += " (%s uses)" % uses
-			
-			if duration > 0:
-				modifier_text += " (%s turns)" % duration
-			elif duration == -1:
-				modifier_text += "(Permanent)"
-			
-			lines.append(modifier_text)
 	
 	return {
 		"type": "character",
 		"title": type,
-		"lines": lines
+		"lines": lines,
+		"modifiers": modifiers
 	}
 
 func heal(amount: float) -> float:
