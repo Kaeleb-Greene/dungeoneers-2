@@ -10,10 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://bhnebrfifdxk1" path="res://Assets/Sprites/Characters/barbarian_Character_Sheet.png" id="5_f0ljd"]
 [ext_resource type="Texture2D" uid="uid://dvob1e5euo6lb" path="res://Assets/Sprites/Characters/druid_Character_Sheet.png" id="6_y2m31"]
 [ext_resource type="Texture2D" uid="uid://b8cijywp16tyq" path="res://Assets/Sprites/Characters/cleric_Character_Sheet.png" id="7_6qfc2"]
-[ext_resource type="Texture2D" uid="uid://bi2sx7qnvtoyb" path="res://Assets/Sprites/Characters/Dwarf_Character_Sheet.png" id="7_cppft"]
-[ext_resource type="Texture2D" uid="uid://dosaykar0d5pq" path="res://Assets/Sprites/Characters/Necromancer_Character_Sheet.png" id="8_li5hr"]
+[ext_resource type="Texture2D" uid="uid://bi2sx7qnvtoyb" path="res://Assets/Sprites/Characters/dwarf_Character_Sheet.png" id="7_cppft"]
+[ext_resource type="Texture2D" uid="uid://dosaykar0d5pq" path="res://Assets/Sprites/Characters/necromancer_Character_Sheet.png" id="8_li5hr"]
 [ext_resource type="Texture2D" uid="uid://b5mjs88g0ileq" path="res://Assets/KeyArt/heroDescription.png" id="8_ykx2r"]
-[ext_resource type="Texture2D" uid="uid://ckkgpskmioka" path="res://Assets/Sprites/Characters/Rogue_Character_Sheet.png" id="9_hp2vl"]
+[ext_resource type="Texture2D" uid="uid://ckkgpskmioka" path="res://Assets/Sprites/Characters/rogue_Character_Sheet.png" id="9_hp2vl"]
 [ext_resource type="Texture2D" uid="uid://b4d45in3smes1" path="res://Assets/Sprites/Characters/alchemist_Character_Sheet.png" id="10_4l62t"]
 [ext_resource type="Texture2D" uid="uid://drt4msnya3xj4" path="res://Assets/Sprites/Characters/wizard_Character_Sheet.png" id="10_6qfc2"]
 [ext_resource type="Texture2D" uid="uid://37dvsbi4r5tb" path="res://Assets/Sprites/Characters/landon_Character_Sheet.png" id="11_cppft"]
@@ -139,7 +139,6 @@ columns = 3
 layout_mode = 2
 
 [node name="knightButton" type="Button" parent="charSelectPanel/ScrollContainer/GridContainer/knight" unique_id=186055737]
-custom_maximum_size = Vector2(40, 40)
 layout_mode = 0
 offset_left = 11.0
 offset_top = 5.0
@@ -149,7 +148,6 @@ icon = ExtResource("12_li5hr")
 expand_icon = true
 
 [node name="knightInfo" type="TextureRect" parent="charSelectPanel/ScrollContainer/GridContainer/knight" unique_id=1970291156]
-visible = false
 layout_mode = 0
 offset_left = 10.0
 offset_top = 4.0
@@ -159,14 +157,12 @@ mouse_behavior_recursive = 2
 texture = ExtResource("8_ykx2r")
 expand_mode = 4
 
-[node name="knightTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/knight/knightInfo" unique_id=64256030]
+[node name="knightTitle" type="Label" parent="charSelectPanel/ScrollContainer/GridContainer/knight/knightInfo" unique_id=1897116337]
 layout_mode = 0
 offset_left = -24.5
 offset_top = -8.5
 offset_right = 67.5
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 18
 text = "Knight"
@@ -223,8 +219,6 @@ offset_left = -24.5
 offset_top = -8.5
 offset_right = 67.5
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 18
 text = "Wizard"
@@ -281,8 +275,6 @@ offset_left = -24.5
 offset_top = -8.5
 offset_right = 67.5
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 18
 text = "Cleric"
@@ -339,8 +331,6 @@ offset_left = -28.75
 offset_top = -8.25
 offset_right = 72.25
 offset_bottom = 20.75
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 16
 text = "Barbarian"
@@ -399,8 +389,6 @@ offset_left = -24.5
 offset_top = -8.5
 offset_right = 67.5
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 19
 text = "Archer"
@@ -457,8 +445,6 @@ offset_left = -27.0
 offset_top = -8.25
 offset_right = 71.0
 offset_bottom = 20.75
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 16
 text = "Alchemist"
@@ -515,8 +501,6 @@ offset_left = -37.75
 offset_top = -8.5
 offset_right = 83.25
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 13
 text = "Necromancer"
@@ -573,8 +557,6 @@ offset_left = -28.5
 offset_top = -8.5
 offset_right = 71.5
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 16
 text = "Huntsman"
@@ -631,8 +613,6 @@ offset_left = -24.5
 offset_top = -8.5
 offset_right = 67.5
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 18
 text = "Druid"
@@ -689,8 +669,6 @@ offset_left = -24.5
 offset_top = -8.5
 offset_right = 67.5
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 18
 text = "Dwarf"
@@ -747,8 +725,6 @@ offset_left = -24.5
 offset_top = -8.5
 offset_right = 67.5
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 18
 text = "Rogue"
@@ -805,8 +781,6 @@ offset_left = -24.5
 offset_top = -8.5
 offset_right = 67.5
 offset_bottom = 20.5
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.25, 0.25)
 theme_override_fonts/font = ExtResource("4_4l62t")
 theme_override_font_sizes/font_size = 18
 text = "Landon"

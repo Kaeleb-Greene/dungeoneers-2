@@ -122,7 +122,7 @@ func get_entity_stats(_type: String) -> Array:
 	match (_type):
 		#region PARTY
 		"knight":
-			return [20*party_mults[0], 3*party_mults[1], 0.2+party_mults[2], {"swordsmanship": 1, "decisive_blow": 1, "knights_defense": 1}]
+			return [20*party_mults[0], 3*party_mults[1], 0.2+party_mults[2], {"decisive_blow": 1, "swordsmanship": 1, "knights_defense": 1}]
 		"dwarf":
 			return [14*party_mults[0], 3*party_mults[1], 0.3+party_mults[2], {"explosive": 1, "dwarven_weaponry": 1, "dwarven_plating": 1}]
 		"barbarian":
