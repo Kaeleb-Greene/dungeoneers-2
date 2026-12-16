@@ -17,7 +17,7 @@ var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 @onready var HITSTOP: Timer = $HitStopTimer
 
 #Get the SFX
-@onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard, $mouse]
+@onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard, $mouse, $explosion]
 
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip

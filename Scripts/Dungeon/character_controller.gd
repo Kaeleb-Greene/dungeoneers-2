@@ -6,7 +6,7 @@ extends CharacterBody2D
 @onready var COMBAT = get_parent()
 @onready var CAMERA = get_node("../Camera2D")
 @onready var inspect_area = $Area2D
-@onready var SFX: Array = [get_node("../WeakStrike")]
+@onready var SFX: Array = [get_node("../WeakStrike"),get_node("../explosion")]
 
 var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
 
@@ -386,7 +386,7 @@ func process_explosive_effect(damage: float, target: Node, character_list: Array
 			CAMERA.shake(10.0, 25.0)
 
 		COMBAT.hitstop(0.07)
-	SFX[0].play()
+	SFX[1].play()
 
 func take_damage(damage: float, critical_value: bool = false) -> void:
 	$HitFlashAnim.play("hitflash")
