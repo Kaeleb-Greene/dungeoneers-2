@@ -5,8 +5,12 @@ extends CharacterBody2D
 @onready var card_controller = get_node("../HUD")
 @onready var COMBAT = get_parent()
 @onready var CAMERA = get_node("../Camera2D")
+@onready var SPRITE = $Sprite2D
+@onready var OUTLINE = $Outline
+@onready var TITLE = $Label
 @onready var inspect_area = $Area2D
-@onready var SFX: Array = [get_node("../WeakStrike"),get_node("../explosion")]
+@onready var SFX: Array = [get_node("../WeakStrike"),get_node("../Explosion")]
+@onready var SPECIAL_EFFECT = $SpecialEffects
 
 var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
 
@@ -16,6 +20,13 @@ const IDLE_POSITION_PARTY = [Vector2(-480, -96),
 						Vector2(-224, -96),
 						Vector2(-96, 0), 
 						Vector2(-224, 96)]
+
+const ACTIVE_POSITION_PARTY = [Vector2(-432, -96), 
+						Vector2(-304, 0), 
+						Vector2(-432, 96),
+						Vector2(-176, -96),
+						Vector2(-48, 0), 
+						Vector2(-176, 96)]
 						
 const IDLE_POSITION_ENEMY = [Vector2(480, -96), 
 						Vector2(352, 0), 
@@ -24,6 +35,304 @@ const IDLE_POSITION_ENEMY = [Vector2(480, -96),
 						Vector2(96, 0), 
 						Vector2(224, 96)]
 						
+const ACTIVE_POSITION_ENEMY = [Vector2(432, -96), 
+						Vector2(304, 0), 
+						Vector2(432, 96),
+						Vector2(176, -96), 
+						Vector2(48, 0), 
+						Vector2(176, 96)]
+
+const CHARACTER_PROFILES: Dictionary = {
+	"knight": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-72, -108),
+		"healthbar_pos": Vector2(-72, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"barbarian": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-64, -108),
+		"healthbar_pos": Vector2(-64, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"necromancer": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-72, -108),
+		"healthbar_pos": Vector2(-72, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"dwarf": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-64, -88),
+		"healthbar_pos": Vector2(-64, -68),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"archer": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-54, -88),
+		"healthbar_pos": Vector2(-54, -68),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"wizard": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-72, -108),
+		"healthbar_pos": Vector2(-72, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"huntsman": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-64, -96),
+		"healthbar_pos": Vector2(-64, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"rogue": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-64, -96),
+		"healthbar_pos": Vector2(-64, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"landon": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-72, -96),
+		"healthbar_pos": Vector2(-72, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"cleric": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-64, -108),
+		"healthbar_pos": Vector2(-64, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"druid": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-64, -96),
+		"healthbar_pos": Vector2(-64, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"alchemist": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-64, -96),
+		"healthbar_pos": Vector2(-64, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"skeleton_summon": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-88, -96),
+		"healthbar_pos": Vector2(-64, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"dog_summon": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-64, -64),
+		"healthbar_pos": Vector2(-64, -44),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"zombie": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-32, -116),
+		"healthbar_pos": Vector2(-32, -96),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"skeleton": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-48, -116),
+		"healthbar_pos": Vector2(-48, -96),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"raider": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-48, -116),
+		"healthbar_pos": Vector2(-48, -96),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"mega_knight": {
+		"sprite_pos": Vector2(0, -64),
+		"label_pos": Vector2(-48, -96),
+		"healthbar_pos": Vector2(-48, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"goblin": {
+		"sprite_pos": Vector2(-32, 0),
+		"label_pos": Vector2(-48, -96),
+		"healthbar_pos": Vector2(-48, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"orc": {
+		"sprite_pos": Vector2(0, -16),
+		"label_pos": Vector2(-48, -108),
+		"healthbar_pos": Vector2(-48, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"troll": {
+		"sprite_pos": Vector2(0, -16),
+		"label_pos": Vector2(-64, -108),
+		"healthbar_pos": Vector2(-64, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"bog_beast": {
+		"sprite_pos": Vector2(32, -32),
+		"label_pos": Vector2(-48, -108),
+		"healthbar_pos": Vector2(-48, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"cobra": {
+		"sprite_pos": Vector2(64, 0),
+		"label_pos": Vector2(-112, -96),
+		"healthbar_pos": Vector2(-112, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"scarab_beetle": {
+		"sprite_pos": Vector2(0, 0),
+		"label_pos": Vector2(-64, -88),
+		"healthbar_pos": Vector2(-64, -68),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"pharaoh": {
+		"sprite_pos": Vector2(0, 0),
+		"label_pos": Vector2(-64, -118),
+		"healthbar_pos": Vector2(-64, -98),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"mummy": {
+		"sprite_pos": Vector2(0, 0),
+		"label_pos": Vector2(-64, -118),
+		"healthbar_pos": Vector2(-64, -98),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"anubis_acolyte": {
+		"sprite_pos": Vector2(48, -88),
+		"label_pos": Vector2(-64, -108),
+		"healthbar_pos": Vector2(-64, -84),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"cultist": {
+		"sprite_pos": Vector2(0, 0),
+		"label_pos": Vector2(-64, -118),
+		"healthbar_pos": Vector2(-64, -98),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"evil_librarian": {
+		"sprite_pos": Vector2(0, 0),
+		"label_pos": Vector2(-64, -108),
+		"healthbar_pos": Vector2(-64, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"golem": {
+		"sprite_pos": Vector2(0, 0),
+		"label_pos": Vector2(-64, -118),
+		"healthbar_pos": Vector2(-64, -98),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"cursed_book": {
+		"sprite_pos": Vector2(0, 0),
+		"label_pos": Vector2(-64, -108),
+		"healthbar_pos": Vector2(-64, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"dark_wizard": {
+		"sprite_pos": Vector2(32, -72),
+		"label_pos": Vector2(-64, -108),
+		"healthbar_pos": Vector2(-64, -84),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"sabertooth_tiger": {
+		"sprite_pos": Vector2(-8, 0),
+		"label_pos": Vector2(-64, -64),
+		"healthbar_pos": Vector2(-64, -44),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"mammoth": {
+		"sprite_pos": Vector2(-16, -32),
+		"label_pos": Vector2(-64, -96),
+		"healthbar_pos": Vector2(-64, -72),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"frost_troll": {
+		"sprite_pos": Vector2(0, -32),
+		"label_pos": Vector2(-64, -118),
+		"healthbar_pos": Vector2(-64, -96),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"yeti": {
+		"sprite_pos": Vector2(32, -88),
+		"label_pos": Vector2(-64, -108),
+		"healthbar_pos": Vector2(-64, -84),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"fire_imp": {
+		"sprite_pos": Vector2(32, 0),
+		"label_pos": Vector2(-72, -80),
+		"healthbar_pos": Vector2(-72, -60),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"flying_demon": {
+		"sprite_pos": Vector2(32, 0),
+		"label_pos": Vector2(-64, -128),
+		"healthbar_pos": Vector2(-64, -108),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"lava_frog": {
+		"sprite_pos": Vector2(32, 0),
+		"label_pos": Vector2(-72, -88),
+		"healthbar_pos": Vector2(-72, -68),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"fire_serpent": {
+		"sprite_pos": Vector2(32, 0),
+		"label_pos": Vector2(-112, -96),
+		"healthbar_pos": Vector2(-112, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"hellhound": {
+		"sprite_pos": Vector2(32, -64),
+		"label_pos": Vector2(-64, -64),
+		"healthbar_pos": Vector2(-64, -44),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"kobold": {
+		"sprite_pos": Vector2(0, 0),
+		"label_pos": Vector2(-64, -108),
+		"healthbar_pos": Vector2(-64, -88),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"drake_air": {
+		"sprite_pos": Vector2(32, 0),
+		"label_pos": Vector2(-112, -88),
+		"healthbar_pos": Vector2(-112, -68),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"drake_earth": {
+		"sprite_pos": Vector2(32, 0),
+		"label_pos": Vector2(-112, -88),
+		"healthbar_pos": Vector2(-112, -68),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"drake_water": {
+		"sprite_pos": Vector2(32, 0),
+		"label_pos": Vector2(-112, -88),
+		"healthbar_pos": Vector2(-112, -68),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"drake_fire": {
+		"sprite_pos": Vector2(32, 0),
+		"label_pos": Vector2(-112, -88),
+		"healthbar_pos": Vector2(-112, -68),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"wyvern": {
+		"sprite_pos": Vector2(32, 0),
+		"label_pos": Vector2(-112, -96),
+		"healthbar_pos": Vector2(-112, -76),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	},
+	"dragon": {
+		"sprite_pos": Vector2(48, -72),
+		"label_pos": Vector2(-64, -64),
+		"healthbar_pos": Vector2(-64, -44),
+		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+	}
+}
+
 const SPRITE_PATH = "res://Assets/Sprites/Characters/"
 const DEFAULT_SPRITE = "skeleton_Larger.png"
 
@@ -37,6 +346,10 @@ var skip_turn = false #for freeze and petrified modifiers
 
 var slot: int = 0
 var total_slots: int = 6
+var update_position = false
+var state = "idle"
+var special_effect_dim = 32
+var anim_position = position
 
 var type: String = ""
 var attribute: String = ""
@@ -73,9 +386,10 @@ func _ready() -> void:
 		modulate.a = 0.75
 	
 	healthbar.init_health(stats[0])
-	update_position()
-	position_character_sprite()
-	$Label.text = type.replace("_", " ").capitalize()
+	update_position = true
+	state = "idle"
+	anim_position = position+(position-SPRITE.position)+Vector2(96, 32)
+	TITLE.text = type.replace("_", " ").capitalize()
 	print(type, " | ", slot)
 	
 func load_character_sprite() -> void:
@@ -104,121 +418,16 @@ func load_character_sprite() -> void:
 		$Outline.flip_h = false
 		
 func position_character_sprite() -> void:
-	match type:
-		"zombie":
-			$Sprite2D.position += Vector2(-8, 0)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(32, 116)
-			$Healthbar.position = $Sprite2D.position-Vector2(32, 96)
-		"mega_knight":
-			position += Vector2(128, 0)
-			$Sprite2D.position += Vector2(-48, -32)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(64, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(64, 72)
-		
-		"orc":
-			$Sprite2D.position += Vector2(0, -16)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(48, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(48, 72)
-		"troll":
-			$Sprite2D.position += Vector2(0, -16)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(72, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(72, 72)
-		"bog_beast":
-			position += Vector2(128, 32)
-			$Sprite2D.position += Vector2(-48, -32)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(48, 108)
-			$Healthbar.position = $Sprite2D.position-Vector2(48, 84)
-		
-		"cobra":
-			$Sprite2D.position += Vector2(32, 0)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(112, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
-		"anubis_acolyte":
-			position += Vector2(128, -32)
-			$Sprite2D.position += Vector2(-48, -32)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(64, 108)
-			$Healthbar.position = $Sprite2D.position-Vector2(64, 84)
-		
-		"dark_wizard":
-			position += Vector2(128, 0)
-			$Sprite2D.position += Vector2(-48, -32)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(64, 108)
-			$Healthbar.position = $Sprite2D.position-Vector2(64, 84)
-		
-		"mammoth":
-			$Sprite2D.position += Vector2(-16, -32)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(64, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(64, 72)
-		"frost_troll":
-			$Sprite2D.position += Vector2(0, -32)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(72, 118)
-			$Healthbar.position = $Sprite2D.position-Vector2(72, 96)
-		"yeti":
-			position += Vector2(128, 0)
-			$Sprite2D.position += Vector2(-48, -32)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(64, 108)
-			$Healthbar.position = $Sprite2D.position-Vector2(64, 84)
-		
-		"fire_imp":
-			$Sprite2D.position += Vector2(32, 0)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(72, 80)
-			$Healthbar.position = $Sprite2D.position-Vector2(72, 60)
-		"fire_serpent":
-			$Sprite2D.position += Vector2(32, 0)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(112, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
-		"hellhound":
-			position += Vector2(128, 0)
-			$Sprite2D.position += Vector2(-48, -32)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(64, 64)
-			$Healthbar.position = $Sprite2D.position-Vector2(64, 44)
-		
-		"drake_air":
-			$Sprite2D.position += Vector2(32, 0)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(112, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
-		"drake_water":
-			$Sprite2D.position += Vector2(32, 0)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(112, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
-		"drake_earth":
-			$Sprite2D.position += Vector2(32, 0)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(112, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
-		"drake_fire":
-			$Sprite2D.position += Vector2(32, 0)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(112, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
-		"wyvern":
-			$Sprite2D.position += Vector2(32, 0)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(112, 96)
-			$Healthbar.position = $Sprite2D.position-Vector2(112, 72)
-		"dragon":
-			position += Vector2(128, 0)
-			$Sprite2D.position += Vector2(-48, -32)
-			$Outline.position = $Sprite2D.position
-			$Label.position = $Sprite2D.position-Vector2(64, 64)
-			$Healthbar.position = $Sprite2D.position-Vector2(64, 44)
-		
+	var profile: Dictionary = CHARACTER_PROFILES.get(type, {})
+	
+	SPRITE.position = profile.get("sprite_pos", Vector2.ZERO)
+	
+	OUTLINE.position = SPRITE.position
+	
+	TITLE.position = SPRITE.position + profile.get("label_pos", Vector2(0, -96))
+	
+	healthbar.position = SPRITE.position + profile.get("healthbar_pos", Vector2(0, -72))
+	
 func set_outline(color: Color) -> void:
 	var material = $Outline.material as ShaderMaterial
 	
@@ -283,12 +492,6 @@ func _on_inspect_area_input_event(_viewport: Viewport, event: InputEvent, _shape
 			if (self != COMBAT.active_character):
 				return
 			add_card_to_character("knights_defense")
-
-func update_position() -> void:
-	if (self.is_in_group("Party")):
-		position = IDLE_POSITION_PARTY[slot-1]
-	elif (self.is_in_group("Enemy")):
-		position = IDLE_POSITION_ENEMY[slot-1]
 
 func get_available_cards() -> int:
 	var card_counter: int = 0
@@ -577,3 +780,24 @@ func add_card_to_character(new_card: String):
 func _process(_delta) -> void:
 	if is_mirage == true:
 		self.modulate = Color(1, 1, 1, 0.25)
+	
+	if update_position == true:
+		match state:
+			"idle":
+				if (self.is_in_group("Party")):
+					position = lerp(position, IDLE_POSITION_PARTY[slot-1], 0.1)
+					if position == IDLE_POSITION_PARTY[slot-1]:
+						update_position = false
+				elif (self.is_in_group("Enemy")):
+					position = lerp(position, IDLE_POSITION_ENEMY[slot-1], 0.1)
+					if position == IDLE_POSITION_ENEMY[slot-1]:
+						update_position = false
+			"active":
+				if (self.is_in_group("Party")):
+					position = lerp(position, ACTIVE_POSITION_PARTY[slot-1], 0.1)
+					if position == ACTIVE_POSITION_PARTY[slot-1]:
+						update_position = false
+				elif (self.is_in_group("Enemy")):
+					position = lerp(position, ACTIVE_POSITION_ENEMY[slot-1], 0.1)
+					if position == ACTIVE_POSITION_ENEMY[slot-1]:
+						update_position = false

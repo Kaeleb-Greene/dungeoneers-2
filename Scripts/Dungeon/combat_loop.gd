@@ -3,15 +3,10 @@ extends Node2D
 # preload the scenes
 const CHARACTER_SCENE = preload("res://Scenes/dungeon_character.tscn")
 const COLLISION_MASK_CHARACTER = 1
-const OUTLINE_NONE = Color(1.0, 1.0, 1.0, 0.0)
-const OUTLINE_ACTIVE = Color.WHITE
-const OUTLINE_HOVER = Color.YELLOW
-
-const OUTLINE_VALID = Color(0.0, 0.67, 0.179, 1.0)
-const OUTLINE_INVALID = Color(0.7, 0.0, 0.0, 1.0)
-
-const OUTLINE_VALID_HOVER = Color(0.0, 1.0, 0.2, 1.0)
-const OUTLINE_INVALID_HOVER = Color(1.0, 0.0, 0.0, 1.0)
+const OUTLINE_NONE = Color(0.529, 0.529, 0.529, 1.0)
+const OUTLINE_ACTIVE_PARTY = Color.GREEN
+const OUTLINE_ACTIVE_ENEMY = Color.ORANGE_RED
+const OUTLINE_HOVER = Color.WHITE
 
 # preload the script for generation
 var transitions = preload("res://Scripts/Control/transition.gd").new()
@@ -23,10 +18,11 @@ var dungeon_gen = preload("res://Scripts/Dungeon/dungeon_gen.gd").new()
 
 # get the HUD and card slots
 @onready var CONTROL: Node = $HUD
+@onready var CAMERA: Node = $Camera2D
 @onready var HITSTOP: Timer = $HitStopTimer
 
 #Get the SFX
-@onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard, $mouse, $explosion]
+@onready var SFX: Array = [$WeakStrike, $IntermediateStrike, $HeavyStrike, $Healing, $Parry, $ArrowStrike, $PlayCard, $Mouse, $Explosion, $Error]
 
 #Get the info tooltip scene for descriptions
 @onready var info_tooltip = $InfoToolTip
@@ -343,8 +339,6 @@ func get_valid_active_character() -> Node:
 	return get_next_character()
 
 func on_card_clicked(card: Node) -> void:
-	SFX[6].play()
-	
 	#Ingore input outside of player turn
 	if combat_state != CombatState.PLAYER_INPUT \
 	and combat_state != CombatState.SELECTING_TARGET:
@@ -372,6 +366,7 @@ func on_card_clicked(card: Node) -> void:
 		cancel_card_selection()
 		return
 	
+	SFX[6].play()
 	selected_card_key = clicked_card_key
 	selected_card_node = card
 	card_key = selected_card_key
@@ -460,6 +455,9 @@ func execute_selected_card(targets: Array[Node]) -> void:
 		advance_turn()
 	else:
 		#clear selection information
+		print("card was not played")
+		SFX[9].play()
+		CAMERA.shake(6.0, 10.0)
 		selected_card_key = ""
 		selected_card_node = null
 		card_key = ""
@@ -710,28 +708,41 @@ func update_character_outlines() -> void:
 			
 			#Keep the active player's turn indicator white
 			if character == active_character:
-				outline_color = OUTLINE_ACTIVE
-			
-			#Valid card targets are green
-			elif valid_targets.has(character):
-				if character == currently_hovered:
-					outline_color = OUTLINE_VALID_HOVER
-				else:
-					outline_color = OUTLINE_VALID
-			
-			#Everything else is an invalid target
-			else:
-				if character == currently_hovered:
-					outline_color = OUTLINE_INVALID_HOVER
-				else:
-					outline_color = OUTLINE_INVALID
+				outline_color = OUTLINE_NONE
+				pass
 				
+			if currently_hovered == character:
+				if character.is_in_group("Enemy"):
+					outline_color = OUTLINE_ACTIVE_ENEMY
+					character.scale = Vector2(1.1, 1.1)
+				elif character.is_in_group("Party"):
+					outline_color = OUTLINE_ACTIVE_PARTY
+					character.scale = Vector2(1.1, 1.1)
+			else:
+				if character != active_character:
+					character.scale = Vector2(1, 1)
 		else:
 			#The active player's turn indicator
 			if character == active_character:
-				outline_color = OUTLINE_ACTIVE
-			elif character == currently_hovered:
+				character.modulate = Color.WHITE
 				outline_color = OUTLINE_HOVER
+				character.scale = Vector2(1.20, 1.20)
+				character.state = "active"
+				character.update_position = true
+			elif character == currently_hovered:
+				character.modulate = Color.WHITE
+				if character.is_in_group("Enemy"):
+					pass
+					outline_color = OUTLINE_HOVER
+				elif character.is_in_group("Party"):
+					pass
+					outline_color = OUTLINE_HOVER
+				character.scale = Vector2(1.1, 1.1)
+			else:
+				character.modulate = Color.DIM_GRAY
+				character.scale = Vector2(1, 1)
+				character.state = "idle"
+				character.update_position = true
 				
 		character.set_outline(outline_color)
 

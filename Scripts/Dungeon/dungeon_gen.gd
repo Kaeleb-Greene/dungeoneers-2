@@ -25,7 +25,7 @@ var enemy_slots: Dictionary = {
 var room_type: String = GameState.current_room_type
 
 var party_mults: Array[float] = [2.0, 1.0, 0.0]
-var enemy_mults: Array[float] = [2.0, 1.0, 0.0]
+var enemy_mults: Array[float] = [3, 1.5, 0.1]
 
 var is_mirage: bool = false
 
@@ -56,6 +56,7 @@ func entity_spawn(id, _party_spawn: bool, _class_type: String, _is_boss: bool, _
 			return null
 		
 		if (_summon_type == "mirage"):
+			print(_summon_type)
 			is_mirage = true
 			id.add_to_group("Mirage")
 		
@@ -147,9 +148,9 @@ func get_entity_stats(_type: String) -> Array:
 			return [14*party_mults[0], 2*party_mults[1], 0.1+party_mults[2], {"thorny_vines": 1, "petals_of_vitality": 1, "gaia_blessing": 1}]
 			
 		"skeleton_summon":
-			return [1, 1, 1, {"shoot_arrow": 1}]
+			return [1, 1, 0, {"shoot_arrow": 1}]
 		"dog_summon":
-			return [1, 1, 1, {"bite": 1}]
+			return [1, 1, 0, {"bite": 1}]
 		#endregion
 		
 		#region MONSTER
