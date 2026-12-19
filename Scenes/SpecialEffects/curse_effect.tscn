@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bdblfe7c7irsj"]
+
+[ext_resource type="Script" uid="uid://nj0asf5p7p2h" path="res://Scripts/Dungeon/SpecialEffects/curse_effect.gd" id="1_jq8ag"]
+
+[node name="curse_effect" type="Node2D" unique_id=76386279]
+script = ExtResource("1_jq8ag")

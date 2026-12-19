@@ -1,16 +1,32 @@
 extends Node
 
+const COLOR_LIGHT = Color("#FFF1C2")
+const COLOR_HEAVY = Color("#FF8A4C")
+const COLOR_CRITICAL = Color("#FF315A")
+const COLOR_POISON = Color("#9BE34B")
+const COLOR_BURN = Color("#FF5722")
+const COLOR_HEAL = Color("#65F0A5")
 
-func display_value(value: int, _position: Vector2, critical_value: bool = false) -> void:
+func display_value(value: float, _position: Vector2, value_type: String = "light") -> void:
 	var number = Label.new()
 	number.global_position = _position
 	number.text = str(value)
 	number.z_index = 15
 	number.label_settings = LabelSettings.new()
-
 	var color = "#FFBF00"
-	if (critical_value):
-		color = "#B22"
+	match value_type:
+		"light":
+			color = COLOR_LIGHT
+		"heavy":
+			color = COLOR_HEAVY
+		"critical":
+			color = COLOR_CRITICAL
+		"poison":
+			color = COLOR_POISON
+		"burn":
+			color = COLOR_BURN
+		"heal":
+			color = COLOR_HEAL
 	if (value == 0):
 		color = "#FFF8"
 	

@@ -559,11 +559,13 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 							base_damage = owner.stats[1] * (effect_value/12) #0.25
 						else:
 							base_damage = owner.stats[1] * effect_value
+							target.add_modifier(&"burn_next", &"start_of_turn", owner.stats[1]*effect_value/2, 1, 1, owner)
 						damage_applied = true
 					
 					"fireball_maxima":
 						if random <= 20:
 							base_damage = owner.stats[1] * effect_value
+							target.add_modifier(&"burn_next", &"start_of_turn", owner.stats[1]*effect_value/2, 1, 1, owner)
 						else:
 							base_damage = owner.stats[1] * (effect_value/5)
 						damage_applied = true
@@ -713,10 +715,10 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						damage_applied = true
 					
 					"dark_fire_ball":
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
+						target.add_modifier(&"burn_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
 					
 					"hot_rain":
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
+						target.add_modifier(&"burn_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
 					
 					"ashes":
 						var imp_kills: float = 0.0
@@ -736,20 +738,20 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 							modifier_system.deal_damage(owner, kill, 10000, all_enemies+all_party)
 
 						base_damage = owner.stats[1] * (effect_value+imp_kills)
-						target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1], 1, 1, owner)
+						target.add_modifier(&"burn_next", &"start_of_turn", owner.stats[1], 1, 1, owner)
 						damage_applied = true
 					
 					"lava_splash":
-						applied = target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
+						applied = target.add_modifier(&"burn_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
 					
 					"red_flame":
-						applied = target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
+						applied = target.add_modifier(&"burn_next", &"start_of_turn", owner.stats[1]*effect_value, 1, 1, owner)
 						
 					"white_flame":
-						applied = target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 2, 2, owner)
+						applied = target.add_modifier(&"burn_next", &"start_of_turn", owner.stats[1]*effect_value, 2, 2, owner)
 						
 					"hellfire":
-						applied = target.add_modifier(&"poison_next", &"start_of_turn", owner.stats[1]*effect_value, 2, 2, owner)
+						applied = target.add_modifier(&"burn_next", &"start_of_turn", owner.stats[1]*effect_value, 2, 2, owner)
 					
 					"frozen_fist":
 						if random <= 60:
@@ -781,13 +783,13 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = target.add_modifier(&"weakness", &"outgoing_damage", 0.85, 1, 1, owner)
 					
 					"fire_burst":
-						applied = target.add_modifier(&"poison_next", &"start_of_turn", effect_value*2, 1, 1, owner)
+						applied = target.add_modifier(&"burn_next", &"start_of_turn", effect_value*2, 1, 1, owner)
 					
 					"dragon_breathe":
-						applied = target.add_modifier(&"poison_next", &"start_of_turn", effect_value*2, 3, 3, owner)
+						applied = target.add_modifier(&"burn_next", &"start_of_turn", effect_value*2, 3, 3, owner)
 					
 					"lesser_dragon_breathe":
-						applied = target.add_modifier(&"poison_next", &"start_of_turn", effect_value*2, 3, 3, owner)
+						applied = target.add_modifier(&"burn_next", &"start_of_turn", effect_value*2, 3, 3, owner)
 					
 				#endregion
 				
@@ -977,7 +979,7 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 						applied = true
 						
 					"plague":
-						var curse: String = [&"weakness", &"petrify_next", &"poison_next", &"vulnerable"].pick_random()
+						var curse: String = [&"weakness", &"petrify_next", &"poison_next", &"vulnerable", &"burn_next"].pick_random()
 						
 						if (curse == &"weakness"):
 							target.add_modifier(curse, &"start_of_turn", effect_value-0.4, 1, 1, owner)
@@ -1141,31 +1143,57 @@ func use_card(owner: Node, card_key: String, _target: Array, all_enemies: Array[
 							if empty_slot in current_used_slots:
 								continue
 							
-							var mirage = COMBAT.spawn_summon("mirage", "Enemy", owner)
-							
-							if (is_instance_valid(mirage)):
-								mirage.is_mirage = true
-								mirage.mirage_owner = owner
-							else:
-								push_error("Mirage is not valid instance!")
+							COMBAT.spawn_summon("mirage", "Enemy", owner)
+						
 						applied = true
 						
 					"draconic_sacrifice":
-						var summon: bool = true
+						var drake_types: Array[String] = [
+							"drake_air",
+							"drake_water",
+							"drake_earth",
+							"drake_fire",
+							"wyvern"
+						]
 						
-						for enemy in all_enemies:
-							if (enemy.type in ["drake_air", "drake_water", "drake_earth", "drake_fire", "wyvern"]):
-								summon = false
+						var drakes_present: bool = false
+						var enemies_to_process: Array = all_enemies.duplicate()
 						
-						if (summon == true):
-							for enemy in all_enemies:
-								modifier_system.deal_damage(owner, enemy, enemy.max_health/2, all_enemies+all_party)
-							COMBAT.spawn_enemies(["drake_air", "drake_water", "drake_earth", "drake_fire", "wyvern"].pick_random(), 1)
+						for enemy in enemies_to_process:
+							if !is_instance_valid(enemy) || enemy.is_queued_for_deletion():
+								continue
+								
+							if enemy.type in drake_types:
+								drakes_present = true
+								break
+								
+						if !drakes_present:
+							var summoned_drake: String = ["drake_air", "drake_water", "drake_earth", "drake_fire", "wyvern"].pick_random()
+							
+							COMBAT.spawn_enemies(summoned_drake, 1)
+							
+							for enemy in enemies_to_process:
+								if !is_instance_valid(enemy) || enemy.is_queued_for_deletion():
+									continue
+								
+								if enemy.type != "kobold":
+									continue
+								
+								var sacrifice_damage: float = enemy.stats[0] * 0.5
+								
+								enemy.stats[0] = snapped(enemy.stats[0] - sacrifice_damage, 0.1)
+								enemy.take_damage(sacrifice_damage)
+								enemy.healthbar.set_health(enemy.stats[0])
+								enemy.check_death()
+								
 						else:
-							for enemy in all_enemies:
-								if (enemy.type != "drake"):
+							for enemy in enemies_to_process:
+								if !is_instance_valid(enemy) || enemy.is_queued_for_deletion():
+									continue
+								
+								if enemy.type == "kobold":
 									modifier_system.deal_damage(owner, enemy, 10000000, all_enemies+all_party)
-								if (enemy.type == "drake"):
+								elif enemy.type in drake_types:
 									enemy.add_modifier(&"damage_multiplier", &"outgoing_damage", 2, -1, -1, owner)
 									enemy.add_modifier(&"defense_bonus", &"incoming_damage", .5, -1, -1, owner)
 						

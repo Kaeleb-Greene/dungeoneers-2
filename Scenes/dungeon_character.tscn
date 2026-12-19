@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://n4847v2lp1jd" path="res://Assets/Sprites/Characters/archer_Character_Sheet.png" id="3_5wdr1"]
 [ext_resource type="FontFile" uid="uid://ehy7qytrsl41" path="res://Assets/Fonts/PixeloidSans-Bold.ttf" id="3_6x04s"]
 [ext_resource type="Script" uid="uid://s45js4q4x1oi" path="res://Scripts/Dungeon/bitmask_light_occluder.gd" id="4_m2fy5"]
+[ext_resource type="Texture2D" uid="uid://br5uoc8odn52k" path="res://Assets/Sprites/Dungeon/Special Effects/Healing/HealingParticles.png" id="8_3sn0p"]
+[ext_resource type="Script" uid="uid://dsw4e75ro2usg" path="res://Scripts/Dungeon/SpecialEffects/visual_anchors.gd" id="8_wobjl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m2fy5"]
 resource_local_to_scene = true
@@ -146,5 +148,38 @@ position = Vector2(0, -32)
 visible = false
 scale = Vector2(0.5, 0.5)
 occluder = SubResource("OccluderPolygon2D_5wdr1")
+
+[node name="VisualAnchors" type="Node2D" parent="." unique_id=1441910955]
+oversampling_with_scale = 1
+script = ExtResource("8_wobjl")
+
+[node name="Center" type="Node2D" parent="VisualAnchors" unique_id=13942924]
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualAnchors/Center" unique_id=1759922635]
+z_index = 10
+scale = Vector2(2, 2)
+texture = ExtResource("8_3sn0p")
+hframes = 3
+
+[node name="Feet" type="Node2D" parent="VisualAnchors" unique_id=1194519166]
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualAnchors/Feet" unique_id=57484760]
+scale = Vector2(2, 2)
+texture = ExtResource("8_3sn0p")
+hframes = 3
+
+[node name="Head" type="Node2D" parent="VisualAnchors" unique_id=1254184546]
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualAnchors/Head" unique_id=929279594]
+scale = Vector2(2, 2)
+texture = ExtResource("8_3sn0p")
+hframes = 3
+
+[node name="Hand" type="Node2D" parent="VisualAnchors" unique_id=656468191]
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualAnchors/Hand" unique_id=76638381]
+scale = Vector2(2, 2)
+texture = ExtResource("8_3sn0p")
+hframes = 3
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]

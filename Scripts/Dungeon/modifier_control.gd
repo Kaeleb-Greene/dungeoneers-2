@@ -62,20 +62,17 @@ func process_start_of_turn_trigger(character: Node, _trigger: StringName, all_ch
 		
 		match modifier.get("id"):
 			&"freeze_next":
-				
 				character.skip_turn = true
 				character.consume_modifier(i)
-			
+
 			&"petrify_next":
-				
 				character.skip_turn = true
 				character.consume_modifier(i)
-			
+
 			&"confuse_next":
-				
 				character.skip_turn = true
 				character.consume_modifier(i)
-			
+
 			&"slowness":
 				var random = randi_range(0, 100)
 				
@@ -91,8 +88,17 @@ func process_start_of_turn_trigger(character: Node, _trigger: StringName, all_ch
 				#Consume the trap
 				character.consume_modifier(i)
 				
-				var _damage: float = deal_damage(null, character, poison_damage, all_characters)
-			
+				var _damage: float = deal_damage(null, character, poison_damage, all_characters, "poison")
+				
+			&"burn_next":
+				#Save the values before consuming
+				var poison_damage: float = float(modifier.get("value", 0.0))
+				
+				#Consume the trap
+				character.consume_modifier(i)
+				
+				var _damage: float = deal_damage(null, character, poison_damage, all_characters, "burn")
+				
 		if character.is_dead:
 			break
 
@@ -123,7 +129,7 @@ func get_mirage_target(original_target: Node, all_characters: Array[Node]) -> No
 		return possible_mirage
 	return original_target
 			
-func deal_damage(attacker: Node, target: Node, base_damage: float, all_characters: Array[Node]) -> float:
+func deal_damage(attacker: Node, target: Node, base_damage: float, all_characters: Array[Node], damage_type: String = "") -> float:
 	if !is_instance_valid(target):
 		return 0.0
 		
@@ -169,14 +175,24 @@ func deal_damage(attacker: Node, target: Node, base_damage: float, all_character
 					attacker.consume_modifier(i)
 				
 				&"draconic_trap":
+					var drake_types: Array[String] = [
+						"drake_air",
+						"drake_water",
+						"drake_earth",
+						"drake_fire",
+						"wyvern",
+						"dragon"
+					]
+					
 					attacker.consume_modifier(i)
-					if (target.type == "drake") || (target.type == "wyvern"):
+					if target.type in drake_types:
 						var reflected_damage: float = (
 							attacker.stats[1] * (modifier.get("value", 1.0))
 						)
 						
 						attacker.stats[0] = snapped(maxf(0.0, attacker.stats[0] - reflected_damage), 0.1)
 						attacker.healthbar.set_health(snapped(attacker.stats[0], 0.1))
+						attacker.take_damage(reflected_damage)
 						attacker.check_death()
 						
 						return 0.0
@@ -268,7 +284,7 @@ func deal_damage(attacker: Node, target: Node, base_damage: float, all_character
 	
 	var damage_calc = snapped(maxf(0.0, target.stats[0]-actual_damage), 0.1)
 	target.stats[0] = damage_calc
-	target.take_damage(actual_damage)
+	target.take_damage(actual_damage, damage_type)
 	target.healthbar.set_health(damage_calc)
 	target.check_death()
 	

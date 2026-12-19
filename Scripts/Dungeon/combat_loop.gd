@@ -4,8 +4,8 @@ extends Node2D
 const CHARACTER_SCENE = preload("res://Scenes/dungeon_character.tscn")
 const COLLISION_MASK_CHARACTER = 1
 const OUTLINE_NONE = Color(0.529, 0.529, 0.529, 1.0)
-const OUTLINE_ACTIVE_PARTY = Color.GREEN
-const OUTLINE_ACTIVE_ENEMY = Color.ORANGE_RED
+const OUTLINE_VALID = Color.GREEN
+const OUTLINE_INVALID = Color.ORANGE_RED
 const OUTLINE_HOVER = Color.WHITE
 
 # preload the script for generation
@@ -171,9 +171,13 @@ func spawn_party() -> void:
 func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 	#instance the summoned character scene
 	var character = null
-
+	
 	if (group == "Party"):
 		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), true, summon_type, false, summon_type, _owner)
+		
+		if !is_instance_valid(character):
+			push_error("Failed to spawn summon: " + summon_type)
+			return null
 		
 		#connect death signal from character_controller
 		character.died.connect(_on_character_died)		
@@ -184,6 +188,10 @@ func spawn_summon(summon_type: String, group: String, _owner: Node) -> Node:
 		
 	elif (group == "Enemy"):
 		character = dungeon_gen.entity_spawn(CHARACTER_SCENE.instantiate(), false, summon_type, false, summon_type, _owner)
+		
+		if !is_instance_valid(character):
+			push_error("Failed to spawn summon: " + summon_type)
+			return null
 		
 		#connect death signal from character_controller
 		character.died.connect(_on_character_died)		
@@ -302,8 +310,13 @@ func start_current_turn():
 		return
 	
 	#check for turn skip modifiers
-	if (active_character.skip_turn == true):
+	if (active_character.skip_turn):
 		active_character.skip_turn = false
+		
+		active_character.state = active_character.CharacterState.IDLE
+		active_character.update_position = true
+		active_character.update_character_appearance()
+		
 		advance_turn()
 		return
 	
@@ -712,25 +725,22 @@ func update_character_outlines() -> void:
 				pass
 				
 			if currently_hovered == character:
-				if character.is_in_group("Enemy"):
-					outline_color = OUTLINE_ACTIVE_ENEMY
-					character.scale = Vector2(1.1, 1.1)
-				elif character.is_in_group("Party"):
-					outline_color = OUTLINE_ACTIVE_PARTY
-					character.scale = Vector2(1.1, 1.1)
+				character.scale = Vector2(1.1, 1.1)
+				if character in valid_targets:
+					outline_color = OUTLINE_VALID
+				else:
+					outline_color = OUTLINE_INVALID
 			else:
 				if character != active_character:
 					character.scale = Vector2(1, 1)
 		else:
 			#The active player's turn indicator
 			if character == active_character:
-				character.modulate = Color.WHITE
 				outline_color = OUTLINE_HOVER
 				character.scale = Vector2(1.20, 1.20)
-				character.state = "active"
+				character.state = character.CharacterState.ACTIVE
 				character.update_position = true
 			elif character == currently_hovered:
-				character.modulate = Color.WHITE
 				if character.is_in_group("Enemy"):
 					pass
 					outline_color = OUTLINE_HOVER
@@ -739,11 +749,12 @@ func update_character_outlines() -> void:
 					outline_color = OUTLINE_HOVER
 				character.scale = Vector2(1.1, 1.1)
 			else:
-				character.modulate = Color.DIM_GRAY
 				character.scale = Vector2(1, 1)
-				character.state = "idle"
-				character.update_position = true
+				if character.state != character.CharacterState.SKIPPED:
+					character.state = character.CharacterState.IDLE
+					character.update_position = true
 				
+		character.update_character_appearance(character == currently_hovered)
 		character.set_outline(outline_color)
 
 func _on_hit_stop_timer_timeout() -> void:

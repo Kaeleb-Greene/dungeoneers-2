@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://duilpx6fanw1k"]
+
+[ext_resource type="Script" uid="uid://b6lhe1m464vgk" path="res://Scripts/Dungeon/SpecialEffects/visual_effects_manager.gd" id="1_wlvlv"]
+[ext_resource type="PackedScene" uid="uid://dve4dfkk56qk6" path="res://Scenes/SpecialEffects/healing_effect.tscn" id="2_mb535"]
+[ext_resource type="PackedScene" uid="uid://bdblfe7c7irsj" path="res://Scenes/SpecialEffects/curse_effect.tscn" id="3_2j284"]
+[ext_resource type="PackedScene" uid="uid://dm0sxun60bvjx" path="res://Scenes/SpecialEffects/explosive_effect.tscn" id="4_6rynx"]
+
+[node name="VisualEffectManager" type="Node2D" unique_id=657509880]
+script = ExtResource("1_wlvlv")
+
+[node name="healing_effect" parent="." unique_id=437852395 instance=ExtResource("2_mb535")]
+visible = false
+
+[node name="curse_effect" parent="." unique_id=76386279 instance=ExtResource("3_2j284")]
+visible = false
+
+[node name="explosive_effect" parent="." unique_id=629746563 instance=ExtResource("4_6rynx")]
+visible = false

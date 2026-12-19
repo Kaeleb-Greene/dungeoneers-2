@@ -8,11 +8,18 @@ extends CharacterBody2D
 @onready var SPRITE = $Sprite2D
 @onready var OUTLINE = $Outline
 @onready var TITLE = $Label
+@onready var ANCHORS = $VisualAnchors
 @onready var inspect_area = $Area2D
 @onready var SFX: Array = [get_node("../WeakStrike"),get_node("../Explosion")]
 @onready var SPECIAL_EFFECT = $SpecialEffects
 
 var modifier_system = preload("res://Scripts/Dungeon/modifier_control.gd").new()
+
+enum CharacterState {
+	IDLE,
+	ACTIVE,
+	SKIPPED
+}
 
 const IDLE_POSITION_PARTY = [Vector2(-480, -96), 
 						Vector2(-352, 0), 
@@ -27,7 +34,7 @@ const ACTIVE_POSITION_PARTY = [Vector2(-432, -96),
 						Vector2(-176, -96),
 						Vector2(-48, 0), 
 						Vector2(-176, 96)]
-						
+
 const IDLE_POSITION_ENEMY = [Vector2(480, -96), 
 						Vector2(352, 0), 
 						Vector2(480, 96),
@@ -47,294 +54,443 @@ const CHARACTER_PROFILES: Dictionary = {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-72, -108),
 		"healthbar_pos": Vector2(-72, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-16, 0), 
+		"effect_origin_feet": Vector2(-16, 64), 
+		"effect_origin_head": Vector2(-16, -40), 
+		"effect_origin_hand": Vector2(16, -4)
 	},
 	"barbarian": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-64, -108),
 		"healthbar_pos": Vector2(-64, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-10, 0), 
+		"effect_origin_feet": Vector2(-10, 64), 
+		"effect_origin_head": Vector2(-10, -40), 
+		"effect_origin_hand": Vector2(-32, 24)
 	},
 	"necromancer": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-72, -108),
 		"healthbar_pos": Vector2(-72, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-16, 0), 
+		"effect_origin_feet": Vector2(-16, 64), 
+		"effect_origin_head": Vector2(-16, -40), 
+		"effect_origin_hand": Vector2(32, -48)
 	},
 	"dwarf": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-64, -88),
 		"healthbar_pos": Vector2(-64, -68),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-8, 20), 
+		"effect_origin_feet": Vector2(-8, 64), 
+		"effect_origin_head": Vector2(-8, -20), 
+		"effect_origin_hand": Vector2(-32, 24)
 	},
 	"archer": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-54, -88),
 		"healthbar_pos": Vector2(-54, -68),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-10, 0), 
+		"effect_origin_feet": Vector2(-10, 62), 
+		"effect_origin_head": Vector2(-10, -32), 
+		"effect_origin_hand": Vector2(32, 0)
 	},
 	"wizard": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-72, -108),
 		"healthbar_pos": Vector2(-72, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-12, 0), 
+		"effect_origin_feet": Vector2(-12, 64), 
+		"effect_origin_head": Vector2(-12, -40), 
+		"effect_origin_hand": Vector2(32, -24)
 	},
 	"huntsman": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-64, -96),
 		"healthbar_pos": Vector2(-64, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-8, 8), 
+		"effect_origin_feet": Vector2(-8, 64), 
+		"effect_origin_head": Vector2(-8, -32), 
+		"effect_origin_hand": Vector2(24, 8)
 	},
 	"rogue": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-64, -96),
 		"healthbar_pos": Vector2(-64, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-8, 8), 
+		"effect_origin_feet": Vector2(-8, 64), 
+		"effect_origin_head": Vector2(-8, -32), 
+		"effect_origin_hand": Vector2(16, 16)
 	},
 	"landon": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-72, -96),
 		"healthbar_pos": Vector2(-72, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-22, 8), 
+		"effect_origin_feet": Vector2(-22, 64), 
+		"effect_origin_head": Vector2(-22, -32), 
+		"effect_origin_hand": Vector2(24, -16)
 	},
 	"cleric": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-64, -108),
 		"healthbar_pos": Vector2(-64, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-12, 0), 
+		"effect_origin_feet": Vector2(-12, 64), 
+		"effect_origin_head": Vector2(-12, -40), 
+		"effect_origin_hand": Vector2(24, -32)
 	},
 	"druid": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-64, -96),
 		"healthbar_pos": Vector2(-64, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-8, 8), 
+		"effect_origin_feet": Vector2(-8, 64), 
+		"effect_origin_head": Vector2(-8, -32), 
+		"effect_origin_hand": Vector2(24, 8)
 	},
 	"alchemist": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-64, -96),
 		"healthbar_pos": Vector2(-64, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-8, 0), 
+		"effect_origin_feet": Vector2(-8, 64), 
+		"effect_origin_head": Vector2(-8, -40), 
+		"effect_origin_hand": Vector2(24, 8)
 	},
 	"skeleton_summon": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-88, -96),
 		"healthbar_pos": Vector2(-64, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-8, 0), 
+		"effect_origin_feet": Vector2(-8, 64), 
+		"effect_origin_head": Vector2(-8, -40), 
+		"effect_origin_hand": Vector2(24, 8)
 	},
 	"dog_summon": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-64, -64),
 		"healthbar_pos": Vector2(-64, -44),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(-8, 12), 
+		"effect_origin_feet": Vector2(-8, 64), 
+		"effect_origin_head": Vector2(28, -8), 
+		"effect_origin_hand": Vector2(28, -8)
 	},
 	"zombie": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-32, -116),
 		"healthbar_pos": Vector2(-32, -96),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"skeleton": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-48, -116),
 		"healthbar_pos": Vector2(-48, -96),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"raider": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-48, -116),
 		"healthbar_pos": Vector2(-48, -96),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"mega_knight": {
 		"sprite_pos": Vector2(0, -64),
 		"label_pos": Vector2(-48, -96),
 		"healthbar_pos": Vector2(-48, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"goblin": {
 		"sprite_pos": Vector2(-32, 0),
 		"label_pos": Vector2(-48, -96),
 		"healthbar_pos": Vector2(-48, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"orc": {
 		"sprite_pos": Vector2(0, -16),
 		"label_pos": Vector2(-48, -108),
 		"healthbar_pos": Vector2(-48, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"troll": {
 		"sprite_pos": Vector2(0, -16),
 		"label_pos": Vector2(-64, -108),
 		"healthbar_pos": Vector2(-64, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"bog_beast": {
 		"sprite_pos": Vector2(32, -32),
 		"label_pos": Vector2(-48, -108),
 		"healthbar_pos": Vector2(-48, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"cobra": {
 		"sprite_pos": Vector2(64, 0),
 		"label_pos": Vector2(-112, -96),
 		"healthbar_pos": Vector2(-112, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"scarab_beetle": {
 		"sprite_pos": Vector2(0, 0),
 		"label_pos": Vector2(-64, -88),
 		"healthbar_pos": Vector2(-64, -68),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"pharaoh": {
 		"sprite_pos": Vector2(0, 0),
 		"label_pos": Vector2(-64, -118),
 		"healthbar_pos": Vector2(-64, -98),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"mummy": {
 		"sprite_pos": Vector2(0, 0),
 		"label_pos": Vector2(-64, -118),
 		"healthbar_pos": Vector2(-64, -98),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"anubis_acolyte": {
 		"sprite_pos": Vector2(48, -88),
 		"label_pos": Vector2(-64, -108),
 		"healthbar_pos": Vector2(-64, -84),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"cultist": {
 		"sprite_pos": Vector2(0, 0),
 		"label_pos": Vector2(-64, -118),
 		"healthbar_pos": Vector2(-64, -98),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"evil_librarian": {
 		"sprite_pos": Vector2(0, 0),
 		"label_pos": Vector2(-64, -108),
 		"healthbar_pos": Vector2(-64, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"golem": {
 		"sprite_pos": Vector2(0, 0),
 		"label_pos": Vector2(-64, -118),
 		"healthbar_pos": Vector2(-64, -98),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"cursed_book": {
 		"sprite_pos": Vector2(0, 0),
 		"label_pos": Vector2(-64, -108),
 		"healthbar_pos": Vector2(-64, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"dark_wizard": {
 		"sprite_pos": Vector2(32, -72),
 		"label_pos": Vector2(-64, -108),
 		"healthbar_pos": Vector2(-64, -84),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"sabertooth_tiger": {
 		"sprite_pos": Vector2(-8, 0),
 		"label_pos": Vector2(-64, -64),
 		"healthbar_pos": Vector2(-64, -44),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"mammoth": {
 		"sprite_pos": Vector2(-16, -32),
 		"label_pos": Vector2(-64, -96),
 		"healthbar_pos": Vector2(-64, -72),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"frost_troll": {
 		"sprite_pos": Vector2(0, -32),
 		"label_pos": Vector2(-64, -118),
 		"healthbar_pos": Vector2(-64, -96),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"yeti": {
 		"sprite_pos": Vector2(32, -88),
 		"label_pos": Vector2(-64, -108),
 		"healthbar_pos": Vector2(-64, -84),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"fire_imp": {
 		"sprite_pos": Vector2(32, 0),
 		"label_pos": Vector2(-72, -80),
 		"healthbar_pos": Vector2(-72, -60),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"flying_demon": {
 		"sprite_pos": Vector2(32, 0),
 		"label_pos": Vector2(-64, -128),
 		"healthbar_pos": Vector2(-64, -108),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"lava_frog": {
 		"sprite_pos": Vector2(32, 0),
 		"label_pos": Vector2(-72, -88),
 		"healthbar_pos": Vector2(-72, -68),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"fire_serpent": {
 		"sprite_pos": Vector2(32, 0),
 		"label_pos": Vector2(-112, -96),
 		"healthbar_pos": Vector2(-112, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"hellhound": {
 		"sprite_pos": Vector2(32, -64),
 		"label_pos": Vector2(-64, -64),
 		"healthbar_pos": Vector2(-64, -44),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"kobold": {
 		"sprite_pos": Vector2(0, 0),
 		"label_pos": Vector2(-64, -108),
 		"healthbar_pos": Vector2(-64, -88),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"drake_air": {
 		"sprite_pos": Vector2(32, 0),
 		"label_pos": Vector2(-112, -88),
 		"healthbar_pos": Vector2(-112, -68),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"drake_earth": {
 		"sprite_pos": Vector2(32, 0),
 		"label_pos": Vector2(-112, -88),
 		"healthbar_pos": Vector2(-112, -68),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"drake_water": {
 		"sprite_pos": Vector2(32, 0),
 		"label_pos": Vector2(-112, -88),
 		"healthbar_pos": Vector2(-112, -68),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"drake_fire": {
 		"sprite_pos": Vector2(32, 0),
 		"label_pos": Vector2(-112, -88),
 		"healthbar_pos": Vector2(-112, -68),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"wyvern": {
 		"sprite_pos": Vector2(32, 0),
 		"label_pos": Vector2(-112, -96),
 		"healthbar_pos": Vector2(-112, -76),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	},
 	"dragon": {
 		"sprite_pos": Vector2(48, -72),
 		"label_pos": Vector2(-64, -64),
 		"healthbar_pos": Vector2(-64, -44),
-		"effect_origin": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+		"effect_origin_center": Vector2(0, 0), 
+		"effect_origin_feet": Vector2(0, 0), 
+		"effect_origin_head": Vector2(0, 0), 
+		"effect_origin_hand": Vector2(0, 0)
 	}
 }
 
 const SPRITE_PATH = "res://Assets/Sprites/Characters/"
 const DEFAULT_SPRITE = "skeleton_Larger.png"
+
+const COLOR_ACTIVE = Color.WHITE
+const COLOR_INACTIVE = Color(0.75, 0.75, 0.75, 1.0)
+const COLOR_SKIPPED = Color(0.3, 0.3, 0.3, 1.0)
+const COLOR_MIRAGE = Color(1.0, 1.0, 1.0, 0.25)
 
 # basic Stats [health, attack, defense]
 var stats: Array[float] = [0.0, 0.0, 0.0]
@@ -347,7 +503,7 @@ var skip_turn = false #for freeze and petrified modifiers
 var slot: int = 0
 var total_slots: int = 6
 var update_position = false
-var state = "idle"
+var state: CharacterState = CharacterState.IDLE
 var special_effect_dim = 32
 var anim_position = position
 
@@ -387,7 +543,7 @@ func _ready() -> void:
 	
 	healthbar.init_health(stats[0])
 	update_position = true
-	state = "idle"
+	state = CharacterState.IDLE
 	anim_position = position+(position-SPRITE.position)+Vector2(96, 32)
 	TITLE.text = type.replace("_", " ").capitalize()
 	print(type, " | ", slot)
@@ -427,6 +583,8 @@ func position_character_sprite() -> void:
 	TITLE.position = SPRITE.position + profile.get("label_pos", Vector2(0, -96))
 	
 	healthbar.position = SPRITE.position + profile.get("healthbar_pos", Vector2(0, -72))
+	
+	ANCHORS.set_anchor_positions(profile.get("effect_origin_center", Vector2(0,0)), profile.get("effect_origin_feet", Vector2(0,0)), profile.get("effect_origin_head", Vector2(0,0)), profile.get("effect_origin_hand", Vector2(0,0)))
 	
 func set_outline(color: Color) -> void:
 	var material = $Outline.material as ShaderMaterial
@@ -603,21 +761,25 @@ func add_modifier(id: StringName, trigger: StringName, value: float = 0.0, remai
 					
 					return true
 				&"freeze_next":
+					apply_skip_visual()
 					mod["remaining_uses"] += 1
 					mod["duration"] += 1
 					mod["fresh"] = true
 					return true
 				&"confuse_next":
+					apply_skip_visual()
 					mod["remaining_uses"] += 1
 					mod["duration"] += 1
 					mod["fresh"] = true
 					return true
 				&"petrify_next":
+					apply_skip_visual()
 					mod["remaining_uses"] += 1
 					mod["duration"] += 1
 					mod["fresh"] = true
 					return true
 				&"slowness":
+					apply_skip_visual()
 					mod["remaining_uses"] += 1
 					mod["duration"] += 1
 					mod["fresh"] = true
@@ -628,12 +790,23 @@ func add_modifier(id: StringName, trigger: StringName, value: float = 0.0, remai
 					mod["duration"] += 1
 					mod["fresh"] = true
 					return true
+				&"burn_next":
+					mod["value"] = minf(mod["value"]+new_modifier["value"], 25.0)
+					mod["remaining_uses"] += 1
+					mod["duration"] += 1
+					mod["fresh"] = true
+					return true
 				&"mirage_guard":
 					return false
 				&"huntersmark":
 					return false
 	
+	update_character_appearance()
 	modifiers.append(new_modifier)
+	match id:
+		&"freeze_next", &"confuse_next", &"petrify_next", &"slowness":
+			apply_skip_visual()
+			
 	print_rich("[color=orange]Added Modifier: ", id, " to ", type)
 	return true
 
@@ -714,9 +887,21 @@ func process_explosive_effect(damage: float, target: Node, character_list: Array
 		COMBAT.hitstop(0.07)
 	SFX[1].play()
 
-func take_damage(damage: float, critical_value: bool = false) -> void:
+func take_damage(damage: float, special_value: String = "") -> void:
+	var damage_type: String
+	
+	if special_value == "":
+		if (damage <= 7):
+			damage_type = "light"
+		elif (damage <= 15):
+			damage_type = "heavy"
+		else:
+			damage_type = "critical"
+	elif special_value == "poison" || special_value == "heal" || special_value == "burn":
+		damage_type = special_value
+		
 	$HitFlashAnim.play("hitflash")
-	DamageNumbers.display_value(float(damage), damage_numbers.global_position, float(critical_value))
+	DamageNumbers.display_value(float(damage), damage_numbers.global_position, damage_type)
 
 func get_inspection_data() -> Dictionary:
 	var lines: Array[String] = []
@@ -733,7 +918,8 @@ func get_inspection_data() -> Dictionary:
 	}
 
 func heal(amount: float) -> float:
-	var _owner: Node = self
+	var _owner: Node2D = self
+	var heal_size: String = "small"
 	
 	for curse in modifiers:
 		
@@ -756,6 +942,21 @@ func heal(amount: float) -> float:
 	var actual_health: float = snapped((_owner.stats[0] - old_health), 0.1)
 	_owner.healthbar.set_health(_owner.stats[0])
 	
+	var owner_sprite = _owner.get_node_or_null("Sprite2D") as Sprite2D
+	
+	if owner_sprite != null && owner_sprite.texture != null:
+		var sprite_width = owner_sprite.texture.get_width()
+	
+		if (sprite_width <= 32):
+			heal_size = "small"
+		elif (sprite_width <= 64):
+			heal_size = "medium"
+		else:
+			heal_size = "large"
+		print(heal_size)
+	
+	#VisualEffectManager.play_effect("healing", _owner, "Feet", Vector2(-8, 64), Vector2(4, 4), heal_size)
+	
 	return actual_health
 
 func check_death() -> void:
@@ -777,27 +978,66 @@ func add_card_to_character(new_card: String):
 	if equip_card(current_hand_size+1, new_card):
 		card_controller.add_card_to_hand(new_card)
 
-func _process(_delta) -> void:
-	if is_mirage == true:
-		self.modulate = Color(1, 1, 1, 0.25)
+func get_skipped_position() -> Vector2:
+	var idle_position: Vector2
 	
+	if is_in_group("Party"):
+		idle_position = IDLE_POSITION_PARTY[slot-1]
+	elif is_in_group("Enemy"):
+		idle_position = IDLE_POSITION_ENEMY[slot-1]
+	else:
+		return position
+	
+	var retreat_direction: float = -1.0 if is_in_group("Party") else 1.0
+	
+	return idle_position + Vector2(retreat_direction * 24.0, 0)
+
+func apply_skip_visual() -> void:
+	state = CharacterState.SKIPPED
+	update_position = true
+	update_character_appearance()
+
+func update_character_appearance(is_hovered: bool = false) -> void:
+	var target_color: Color
+	
+	if is_mirage:
+		target_color = COLOR_MIRAGE
+		
+	elif state == CharacterState.SKIPPED:
+		target_color = COLOR_SKIPPED
+	
+	elif state == CharacterState.ACTIVE || is_hovered:
+		target_color = COLOR_ACTIVE
+		
+	else:
+		target_color = COLOR_INACTIVE
+	
+	modulate = target_color
+
+func _process(_delta) -> void:
 	if update_position == true:
 		match state:
-			"idle":
+			CharacterState.IDLE:
 				if (self.is_in_group("Party")):
 					position = lerp(position, IDLE_POSITION_PARTY[slot-1], 0.1)
-					if position == IDLE_POSITION_PARTY[slot-1]:
+					if position.distance_to(IDLE_POSITION_PARTY[slot-1]) < 0.5:
 						update_position = false
 				elif (self.is_in_group("Enemy")):
 					position = lerp(position, IDLE_POSITION_ENEMY[slot-1], 0.1)
-					if position == IDLE_POSITION_ENEMY[slot-1]:
+					if position.distance_to(IDLE_POSITION_ENEMY[slot-1]) < 0.5:
 						update_position = false
-			"active":
+			CharacterState.ACTIVE:
 				if (self.is_in_group("Party")):
 					position = lerp(position, ACTIVE_POSITION_PARTY[slot-1], 0.1)
-					if position == ACTIVE_POSITION_PARTY[slot-1]:
+					if position.distance_to(ACTIVE_POSITION_PARTY[slot-1]) < 0.5:
 						update_position = false
 				elif (self.is_in_group("Enemy")):
 					position = lerp(position, ACTIVE_POSITION_ENEMY[slot-1], 0.1)
-					if position == ACTIVE_POSITION_ENEMY[slot-1]:
+					if position.distance_to(ACTIVE_POSITION_ENEMY[slot-1]) < 0.5:
 						update_position = false
+			CharacterState.SKIPPED:
+				position = lerp(position, get_skipped_position(), 0.1)
+				
+				if position.distance_to(get_skipped_position()) < 0.5:
+					position = get_skipped_position()
+					update_position = false

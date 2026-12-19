@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dm0sxun60bvjx"]
+
+[ext_resource type="Script" uid="uid://cwhba0rjxn1xs" path="res://Scripts/Dungeon/SpecialEffects/explosive_effect.gd" id="1_v5pws"]
+
+[node name="explosive_effect" type="Node2D" unique_id=629746563]
+script = ExtResource("1_v5pws")
