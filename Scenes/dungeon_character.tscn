@@ -156,6 +156,7 @@ script = ExtResource("8_wobjl")
 [node name="Center" type="Node2D" parent="VisualAnchors" unique_id=13942924]
 
 [node name="Sprite2D" type="Sprite2D" parent="VisualAnchors/Center" unique_id=1759922635]
+visible = false
 z_index = 10
 scale = Vector2(2, 2)
 texture = ExtResource("8_3sn0p")
@@ -164,6 +165,7 @@ hframes = 3
 [node name="Feet" type="Node2D" parent="VisualAnchors" unique_id=1194519166]
 
 [node name="Sprite2D" type="Sprite2D" parent="VisualAnchors/Feet" unique_id=57484760]
+visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("8_3sn0p")
 hframes = 3
@@ -171,6 +173,7 @@ hframes = 3
 [node name="Head" type="Node2D" parent="VisualAnchors" unique_id=1254184546]
 
 [node name="Sprite2D" type="Sprite2D" parent="VisualAnchors/Head" unique_id=929279594]
+visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("8_3sn0p")
 hframes = 3
@@ -178,6 +181,7 @@ hframes = 3
 [node name="Hand" type="Node2D" parent="VisualAnchors" unique_id=656468191]
 
 [node name="Sprite2D" type="Sprite2D" parent="VisualAnchors/Hand" unique_id=76638381]
+visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("8_3sn0p")
 hframes = 3
