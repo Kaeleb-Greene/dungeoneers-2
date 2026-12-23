@@ -44,9 +44,11 @@ func _on_resume_button_pressed() -> void:
 	
 func _on_exit_pressed() -> void:
 	SFX.play()
-	await get_tree().create_timer(0.25).timeout
-	get_tree().quit()
-	#SceneTree"start"
+	toggle_pause()
+	get_tree().change_scene_to_file("res://Scenes/startup_menu.tscn")
+	GameState.reset_stats()
+	StartMenuBackgroundMusic.stop()
+	StartMenuBackgroundMusic.change_music("menu")
 	
 func _on_options_pressed() -> void:
 	SFX.play()
@@ -76,3 +78,5 @@ func _on_exit_2_pressed() -> void:
 	toggle_pause()
 	get_tree().change_scene_to_file("res://Scenes/startup_menu.tscn")
 	GameState.reset_stats()
+	StartMenuBackgroundMusic.stop()
+	StartMenuBackgroundMusic.change_music("menu")
